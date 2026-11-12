@@ -26,7 +26,7 @@
 | `training_logs.py` | 클라이언트별·라운드별 JSON 기록 |
 | `flearn/` | 원본 모델, 클라이언트, 집계 및 학습 코드 |
 | `utils/` | 원본 저장소의 보조 코드 |
-| `requirements-cpu.txt` | CPU용 라이브러리 목록 |
+| `requirements.txt` | CPU용 라이브러리 목록 |
 | `data/mnist/` | MNIST 원본, 분할 데이터 및 분할 기록 |
 | `runs/` | 실행마다 생성되는 로그·모델·설정 |
 | `LOG_FORMAT.md` | JSON 로그 필드와 참조 방식의 상세 설명 |
