@@ -1,0 +1,24 @@
+# 계층적 연합학습 실험 설정
+# 실행: python run_experiment.py --config configs/experiment.yaml
+# 명령줄 옵션(--assignment, --algorithm, --rounds 등)으로 일부 값을 덮어쓸 수 있습니다.
+
+experiment_id: null          # null이면 "<배정>_<알고리즘>_s<시드>_<시각>"으로 자동 생성
+algorithm: fedavg            # fedavg 또는 fedprox
+fedprox_mu: 0.01             # fedprox일 때만 사용 (근접항 계수)
+assignment: preference       # preference(선호 기반) 또는 random(무작위)
+seed: 42                     # 학습·무작위 배정 시드 (데이터 분할 시드와 별개)
+
+rounds: 20
+local_epochs: 1
+batch_size: 64
+learning_rate: 0.01
+
+data_dir: FedProx/data/mnist/project_split_seed42_n1200
+preferences_file: configs/preferences.yaml
+output_root: runs            # 결과: runs/<실험 ID>/
+
+servers:
+  central: {host: 127.0.0.1, port: 5000}
+  E1: {host: 127.0.0.1, port: 5001}
+  E2: {host: 127.0.0.1, port: 5002}
+request_timeout_s: 60

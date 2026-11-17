@@ -1,6 +1,10 @@
-torch
-torchvision
-flask
-requests
-pyyaml
-matching
+# Python 3.6.13 (conda 환경 fedprox) 기준. 설치: python -m pip install -r requirements.txt
+# 학습 코드 (TensorFlow 1.10, NumPy 1.14.5)
+-r FedProx/requirements.txt
+# 서버·배정
+flask==2.0.3
+werkzeug==2.0.3
+requests==2.27.1
+pyyaml==6.0.1
+# matching 1.4.1 이후는 numpy>=1.19를 요구해 TensorFlow 1.10과 충돌하므로 1.4로 고정
+matching==1.4

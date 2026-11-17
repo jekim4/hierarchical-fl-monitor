@@ -1,0 +1,256 @@
+{
+  "schema_version": 2,
+  "experiment_id": "sample_rand_fedavg_20r",
+  "method": "random",
+  "seed": 42,
+  "source": "config",
+  "created_at_utc": "2026-11-17T02:18:26.995Z",
+  "preferences_file": "configs/preferences.yaml",
+  "capacities": {
+    "E1": 3,
+    "E2": 3
+  },
+  "clients": {
+    "C1": {
+      "edge_id": "E2",
+      "preference": [
+        "E1",
+        "E2"
+      ],
+      "edge_rank_by_client": 2,
+      "client_rank_by_edge": 6,
+      "digits": [
+        0,
+        1,
+        2
+      ],
+      "num_train_samples": 1200,
+      "digit_counts": {
+        "0": 400,
+        "1": 400,
+        "2": 400,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0,
+        "7": 0,
+        "8": 0,
+        "9": 0
+      }
+    },
+    "C2": {
+      "edge_id": "E1",
+      "preference": [
+        "E1",
+        "E2"
+      ],
+      "edge_rank_by_client": 1,
+      "client_rank_by_edge": 3,
+      "digits": [
+        3,
+        4,
+        5
+      ],
+      "num_train_samples": 1200,
+      "digit_counts": {
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 400,
+        "4": 400,
+        "5": 400,
+        "6": 0,
+        "7": 0,
+        "8": 0,
+        "9": 0
+      }
+    },
+    "C3": {
+      "edge_id": "E1",
+      "preference": [
+        "E2",
+        "E1"
+      ],
+      "edge_rank_by_client": 2,
+      "client_rank_by_edge": 1,
+      "digits": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "num_train_samples": 1200,
+      "digit_counts": {
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 300,
+        "7": 300,
+        "8": 300,
+        "9": 300
+      }
+    },
+    "C4": {
+      "edge_id": "E1",
+      "preference": [
+        "E2",
+        "E1"
+      ],
+      "edge_rank_by_client": 2,
+      "client_rank_by_edge": 5,
+      "digits": [
+        0,
+        1,
+        2
+      ],
+      "num_train_samples": 1200,
+      "digit_counts": {
+        "0": 400,
+        "1": 400,
+        "2": 400,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0,
+        "7": 0,
+        "8": 0,
+        "9": 0
+      }
+    },
+    "C5": {
+      "edge_id": "E2",
+      "preference": [
+        "E1",
+        "E2"
+      ],
+      "edge_rank_by_client": 2,
+      "client_rank_by_edge": 3,
+      "digits": [
+        3,
+        4,
+        5
+      ],
+      "num_train_samples": 1200,
+      "digit_counts": {
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 400,
+        "4": 400,
+        "5": 400,
+        "6": 0,
+        "7": 0,
+        "8": 0,
+        "9": 0
+      }
+    },
+    "C6": {
+      "edge_id": "E2",
+      "preference": [
+        "E2",
+        "E1"
+      ],
+      "edge_rank_by_client": 1,
+      "client_rank_by_edge": 2,
+      "digits": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "num_train_samples": 1200,
+      "digit_counts": {
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 300,
+        "7": 300,
+        "8": 300,
+        "9": 300
+      }
+    }
+  },
+  "edges": {
+    "E1": {
+      "capacity": 3,
+      "preference": [
+        "C3",
+        "C1",
+        "C2",
+        "C6",
+        "C4",
+        "C5"
+      ],
+      "client_ids": [
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "num_clients": 3,
+      "total_samples": 3600,
+      "digit_counts": {
+        "0": 400,
+        "1": 400,
+        "2": 400,
+        "3": 400,
+        "4": 400,
+        "5": 400,
+        "6": 300,
+        "7": 300,
+        "8": 300,
+        "9": 300
+      }
+    },
+    "E2": {
+      "capacity": 3,
+      "preference": [
+        "C4",
+        "C6",
+        "C5",
+        "C3",
+        "C2",
+        "C1"
+      ],
+      "client_ids": [
+        "C1",
+        "C5",
+        "C6"
+      ],
+      "num_clients": 3,
+      "total_samples": 3600,
+      "digit_counts": {
+        "0": 400,
+        "1": 400,
+        "2": 400,
+        "3": 400,
+        "4": 400,
+        "5": 400,
+        "6": 300,
+        "7": 300,
+        "8": 300,
+        "9": 300
+      }
+    }
+  },
+  "checks": {
+    "unassigned_count": 0,
+    "duplicate_count": 0,
+    "capacity_violation_count": 0,
+    "unknown_client_count": 0,
+    "unassigned": [],
+    "duplicated": [],
+    "capacity_violations": [],
+    "passed": true
+  },
+  "summary": {
+    "clients_with_first_choice": 2,
+    "mean_edge_rank_by_client": 1.6667,
+    "mean_client_rank_by_edge": 3.3333
+  }
+}

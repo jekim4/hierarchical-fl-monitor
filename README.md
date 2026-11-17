@@ -56,17 +56,54 @@
 
 ```
 hierarchical-fl-monitor/
-├── fl/        학습과 집계 (데이터 분할, 클라이언트 학습, 가중 평균)
-├── server/    중앙·엣지 Flask 서버와 REST API
-├── assign/    클라이언트 배정 (선호 기반, 무작위)
-├── web/       웹 모니터링 화면
-├── configs/   실험 설정, 선호 순위, 데이터 분할 목록
-├── logs/      실험에서 생성한 학습·배정·통신 로그
-└── docs/      설명서와 보고서
+├── FedProx/           학습과 집계 (공개 FedProx 코드 + 데이터 분할·학습 로그) — A
+├── fl/                (현재는 FedProx/ 폴더를 사용)
+├── server/            중앙·엣지 Flask 서버, 통신 로그, 실행 결과 검사 — B
+├── assign/            클라이언트 배정 (선호 기반, 무작위) — B
+├── run_experiment.py  계층적 연합학습 실험 실행 (배정 → 서버 실행 → 라운드 반복)
+├── tests/             집계 계산·서버 API 검사
+├── web/               웹 모니터링 화면 — C
+├── configs/           실험 설정, 선호 순위
+├── logs/              제출용 실험 로그
+└── docs/              설명서와 보고서
 ```
 
-폴더마다 있는 README.md에 자세한 역할을 적어 두었습니다.
+폴더마다 있는 README.md에 자세한 역할을 적어 두었습니다. API와 로그 형식은 [docs/api-log-format.md](docs/api-log-format.md)와 [FedProx/LOG_FORMAT.md](FedProx/LOG_FORMAT.md)를 참고하세요.
 
 ## 실행 방법
 
-(추후 작성)
+학습 코드가 TensorFlow 1.10을 쓰므로 **Python 3.6** 환경이 필요합니다. Anaconda Prompt에서 아래 명령을 실행합니다.
+
+**1. 환경 만들기 (처음 한 번)**
+
+```bash
+conda create -n fedprox python=3.6.13 -y
+conda activate fedprox
+python -m pip install --upgrade pip==21.3.1 wheel==0.37.1
+python -m pip install -r requirements.txt
+```
+
+**2. MNIST 내려받기와 분할 (처음 한 번)**
+
+```bash
+cd FedProx
+python prepare_mnist_split.py
+cd ..
+```
+
+**3. 실험 실행**
+
+```bash
+python run_experiment.py --rounds 20                          # 선호 기반 배정, FedAvg
+python run_experiment.py --rounds 20 --assignment random      # 무작위 배정
+python run_experiment.py --rounds 20 --algorithm fedprox      # FedProx
+```
+
+결과는 `runs/<실험 ID>/`에 저장됩니다. 실행 중에는 포트 5000~5002를 사용합니다.
+
+**4. 검사**
+
+```bash
+python -m server.verify_run runs/<실험 ID>     # 배정 제약·모델 버전·통신 기록 검사
+python -m unittest discover -s tests -t .      # 집계 계산·서버 API 테스트
+```

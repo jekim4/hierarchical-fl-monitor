@@ -1,0 +1,93 @@
+{
+  "schema_version": 2,
+  "experiment_id": "sample_rand_fedavg_20r",
+  "round": 16,
+  "status": "completed",
+  "started_at_utc": "2026-11-17T02:18:48.286Z",
+  "finished_at_utc": "2026-11-17T02:18:48.948Z",
+  "input_model_version": 15,
+  "output_model_version": 16,
+  "client_record_refs": [
+    {
+      "client_id": "C1",
+      "record_index": 15
+    },
+    {
+      "client_id": "C2",
+      "record_index": 15
+    },
+    {
+      "client_id": "C3",
+      "record_index": 15
+    },
+    {
+      "client_id": "C4",
+      "record_index": 15
+    },
+    {
+      "client_id": "C5",
+      "record_index": 15
+    },
+    {
+      "client_id": "C6",
+      "record_index": 15
+    }
+  ],
+  "input_metrics_ref": "rounds/round_0015.json",
+  "global_model_metrics": {
+    "correct_count": 7886,
+    "accuracy": 0.7886,
+    "loss": 1.093461513519287,
+    "per_digit": {
+      "0": {
+        "correct_count": 918,
+        "accuracy": 0.936734693877551
+      },
+      "1": {
+        "correct_count": 1078,
+        "accuracy": 0.9497797356828194
+      },
+      "2": {
+        "correct_count": 821,
+        "accuracy": 0.7955426356589147
+      },
+      "3": {
+        "correct_count": 882,
+        "accuracy": 0.8732673267326733
+      },
+      "4": {
+        "correct_count": 836,
+        "accuracy": 0.8513238289205702
+      },
+      "5": {
+        "correct_count": 575,
+        "accuracy": 0.6446188340807175
+      },
+      "6": {
+        "correct_count": 794,
+        "accuracy": 0.8288100208768268
+      },
+      "7": {
+        "correct_count": 805,
+        "accuracy": 0.7830739299610895
+      },
+      "8": {
+        "correct_count": 586,
+        "accuracy": 0.6016427104722792
+      },
+      "9": {
+        "correct_count": 591,
+        "accuracy": 0.5857284440039643
+      }
+    }
+  },
+  "timing": {
+    "aggregation_ms": 0.21300000000046282,
+    "edge_aggregation_ms": {
+      "E1": 0.4448999999997483,
+      "E2": 0.3113999999992956
+    },
+    "global_evaluation_ms": 50.38330000000002,
+    "round_duration_ms": 661.8296000000008
+  }
+}

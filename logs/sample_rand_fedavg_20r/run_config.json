@@ -1,0 +1,53 @@
+{
+  "schema_version": 2,
+  "experiment_id": "sample_rand_fedavg_20r",
+  "dataset": "mnist",
+  "model": "mclr",
+  "optimizer": "fedavg",
+  "algorithm": "fedavg",
+  "mu": 0.0,
+  "seed": 42,
+  "num_rounds": 20,
+  "num_epochs": 1,
+  "batch_size": 64,
+  "learning_rate": 0.01,
+  "clients_per_round": 6,
+  "drop_percent": 0.0,
+  "data_dir": "C:\\Users\\Com\\Desktop\\fl-project\\FedProx\\data\\mnist\\project_split_seed42_n1200",
+  "data_split_seed": 42,
+  "source_mnist_sha256": "731c5ac602752760c8e48fbffcf8c3b850d9dc2a2aedcf2cc48468fc17b673d1",
+  "split_manifest_sha256": "4845a15145b978c8b20ae6ccf44158b464f69faa94a2a2f247c21bc7ed0d6f2d",
+  "preprocessing": "uint8 [N,28,28] -> float32 [N,784], divide by 255",
+  "total_training_samples": 7200,
+  "architecture": "hierarchical FedAvg: clients -> edges -> central (sample-weighted averaging at both levels)",
+  "transport": "http",
+  "http_communication_measured": true,
+  "weights_format": "npz arrays p0, p1, ...",
+  "client_order": "client_id ascending",
+  "assignment_method": "random",
+  "preferences_file": "configs/preferences.yaml",
+  "servers": {
+    "central": {
+      "host": "127.0.0.1",
+      "port": 5000
+    },
+    "E1": {
+      "host": "127.0.0.1",
+      "port": 5001
+    },
+    "E2": {
+      "host": "127.0.0.1",
+      "port": 5002
+    }
+  },
+  "request_timeout_s": 60.0,
+  "log_common_fields": {
+    "experiment_id": "sample_rand_fedavg_20r",
+    "algorithm": "fedavg",
+    "assignment": "random",
+    "seed": 42
+  },
+  "log_index": "logs/index.json",
+  "assignment_file": "logs/assignment.json",
+  "comm_log_file": "logs/comm.jsonl"
+}

@@ -1,15 +1,14 @@
-# logs/ — 실험 로그
+# logs/ — 제출용 실험 로그
 
-실험을 실행하면 만들어지는 기록을 둡니다. 웹 화면은 이 파일을 읽어서 표시합니다. 직접 생성한 로그는 제출물이므로 저장소에 함께 올립니다.
+실험 결과는 실행할 때마다 `runs/<실험 ID>/`에 생기며, `runs/`는 저장소에 올리지 않습니다. 보고서와 화면 시연에 쓸 실행 결과만 골라 이 폴더에 복사해 올립니다.
 
-형식 (제안, 팀 확정 전): JSON Lines. 한 줄이 기록 하나인 텍스트 파일입니다.
+실행 결과 하나의 구조:
 
-| 파일 | 내용 |
-| --- | --- |
-| `train.jsonl` | 공동 모델·클라이언트별 정확도와 손실, 숫자별 정확도 |
-| `assign.jsonl` | 담당 엣지, 양측 선호 순위, 표본 수, 숫자 분포 |
-| `comm.jsonl` | 송수신 대상, 지연(ms), 성공·실패 |
+| 경로 | 내용 | 형식 설명 |
+| --- | --- | --- |
+| `logs/index.json`, `initial_model.json`, `clients/`, `rounds/` | 학습 로그 | [FedProx/LOG_FORMAT.md](../FedProx/LOG_FORMAT.md) |
+| `logs/assignment.json` | 배정 기록 | [docs/api-log-format.md](../docs/api-log-format.md) |
+| `logs/comm.jsonl` | 통신 기록 | [docs/api-log-format.md](../docs/api-log-format.md) |
+| `run_config.json`, `result.json` | 실험 설정과 최종 결과 | 위 두 문서 |
 
-모든 기록의 공통 항목: 실험 ID, 알고리즘, 배정 방식, 시드, 라운드, 모델 버전, 기록 종류
-
-정확도는 0~1, 지연과 실행 시간은 ms로 저장합니다.
+정확도는 0~1, 시간은 ms로 저장합니다.
