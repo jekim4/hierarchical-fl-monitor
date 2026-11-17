@@ -4,7 +4,7 @@
   "method": "random",
   "seed": 42,
   "source": "config",
-  "created_at_utc": "2026-11-17T02:18:26.995Z",
+  "created_at_utc": "2026-11-17T02:48:28.384Z",
   "preferences_file": "configs/preferences.yaml",
   "capacities": {
     "E1": 3,
@@ -18,7 +18,7 @@
         "E2"
       ],
       "edge_rank_by_client": 2,
-      "client_rank_by_edge": 6,
+      "client_rank_by_edge": 5,
       "digits": [
         0,
         1,
@@ -45,7 +45,7 @@
         "E2"
       ],
       "edge_rank_by_client": 1,
-      "client_rank_by_edge": 3,
+      "client_rank_by_edge": 5,
       "digits": [
         3,
         4,
@@ -68,10 +68,10 @@
     "C3": {
       "edge_id": "E1",
       "preference": [
-        "E2",
-        "E1"
+        "E1",
+        "E2"
       ],
-      "edge_rank_by_client": 2,
+      "edge_rank_by_client": 1,
       "client_rank_by_edge": 1,
       "digits": [
         6,
@@ -100,7 +100,7 @@
         "E1"
       ],
       "edge_rank_by_client": 2,
-      "client_rank_by_edge": 5,
+      "client_rank_by_edge": 6,
       "digits": [
         0,
         1,
@@ -127,7 +127,7 @@
         "E2"
       ],
       "edge_rank_by_client": 2,
-      "client_rank_by_edge": 3,
+      "client_rank_by_edge": 6,
       "digits": [
         3,
         4,
@@ -154,7 +154,7 @@
         "E1"
       ],
       "edge_rank_by_client": 1,
-      "client_rank_by_edge": 2,
+      "client_rank_by_edge": 1,
       "digits": [
         6,
         7,
@@ -181,11 +181,11 @@
       "capacity": 3,
       "preference": [
         "C3",
-        "C1",
-        "C2",
         "C6",
-        "C4",
-        "C5"
+        "C1",
+        "C5",
+        "C2",
+        "C4"
       ],
       "client_ids": [
         "C2",
@@ -210,12 +210,12 @@
     "E2": {
       "capacity": 3,
       "preference": [
-        "C4",
         "C6",
-        "C5",
         "C3",
+        "C4",
         "C2",
-        "C1"
+        "C1",
+        "C5"
       ],
       "client_ids": [
         "C1",
@@ -249,8 +249,8 @@
     "passed": true
   },
   "summary": {
-    "clients_with_first_choice": 2,
-    "mean_edge_rank_by_client": 1.6667,
-    "mean_client_rank_by_edge": 3.3333
+    "clients_with_first_choice": 3,
+    "mean_edge_rank_by_client": 1.5,
+    "mean_client_rank_by_edge": 4.0
   }
 }

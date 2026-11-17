@@ -3,8 +3,8 @@
   "experiment_id": "sample_rand_fedavg_20r",
   "round": 5,
   "status": "completed",
-  "started_at_utc": "2026-11-17T02:18:40.098Z",
-  "finished_at_utc": "2026-11-17T02:18:40.863Z",
+  "started_at_utc": "2026-11-17T02:48:38.280Z",
+  "finished_at_utc": "2026-11-17T02:48:38.881Z",
   "input_model_version": 4,
   "output_model_version": 5,
   "client_record_refs": [
@@ -82,12 +82,12 @@
     }
   },
   "timing": {
-    "aggregation_ms": 0.1188000000000855,
+    "aggregation_ms": 0.10019999999988372,
     "edge_aggregation_ms": {
-      "E1": 0.7831999999998729,
-      "E2": 0.30430000000025714
+      "E1": 0.12049999999996786,
+      "E2": 0.1454999999999096
     },
-    "global_evaluation_ms": 52.14530000000028,
-    "round_duration_ms": 764.2088000000005
+    "global_evaluation_ms": 34.558999999999784,
+    "round_duration_ms": 601.7910000000004
   }
 }

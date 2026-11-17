@@ -3,7 +3,7 @@
   "experiment_id": "sample_pref_fedavg_20r",
   "round": 0,
   "model_version": 0,
-  "evaluated_at_utc": "2026-11-17T02:18:07.262Z",
+  "evaluated_at_utc": "2026-11-17T02:48:10.819Z",
   "global_model_metrics": {
     "correct_count": 676,
     "accuracy": 0.0676,
