@@ -76,7 +76,7 @@ class HierarchicalLogWriter(TrainingLogWriter):
     """A의 로그 형식에 엣지 배정과 배정·통신 로그 위치를 추가합니다."""
 
     def __init__(self, output_dir, experiment_id, manifest, num_rounds, assignment_doc):
-        super(HierarchicalLogWriter, self).__init__(output_dir, experiment_id, manifest, num_rounds)
+        super().__init__(output_dir, experiment_id, manifest, num_rounds)
         for client_id, document in self.clients.items():
             document["edge_id"] = assignment_doc["clients"][client_id]["edge_id"]
             write_json(self.root / self.index["client_logs"][client_id], document)
