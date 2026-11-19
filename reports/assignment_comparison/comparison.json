@@ -1,0 +1,224 @@
+{
+  "runs": {
+    "preference": "logs/sample_pref_fedavg_20r",
+    "random": "logs/sample_rand_fedavg_20r"
+  },
+  "same_conditions": {
+    "dataset": true,
+    "model": true,
+    "algorithm": true,
+    "mu": true,
+    "seed": true,
+    "num_rounds": true,
+    "num_epochs": true,
+    "batch_size": true,
+    "learning_rate": true,
+    "data_split_seed": true,
+    "split_manifest_sha256": true,
+    "total_training_samples": true
+  },
+  "initial_model_same": true,
+  "satisfaction": {
+    "preference": {
+      "first_choice": 5,
+      "mean_rank_by_client": 1.1666666666666667,
+      "mean_rank_by_edge": 2.6666666666666665,
+      "blocking_pairs": []
+    },
+    "random": {
+      "first_choice": 3,
+      "mean_rank_by_client": 1.5,
+      "mean_rank_by_edge": 4.0,
+      "blocking_pairs": [
+        [
+          "C1",
+          "E1"
+        ],
+        [
+          "C4",
+          "E2"
+        ],
+        [
+          "C5",
+          "E1"
+        ]
+      ]
+    }
+  },
+  "edge_composition": {
+    "preference": {
+      "E1": {
+        "clients": [
+          "C1",
+          "C3",
+          "C5"
+        ],
+        "total_samples": 3600,
+        "digit_counts": [
+          400,
+          400,
+          400,
+          400,
+          400,
+          400,
+          300,
+          300,
+          300,
+          300
+        ],
+        "digit_kinds": 10,
+        "missing_digits": [],
+        "entropy_bits": 3.3082708345352603
+      },
+      "E2": {
+        "clients": [
+          "C2",
+          "C4",
+          "C6"
+        ],
+        "total_samples": 3600,
+        "digit_counts": [
+          400,
+          400,
+          400,
+          400,
+          400,
+          400,
+          300,
+          300,
+          300,
+          300
+        ],
+        "digit_kinds": 10,
+        "missing_digits": [],
+        "entropy_bits": 3.3082708345352603
+      }
+    },
+    "random": {
+      "E1": {
+        "clients": [
+          "C2",
+          "C3",
+          "C4"
+        ],
+        "total_samples": 3600,
+        "digit_counts": [
+          400,
+          400,
+          400,
+          400,
+          400,
+          400,
+          300,
+          300,
+          300,
+          300
+        ],
+        "digit_kinds": 10,
+        "missing_digits": [],
+        "entropy_bits": 3.3082708345352603
+      },
+      "E2": {
+        "clients": [
+          "C1",
+          "C5",
+          "C6"
+        ],
+        "total_samples": 3600,
+        "digit_counts": [
+          400,
+          400,
+          400,
+          400,
+          400,
+          400,
+          300,
+          300,
+          300,
+          300
+        ],
+        "digit_kinds": 10,
+        "missing_digits": [],
+        "entropy_bits": 3.3082708345352603
+      }
+    }
+  },
+  "random_seed_repeats": {
+    "seeds": 100,
+    "seed_range": [
+      1,
+      100
+    ],
+    "mean_first_choice": 2.78,
+    "stable_ratio": 0.02,
+    "all_digits_both_edges_ratio": 0.46,
+    "first_choice_histogram": {
+      "1": 25,
+      "3": 61,
+      "5": 14
+    }
+  },
+  "training": {
+    "final": {
+      "preference": {
+        "accuracy": 0.8044,
+        "loss": 0.9881367087364197
+      },
+      "random": {
+        "accuracy": 0.8044,
+        "loss": 0.9881367087364197
+      }
+    },
+    "max_abs_accuracy_diff": 0.0,
+    "max_abs_loss_diff": 0.0,
+    "max_abs_per_digit_accuracy_diff": 0.0
+  },
+  "execution": {
+    "preference": {
+      "mean_round_ms": 634.8629350000001,
+      "mean_edge_aggregation_ms": 0.15763250000013773,
+      "requests": 340,
+      "succeeded": 340,
+      "latency_ms": {
+        "엣지 → 중앙": {
+          "mean": 21.478325,
+          "max": 49.611,
+          "count": 80
+        },
+        "클라이언트 → 엣지": {
+          "mean": 27.20411666666667,
+          "max": 81.853,
+          "count": 240
+        },
+        "평가 → 중앙": {
+          "mean": 16.602300000000003,
+          "max": 32.048,
+          "count": 20
+        }
+      }
+    },
+    "random": {
+      "mean_round_ms": 554.818565,
+      "mean_edge_aggregation_ms": 0.14873499999991657,
+      "requests": 340,
+      "succeeded": 340,
+      "latency_ms": {
+        "엣지 → 중앙": {
+          "mean": 19.991850000000003,
+          "max": 49.778,
+          "count": 80
+        },
+        "클라이언트 → 엣지": {
+          "mean": 22.914424999999994,
+          "max": 80.099,
+          "count": 240
+        },
+        "평가 → 중앙": {
+          "mean": 15.141200000000001,
+          "max": 32.804,
+          "count": 20
+        }
+      }
+    }
+  }
+}

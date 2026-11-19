@@ -62,6 +62,8 @@ hierarchical-fl-monitor/
 ├── assign/            클라이언트 배정 (선호 기반, 무작위) — B
 ├── run_experiment.py  계층적 연합학습 실험 실행 (배정 → 서버 실행 → 라운드 반복)
 ├── tests/             집계 계산·서버 API 검사
+├── experiments/       배정 방식 비교 보고서 생성 — B
+├── reports/           비교 보고서 (표·그래프)
 ├── web/               웹 모니터링 화면 — C
 ├── configs/           실험 설정, 선호 순위
 ├── logs/              제출용 실험 로그
@@ -107,3 +109,12 @@ python run_experiment.py --rounds 20 --algorithm fedprox      # FedProx
 python -m server.verify_run runs/<실험 ID>     # 배정 제약·모델 버전·통신 기록 검사
 python -m unittest discover -s tests -t .      # 집계 계산·서버 API 테스트
 ```
+
+**5. 배정 방식 비교 보고서**
+
+```bash
+python -m experiments.compare_assignments      # 기본: logs/sample_pref_fedavg_20r vs logs/sample_rand_fedavg_20r
+python -m experiments.compare_assignments --preference runs/<ID1> --random runs/<ID2> --out reports/<폴더>
+```
+
+결과: [reports/assignment_comparison/comparison.md](reports/assignment_comparison/comparison.md) (선호 충족도·엣지별 숫자 분포·학습 성능·실행 기록 표와 그래프)
