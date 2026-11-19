@@ -1,17 +1,18 @@
 # MNIST 연합학습 및 학습 로그
 
-[FedProx 공개 저장소](https://github.com/litian96/FedProx)의 모델과 FedAvg 코드를 활용한 학습·집계 모듈입니다. MNIST를 6개 클라이언트에 분할하고, CPU에서 클라이언트를 순차 학습한 뒤 모델 파라미터를 집계합니다. 클라이언트별·라운드별 결과는 웹 시스템에서 읽을 수 있도록 JSON으로 저장합니다.
+[FedProx 공개 저장소](https://github.com/litian96/FedProx)의 모델, FedAvg 집계 코드, FedProx 최적화기를 활용한 학습·집계 모듈입니다. MNIST를 6개 클라이언트에 분할하고, CPU에서 클라이언트를 순차 학습한 뒤 모델 파라미터를 집계합니다. 클라이언트별·라운드별 결과는 웹 시스템에서 읽을 수 있도록 JSON으로 저장합니다.
 
 ## 현재 구현 범위
 
 - 클라이언트 6개에 대한 비독립·비동일 분포(Non-IID) 데이터 분할
 - 분할 시드, 원본 인덱스, 클라이언트별 숫자 분포 저장
 - 모든 클라이언트가 같은 글로벌 모델에서 시작하는 순차 로컬 학습
-- 학습 표본 수를 가중치로 사용하는 중앙 FedAvg 집계
+- 학습 표본 수를 가중치로 사용하는 단일 중앙 서버 집계
+- 동일한 집계·평가 조건에서 FedAvg와 FedProx 로컬 학습 비교
 - 공통 테스트 데이터에 대한 정확도·손실 및 글로벌 모델의 숫자별 정확도 평가
 - 중복 정보를 줄인 클라이언트별·라운드별 JSON 로그 저장
 
-현재 실행은 하나의 프로세스 안에서 동작하는 중앙 FedAvg입니다. 엣지 서버 2개를 거치는 계층형 집계와 Flask HTTP 통신은 추후 연동할 부분입니다. 현재 로그의 `edge_id`는 `null`이며, 실행 설정에는 `transport="in_process"`, `http_communication_measured=false`가 기록됩니다.
+FedAvg와 FedProx 모두 하나의 프로세스 안에서 단일 중앙 서버로 실행합니다. 엣지 서버 2개를 거치는 계층형 집계와 Flask HTTP 통신은 추후 연동할 부분입니다. 현재 로그의 `edge_id`는 `null`이며, 실행 설정에는 `transport="in_process"`, `http_communication_measured=false`가 기록됩니다.
 
 ## 주요 파일
 
@@ -21,7 +22,7 @@
 |---|---|
 | `prepare_mnist_split.py` | MNIST 다운로드 및 클라이언트별 분할 |
 | `pdf_mnist_loader.py` | NPZ 로드, 전처리, 분할 정보 검증 |
-| `run_pdf_fedavg.py` | 프로젝트 학습 실행 진입점 |
+| `run_pdf_fedavg.py` | 프로젝트 학습 실행 진입점, `--optimizer` 및 `--mu` 옵션 처리 |
 | `logged_fedavg.py` | 원본 FedAvg 학습 흐름에 평가·로그 기록 추가 |
 | `training_logs.py` | 클라이언트별·라운드별 JSON 기록 |
 | `flearn/` | 원본 모델, 클라이언트, 집계 및 학습 코드 |
@@ -127,10 +128,12 @@ python run_pdf_fedavg.py --rounds 20 --epochs 1 --batch-size 64 --learning-rate 
 
 | 옵션 | 기본값 | 의미 |
 |---|---|---|
+| `--optimizer` | `fedavg` | 로컬 학습 방식 선택 (`fedavg` 또는 `fedprox`) |
+| `--mu` | `0.0` | FedProx 근접항의 강도. 0 이상의 유한값 |
 | `--rounds` | `2` | 글로벌 집계 라운드 수 |
 | `--epochs` | `1` | 라운드당 클라이언트의 로컬 epoch 수 |
 | `--batch-size` | `64` | 로컬 미니배치 크기 |
-| `--learning-rate` | `0.01` | SGD 학습률 |
+| `--learning-rate` | `0.01` | 로컬 학습률 |
 | `--seed` | `42` | 학습 시드 |
 | `--data-dir` | `data/mnist/project_split_seed42_n1200` | 준비된 분할 데이터 폴더 |
 | `--output` | `runs/pdf_fedavg_<실행 식별자>` | 실행 결과 폴더 |
@@ -145,13 +148,28 @@ python run_pdf_fedavg.py --rounds 20 --epochs 1 --batch-size 64 --learning-rate 
 python run_pdf_fedavg.py --rounds 2 --output runs/demo_01
 ```
 
+### FedAvg와 FedProx 비교
+
+두 방식은 같은 단일 중앙 서버에서 클라이언트를 순차 학습하고, 학습 표본 수로 가중 평균합니다. FedAvg는 기본 SGD를 사용합니다. FedProx는 라운드 시작 시점의 글로벌 모델을 기준으로 로컬 모델이 멀어질수록 커지는 근접항을 추가합니다.
+
+아래 명령은 같은 데이터 분할, 학습 시드, 라운드 수, 로컬 epoch, 배치 크기, 학습률로 두 방식을 각각 실행합니다.
+
+```bash
+python run_pdf_fedavg.py --optimizer fedavg --rounds 2 --seed 42
+python run_pdf_fedavg.py --optimizer fedprox --mu 0.01 --rounds 2 --seed 42
+```
+
+`--mu`는 FedProx 근접항의 강도입니다. 기본값 `0.0`에서는 근접항이 0이 되므로 같은 조건에서 FedAvg와 결과가 일치하는지 확인할 수 있습니다. 근접항의 효과를 비교할 때는 `0.01`과 같은 양수를 지정합니다.
+
+FedProx 실행에서도 상속한 초기화 메시지 `Using Federated avg to Train`이 출력됩니다. 실제 실행 방식과 근접항 계수는 각 결과 폴더의 `run_config.json`에 기록된 `optimizer`와 `mu`에서 확인합니다. 두 방식의 라운드별 성능을 비교할 때는 `logs/rounds/`의 `global_model_metrics`를 사용합니다.
+
 ## 실행 결과와 웹 연동
 
 기본 결과 폴더는 `runs/` 아래에 실행마다 새로 생성됩니다.
 
 | 결과 폴더 내부 경로 | 내용 |
 |---|---|
-| `run_config.json` | 학습 설정, 전처리, 데이터 분할 정보, 실행 방식 |
+| `run_config.json` | 학습 방식(`optimizer`, `mu`), 학습 설정, 전처리, 데이터 분할 정보, 실행 방식 |
 | `result.json` | 완료 라운드 수 및 최종 결과 파일의 경로 |
 | `final_model.npz` | 집계된 최종 모델 파라미터 |
 | `logs/index.json` | 실행 상태, 로그 파일 목록, 공통 평가 데이터 정보 |
@@ -161,7 +179,7 @@ python run_pdf_fedavg.py --rounds 2 --output runs/demo_01
 
 로그는 UTF-8 JSON이며 스키마 버전은 `2`입니다. 정확도는 `0~1`, 소요 시간은 `ms`, 시각은 UTC의 ISO 8601 문자열로 저장합니다. 웹에서 백분율로 표시할 때는 정확도에 100을 곱합니다.
 
-숫자 분포와 학습 표본 수는 클라이언트 파일의 고정 정보에 한 번 저장합니다. 학습률·epoch·배치 크기는 `run_config.json`에 저장하고, 매 라운드 달라지는 손실·정확도·소요 시간은 각 클라이언트의 `records`에 추가합니다.
+숫자 분포와 학습 표본 수는 클라이언트 파일의 고정 정보에 한 번 저장합니다. 학습 방식·근접항 계수·학습률·epoch·배치 크기는 `run_config.json`에 저장하고, 매 라운드 달라지는 손실·정확도·소요 시간은 각 클라이언트의 `records`에 추가합니다.
 
 웹에서 읽는 순서는 다음과 같습니다.
 
@@ -185,7 +203,7 @@ python run_pdf_fedavg.py --rounds 2 --output runs/demo_01
 ## 공개 코드 활용 및 출처
 
 - 원본 저장소: [litian96/FedProx](https://github.com/litian96/FedProx)
-- 재사용한 구성: MNIST 모델, 클라이언트 로컬 학습, FedAvg 서버 기반 클래스, 표본 수 기반 집계
+- 재사용한 구성: MNIST 모델, 클라이언트 로컬 학습, FedAvg 서버 기반 클래스, 표본 수 기반 집계, FedProx 최적화기
 - 프로젝트에서 추가한 구성: MNIST 분할·검증, NPZ 연결, 실행 스크립트, 클라이언트별·라운드별 JSON 로그
 - MNIST 원본 파일: [TensorFlow Keras MNIST 배포 파일](https://storage.googleapis.com/tensorflow/tf-keras-datasets/mnist.npz)
 
