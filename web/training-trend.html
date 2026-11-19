@@ -1,0 +1,2042 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Hierarchical FL Monitor · Experiment dashboard</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172e40;
+      --sub: #435c6a;
+      --line: #cad9df;
+      --canvas: #eff4f6;
+      --paper: #fff;
+      --teal: #007969;
+      --blue: #345f9d;
+      --hot: #ab4d00;
+      --warn: #ac344e;
+      --soft: #e7f1f1
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 1rem
+    }
+
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font: 16px/1.45 Inter, "Segoe UI", system-ui, sans-serif;
+      font-variant-numeric: tabular-nums
+    }
+
+    main {
+      max-width: 2040px;
+      margin: auto;
+      padding: 0 clamp(12px, 2.4vw, 46px) 36px
+    }
+
+    header {
+      background: #153345;
+      color: #fff;
+      border-bottom: 4px solid #62bdad
+    }
+
+    header .inside {
+      max-width: 2040px;
+      margin: auto;
+      padding: 19px clamp(12px, 2.4vw, 46px);
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      align-items: center;
+      flex-wrap: wrap
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    p {
+      margin: 0
+    }
+
+    h1 {
+      font-size: clamp(1.35rem, 2.1vw, 2rem);
+      letter-spacing: -.03em
+    }
+
+    header p {
+      color: #c9dce4;
+      font-size: .875rem
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      letter-spacing: -.025em
+    }
+
+    h3 {
+      font-size: 1.04rem;
+      line-height: 1.25
+    }
+
+    h4 {
+      font-size: .9rem;
+      margin: 12px 0 4px
+    }
+
+    a {
+      color: #205d86
+    }
+
+    button,
+    select,
+    input {
+      font: inherit;
+      color: inherit
+    }
+
+    button,
+    .filebtn,
+    select {
+      border: 1px solid #a9bdc6;
+      border-radius: 6px;
+      background: white;
+      padding: 7px 11px;
+      font-size: .875rem;
+      line-height: 1.35
+    }
+
+    button,
+    .filebtn {
+      cursor: pointer
+    }
+
+    button:hover,
+    .filebtn:hover {
+      background: #ecf5f4
+    }
+
+    button:focus-visible,
+    select:focus-visible,
+    a:focus-visible,
+    summary:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 3px solid #e58830;
+      outline-offset: 2px
+    }
+
+    button:disabled {
+      opacity: .55;
+      cursor: default
+    }
+
+    header button {
+      background: #24495b;
+      color: #fff;
+      border-color: #607f8d
+    }
+
+    header button:hover {
+      background: #345e70
+    }
+
+    label {
+      font-size: .88rem
+    }
+
+    select {
+      max-width: 100%
+    }
+
+    .bar {
+      display: flex;
+      align-items: flex-end;
+      gap: 10px 16px;
+      flex-wrap: wrap;
+      padding: 16px 0 10px
+    }
+
+    .bar label,
+    .chart-opt {
+      display: grid;
+      gap: 3px
+    }
+
+    .bar label>span,
+    .chart-opt>span,
+    .sub {
+      color: var(--sub);
+      font-size: .82rem
+    }
+
+    .bar select {
+      min-height: 35px
+    }
+
+    .bar .clear {
+      margin-bottom: 0
+    }
+
+    .status {
+      font-size: .85rem;
+      color: var(--sub);
+      margin: 0 0 8px
+    }
+
+    .status.error,
+    .error {
+      color: #922e42
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 8px;
+      margin: 8px 0 12px
+    }
+
+    .metric {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      padding: 10px 12px
+    }
+
+    .metric span,
+    .metric small {
+      display: block;
+      color: var(--sub);
+      font-size: .8rem
+    }
+
+    .metric strong {
+      display: block;
+      font-size: clamp(1.22rem, 1.7vw, 1.7rem);
+      line-height: 1.35
+    }
+
+    .jump {
+      display: flex;
+      align-items: center;
+      gap: 6px 16px;
+      flex-wrap: wrap;
+      border-block: 1px solid var(--line);
+      padding: 9px 0;
+      font-size: .88rem
+    }
+
+    .jump a {
+      text-decoration: none;
+      font-weight: 650
+    }
+
+    .jump a:hover {
+      text-decoration: underline
+    }
+
+    .focus-read {
+      margin-left: auto;
+      color: var(--hot);
+      font-weight: 650
+    }
+
+    .section {
+      margin-top: 23px
+    }
+
+    .section>h2 {
+      margin-bottom: 9px
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      align-items: start
+    }
+
+    .card {
+      align-self: stretch;
+      min-width: 0;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: var(--paper);
+      padding: clamp(12px, 1.2vw, 19px);
+      overflow: hidden
+    }
+
+    .wide {
+      grid-column: span 2
+    }
+
+    .all {
+      grid-column: 1/-1
+    }
+
+    .card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap
+    }
+
+    .card-head select {
+      max-width: min(100%, 260px);
+      padding: 4px 7px
+    }
+
+    .caption,
+    .note,
+    .legend {
+      font-size: .82rem;
+      color: var(--sub);
+      margin: 5px 0
+    }
+
+    .note {
+      border-left: 3px solid #94adae;
+      padding-left: 9px
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3px 12px
+    }
+
+    .legend i {
+      display: inline-block;
+      width: 10px;
+      height: 3px;
+      margin: 0 4px 3px 0;
+      background: var(--c);
+      border-radius: 2px
+    }
+
+    .plot {
+      width: 100%;
+      height: auto;
+      display: block;
+      max-height: 420px
+    }
+
+    .plot text {
+      font-family: Inter, system-ui, sans-serif;
+      fill: #3e5868;
+      font-size: 13px
+    }
+
+    .plot .ax {
+      stroke: #d8e3e7;
+      stroke-width: 1
+    }
+
+    .plot [data-pick],
+    .plot [data-round] {
+      cursor: pointer
+    }
+
+    .scroll {
+      overflow: auto;
+      max-width: 100%;
+      max-height: 390px
+    }
+
+    .heat-scroll {
+      overflow: auto
+    }
+
+    .tbl {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: .84rem;
+      margin: 6px 0 3px
+    }
+
+    .tbl th,
+    .tbl td {
+      padding: 5px 7px;
+      text-align: left;
+      border-bottom: 1px solid #e2eaed;
+      white-space: nowrap
+    }
+
+    .tbl th {
+      color: var(--sub);
+      font-weight: 650
+    }
+
+    .tbl td.num,
+    .tbl th.num {
+      text-align: right
+    }
+
+    .tbl .chosen {
+      font-weight: 700;
+      color: #005c4b;
+      background: #e2f3ed
+    }
+
+    .tbl .active-row {
+      background: #f2f6f7
+    }
+
+    .minibtn {
+      border: none;
+      background: none;
+      color: #18577e;
+      padding: 1px 3px;
+      font-weight: 650;
+      text-decoration: underline;
+      text-underline-offset: 3px
+    }
+
+    .mini {
+      width: 84px;
+      height: 22px;
+      display: block
+    }
+
+    .heat {
+      border-spacing: 2px;
+      width: 100%;
+      font-size: .78rem;
+      text-align: center
+    }
+
+    .heat th {
+      text-align: center;
+      font-weight: 550;
+      color: var(--sub)
+    }
+
+    .heat th:first-child {
+      text-align: left
+    }
+
+    .heat td {
+      padding: 0;
+      min-width: 12px;
+      height: 19px;
+      background: #e5eaed;
+      font-size: .77rem;
+      line-height: 1;
+      text-align: center
+    }
+
+    .heat .roundcell {
+      cursor: pointer
+    }
+
+    .heat .pickround {
+      outline: 1.5px solid #be6518;
+      outline-offset: -1px
+    }
+
+    .heat .item-label {
+      text-align: left;
+      white-space: nowrap
+    }
+
+    .is-dim {
+      opacity: .22
+    }
+
+    .is-hot {
+      --match: #bc5b09
+    }
+
+    .plot .is-hot path.series,
+    .plot path.is-hot,
+    .plot .is-hot line.pickline {
+      stroke: #cc650e !important;
+      stroke-width: 3
+    }
+
+    .plot .is-hot circle,
+    .plot circle.is-hot {
+      stroke: #b45500;
+      stroke-width: 2.5
+    }
+
+    .tbl tr.is-hot,
+    .heat tr.is-hot>th,
+    .tbl .is-hot,
+    .key.is-hot {
+      background: #fff0d8
+    }
+
+    .heat tr.is-hot>td {
+      box-shadow: inset 0 -2px #c36612
+    }
+
+    .key {
+      cursor: pointer
+    }
+
+    .chip {
+      display: inline-block;
+      border: 1px solid #c4d5da;
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-size: .78rem;
+      margin-right: 4px
+    }
+
+    .controls {
+      display: flex;
+      gap: 8px 14px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin: 6px 0
+    }
+
+    .controls label {
+      display: flex;
+      gap: 6px;
+      align-items: center
+    }
+
+    .controls select {
+      padding: 3px 5px
+    }
+
+    .dlist {
+      display: grid;
+      gap: 4px;
+      padding: 0;
+      margin: 8px 0;
+      list-style: none
+    }
+
+    .dlist li {
+      display: grid;
+      grid-template-columns: 3rem 1fr 4.5rem;
+      gap: 8px;
+      align-items: center;
+      font-size: .83rem
+    }
+
+    .dlist li span:last-child {
+      text-align: right
+    }
+
+    .track {
+      height: 8px;
+      background: #dfe9ed;
+      border-radius: 4px;
+      display: block
+    }
+
+    .track i {
+      background: var(--teal);
+      height: 100%;
+      display: block;
+      border-radius: 4px
+    }
+
+    .pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px
+    }
+
+    .submetric {
+      display: inline-block;
+      font-weight: 680;
+      margin-right: 12px
+    }
+
+    .submetric small {
+      font-weight: 400;
+      color: var(--sub)
+    }
+
+    details {
+      margin-top: 8px
+    }
+
+    summary {
+      cursor: pointer;
+      color: #27546a;
+      font-size: .9rem;
+      font-weight: 620
+    }
+
+    details p {
+      margin: 7px 0
+    }
+
+    .toolbox {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      padding: 10px 12px;
+      margin: 12px 0
+    }
+
+    code {
+      font: .85em ui-monospace, monospace;
+      overflow-wrap: anywhere
+    }
+
+    footer {
+      margin-top: 20px;
+      font-size: .85rem;
+      color: var(--sub)
+    }
+
+    [hidden] {
+      display: none !important
+    }
+
+    @media(min-width:1800px) {
+      #sections {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0 15px;
+        align-items: start
+      }
+
+      .section .grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr))
+      }
+    }
+
+    @media(max-width:1050px) {
+      .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+      }
+
+      .wide {
+        grid-column: span 2
+      }
+
+      .all {
+        grid-column: 1/-1
+      }
+    }
+
+    @media(max-width:680px) {
+
+      .grid,
+      .pair {
+        grid-template-columns: 1fr
+      }
+
+      .wide,
+      .all {
+        grid-column: auto
+      }
+
+      .focus-read {
+        margin-left: 0
+      }
+
+      .bar {
+        gap: 7px
+      }
+
+      .bar label {
+        max-width: 100%
+      }
+
+      .bar label:first-child {
+        width: 100%
+      }
+
+      .metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+      }
+
+      .card {
+        padding: 12px
+      }
+
+      .jump {
+        gap: 5px 12px
+      }
+
+      .section {
+        margin-top: 16px
+      }
+
+      .plot text {
+        font-size: 14px
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      html {
+        scroll-behavior: auto
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="inside">
+      <div>
+        <h1>Hierarchical FL Monitor</h1>
+        <p>MNIST federation · experiment dashboard</p>
+      </div>
+      <div><button id="add-run" type="button">Open run folder</button> <input id="folder" type="file" webkitdirectory
+          multiple hidden></div>
+    </div>
+  </header>
+  <main>
+    <div class="bar">
+      <label><span>Experiment</span><select id="run" aria-label="Experiment"></select></label>
+      <label><span>Round</span><select id="round" aria-label="Round"></select></label>
+      <label><span>Highlight</span><select id="focus" aria-label="Highlight"></select></label>
+      <label><span>Communication records</span><select id="event-source" aria-label="Communication records">
+          <option value="measured">Measured</option>
+          <option value="all">Measured + injected</option>
+          <option value="injected">Injected only</option>
+        </select></label>
+      <button type="button" id="clear">Clear highlight</button>
+    </div>
+    <p class="status" id="status" role="status">Loading experiment logs…</p>
+    <div id="main-data" hidden>
+      <div id="metrics" class="metrics"></div>
+      <nav class="jump" aria-label="Dashboard sections"><a href="#hierarchy">Hierarchy &amp; assignment</a><a
+          href="#communication">Communication</a><a href="#clients">Data &amp; clients</a><a href="#performance">Model
+          &amp; cost</a><span id="focus-read" class="focus-read" aria-live="polite"></span></nav>
+      <div id="sections"></div>
+    </div>
+    <details class="toolbox" id="data-tools">
+      <summary>Run files and additional measurements</summary>
+      <p>Open a project experiment folder containing <code>result.json</code> or <code>logs/index.json</code>. You can
+        also select a parent folder containing several runs. Files are read in this browser.</p>
+      <div id="provenance"></div>
+      <p>For new measurements, save the recorder in <code>web/</code> and run
+        <code>python web/record_dashboard.py</code> from the repository root in the team's fedprox environment. It
+        creates matched FedAvg and FedProx runs and records extra diagnostics in their log folders.
+      </p><button id="get-recorder" type="button">Download experiment recorder</button>
+    </details>
+    <footer>Hierarchical FL Monitor · Team 3</footer>
+  </main>
+
+  <script id="sample-snapshot"
+    type="application/octet-stream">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</script>
+  <script id="recorder-source" type="text/plain">
+"""Record extra dashboard measurements using the team's Python 3.6 / TF 1.10 environment.
+
+From the repository root: python web/record_dashboard.py
+Select the printed output folder with "Open run folder" on the dashboard.
+The normal server, assignment, optimizer, data loader and training writer are reused.
+"""
+import argparse
+from datetime import datetime
+import json
+import math
+import os
+from pathlib import Path
+import runpy
+import subprocess
+import sys
+import threading
+import time
+
+ROOT = Path(__file__).resolve().parent.parent
+if not (ROOT / "run_experiment.py").is_file() and (Path.cwd() / "run_experiment.py").is_file():
+    ROOT = Path.cwd()
+sys.path.insert(0, str(ROOT / "FedProx"))
+sys.path.insert(0, str(ROOT))
+SCRIPT = str(Path(__file__).resolve())
+
+
+def read_json(path):
+    with Path(path).open(encoding="utf-8") as stream:
+        return json.load(stream)
+
+
+def write_json(path, obj):
+    path = Path(path)
+    tmp = path.with_name(path.name + ".tmp")
+    with tmp.open("w", encoding="utf-8") as stream:
+        json.dump(obj, stream, ensure_ascii=False, allow_nan=False, indent=2)
+        stream.write("\n")
+    os.replace(str(tmp), str(path))
+
+
+def peak_rss_mib():
+    if os.name == "posix":
+        import resource
+        value = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+        return value / (1024.0 ** 2 if sys.platform == "darwin" else 1024.0)
+    if os.name == "nt":
+        import ctypes
+        from ctypes import wintypes
+
+        class Counters(ctypes.Structure):
+            _fields_ = [("cb", wintypes.DWORD), ("PageFaultCount", wintypes.DWORD)]
+            _fields_ += [(name, ctypes.c_size_t) for name in
+                         ("PeakWorkingSetSize", "WorkingSetSize", "QuotaPeakPagedPoolUsage",
+                          "QuotaPagedPoolUsage", "QuotaPeakNonPagedPoolUsage",
+                          "QuotaNonPagedPoolUsage", "PagefileUsage", "PeakPagefileUsage")]
+
+        mem = Counters()
+        mem.cb = ctypes.sizeof(mem)
+        kernel = ctypes.windll.kernel32
+        kernel.GetCurrentProcess.restype = wintypes.HANDLE
+        fn = ctypes.windll.psapi.GetProcessMemoryInfo
+        fn.argtypes = [wintypes.HANDLE, ctypes.POINTER(Counters), wintypes.DWORD]
+        if fn(kernel.GetCurrentProcess(), ctypes.byref(mem), mem.cb):
+            return mem.PeakWorkingSetSize / 1024.0 ** 2
+    return None
+
+
+def measure_model(params, test):
+    """Common-test confusion matrix, accuracy, digit recall and macro F1 for MCLR."""
+    import numpy as np
+    w, b = [np.asarray(p, dtype=np.float32) for p in params]
+    pred = np.argmax(np.matmul(np.asarray(test["x"], dtype=np.float32), w) + b, axis=1)
+    y = np.asarray(test["y"], dtype=np.int64)
+    matrix = np.bincount(10 * y + pred, minlength=100).reshape(10, 10)
+    tp = np.diag(matrix).astype(float)
+    target = matrix.sum(axis=1)
+    denom = target + matrix.sum(axis=0)
+    f1 = np.divide(2 * tp, denom, out=np.zeros(10), where=denom != 0)
+    return {"accuracy": float(tp.sum() / len(y)), "macro_f1": float(f1.mean()),
+            "per_digit": {str(i): {"accuracy": float(tp[i] / target[i]) if target[i] else None}
+                          for i in range(10)}}
+
+
+def update_cosines(deltas):
+    import numpy as np
+    lengths = {k: float(np.linalg.norm(v)) for k, v in deltas.items()}
+    matrix = {}
+    for a, x in deltas.items():
+        row = {}
+        for b, y in deltas.items():
+            denom = lengths[a] * lengths[b]
+            row[b] = float(np.clip(np.dot(x, y) / denom, -1, 1)) if denom else None
+        matrix[a] = row
+    return matrix
+
+
+def body_size(body):
+    if body is None:
+        return 0
+    if isinstance(body, str):
+        return len(body.encode("utf-8"))
+    if isinstance(body, (bytes, bytearray, memoryview)):
+        return len(body)
+    return None
+
+
+def capture_requests(original, run_dir, model_hook=None):
+    """Measure successful HTTP body lengths. Each process has a separate append log."""
+    lock = threading.Lock()
+    path = Path(run_dir) / "logs" / ("dashboard-transfer-%d.jsonl" % os.getpid())
+
+    def measured(session, logger, method, url, src, dst, endpoint, round_number,
+                 model_version, timeout, **kwargs):
+        response = original(session, logger, method, url, src, dst, endpoint,
+                            round_number, model_version, timeout, **kwargs)
+        item = {"round": int(round_number), "src": src, "dst": dst, "method": method,
+                "endpoint": endpoint, "request_bytes": body_size(response.request.body),
+                "response_bytes": len(response.content)}
+        with lock, path.open("a", encoding="utf-8") as stream:
+            stream.write(json.dumps(item, separators=(",", ":")) + "\n")
+        if model_hook is not None:
+            model_hook(src, dst, method, endpoint, round_number, kwargs, response)
+        return response
+    return measured
+
+
+def serve_recorded(run_dir, module, arguments):
+    if module not in ("server.edge", "server.central"):
+        raise ValueError("Unknown experiment server")
+    import server.common as common
+    common.timed_request = capture_requests(common.timed_request, run_dir)
+    sys.argv = [module] + arguments
+    runpy.run_module(module, run_name="__main__", alter_sys=True)
+
+
+class ServerLauncher(object):
+    """Apply instrumentation only to the child Flask processes launched by this run."""
+    def __init__(self, run_dir):
+        self.run_dir = run_dir
+
+    def __getattr__(self, name):
+        return getattr(subprocess, name)
+
+    def Popen(self, argv, **kwargs):
+        if len(argv) >= 3 and argv[1] == "-m" and argv[2] in ("server.edge", "server.central"):
+            argv = [argv[0], SCRIPT, "_server", str(self.run_dir), argv[2]] + argv[3:]
+        return subprocess.Popen(argv, **kwargs)
+
+
+def run_instrumented(run_dir, arguments):
+    import numpy as np
+    import run_experiment as runner
+    from server.common import bytes_to_params
+    from types import SimpleNamespace
+
+    ctx = SimpleNamespace(test=None, received={}, deltas={}, global_params=None,
+                          measurements={}, wall=0., cpu=0.)
+    load = runner.load_pdf_mnist
+
+    def load_data(*args, **kwargs):
+        dataset, common_test, manifest = load(*args, **kwargs)
+        ctx.test = common_test
+        return dataset, common_test, manifest
+
+    def observe(src, dst, method, endpoint, n, kw, response):
+        if method == "GET" and endpoint == "/model":
+            p = bytes_to_params(response.content)
+            if src == runner.EVALUATOR_ID:
+                ctx.global_params = p
+            else:
+                ctx.received[src] = p
+        elif method == "POST" and endpoint == "/submit" and src in ctx.received:
+            after = bytes_to_params(kw["files"]["weights"][1])
+            before = ctx.received.pop(src)
+            ctx.deltas[src] = np.concatenate([(a.astype(np.float64) - b).ravel()
+                                              for a, b in zip(after, before)])
+
+    class Writer(runner.HierarchicalLogWriter):
+        def begin_round(self, n, version):
+            ctx.deltas.clear()
+            ctx.received.clear()
+            ctx.global_params = None
+            result = super(Writer, self).begin_round(n, version)
+            ctx.wall, ctx.cpu = time.perf_counter(), time.process_time()
+            return result
+
+        def finish_round(self, n, metrics, timing):
+            elapsed = time.perf_counter() - ctx.wall
+            cpu = time.process_time() - ctx.cpu
+            result = super(Writer, self).finish_round(n, metrics, timing)
+            details = {"cpu_pct": 100 * cpu / elapsed if elapsed else None,
+                       "peak_rss_mib": peak_rss_mib(), "update_cosine": update_cosines(ctx.deltas)}
+            if ctx.global_params is not None:
+                evaluation = measure_model(ctx.global_params, ctx.test)
+                if abs(evaluation["accuracy"] - metrics["accuracy"]) > 1.0 / len(ctx.test["y"]):
+                    raise ValueError("Dashboard evaluation disagrees with the common-test training log")
+                details["macro_f1"] = evaluation["macro_f1"]
+            ctx.measurements[str(n)] = details
+            return result
+
+    runner.load_pdf_mnist = load_data
+    runner.HierarchicalLogWriter = Writer
+    runner.timed_request = capture_requests(runner.timed_request, run_dir, observe)
+    runner.subprocess = ServerLauncher(run_dir)
+    sys.argv = ["run_experiment.py"] + arguments
+    runner.main()
+
+    initial = bytes_to_params((run_dir / "initial_model.npz").read_bytes())
+    ctx.measurements["0"] = {"macro_f1": measure_model(initial, ctx.test)["macro_f1"]}
+    transfers = []
+    for path in sorted((run_dir / "logs").glob("dashboard-transfer-*.jsonl")):
+        with path.open(encoding="utf-8") as stream:
+            transfers.extend(json.loads(line) for line in stream if line.strip())
+    index_path = run_dir / "logs" / "index.json"
+    index = read_json(index_path)
+    sidecar = {"schema_version": 1, "experiment_id": index["experiment_id"],
+               "scope": "trainer process CPU and peak RSS; successful HTTP bodies exclude headers",
+               "rounds": ctx.measurements, "transfers": transfers}
+    write_json(run_dir / "logs" / "dashboard-extra.json", sidecar)
+    index["dashboard_file"] = "dashboard-extra.json"
+    write_json(index_path, index)
+    for path in sorted((run_dir / "logs").glob("dashboard-transfer-*.jsonl")):
+        path.unlink()
+
+
+def q_aggregate(base, client_solutions, lr, q):
+    """q-FedAvg, Li et al., ICLR 2020, Algorithm 1. All six project clients participate."""
+    import numpy as np
+    l_const = 1.0 / lr
+    total_h = 0.
+    deltas = [np.zeros_like(v, dtype=np.float64) for v in base]
+    for count, local, before_loss in client_solutions:
+        loss = max(float(before_loss), 1.e-10)
+        grad = [(a.astype(np.float64) - b) * l_const for a, b in zip(base, local)]
+        norm_sq = sum(float(np.dot(g.ravel(), g.ravel())) for g in grad)
+        power = loss ** q
+        total_h += count * (q * loss ** (q - 1) * norm_sq + l_const * power)
+        for acc, g in zip(deltas, grad):
+            acc += count * power * g
+    if not math.isfinite(total_h) or total_h <= 0:
+        raise ValueError("q-FedAvg denominator must be finite and positive")
+    return [(w.astype(np.float64) - d / total_h).astype(w.dtype) for w, d in zip(base, deltas)]
+
+
+def independent_comparison(run_dir, mode, q=1.0):
+    """Use the project optimizer, batches, test set and saved initial parameters in a separate execution."""
+    import numpy as np
+    import tensorflow as tf
+    import random
+    from flearn.models.mnist.mclr import Model
+    from flearn.optimizer.pgd import PerturbedGradientDescent
+    from pdf_mnist_loader import load_pdf_mnist
+    from server.common import bytes_to_params, weighted_average
+    cfg = read_json(run_dir / "run_config.json")
+    assignment = read_json(run_dir / cfg["assignment_file"])
+    dataset, common_test, _ = load_pdf_mnist(Path(cfg["data_dir"]))
+    train = dataset[2]
+    ids = sorted(train)
+    initial = bytes_to_params((run_dir / "initial_model.npz").read_bytes())
+    edges = sorted(assignment["edges"])
+    groups = {e: sorted(assignment["edges"][e]["client_ids"]) for e in edges}
+    if mode == "qfedavg":
+        groups = {"qfedavg": ids}
+    proximal = mode == "regional" and cfg["algorithm"] == "fedprox"
+    lr = cfg["learning_rate"]
+    random.seed(1 + cfg["seed"])
+    np.random.seed(12 + cfg["seed"])
+    tf.set_random_seed(123 + cfg["seed"])
+    opt = PerturbedGradientDescent(lr, cfg["mu"]) if proximal else tf.train.GradientDescentOptimizer(lr)
+    tf.reset_default_graph()
+    model = Model(10, opt, cfg["seed"])
+    states = {group: [v.copy() for v in initial] for group in groups}
+    results = {group: [dict(measure_model(initial, common_test), round=0)] for group in groups}
+    try:
+        for n in range(1, cfg["num_rounds"] + 1):
+            for group, members in sorted(groups.items()):
+                start = time.perf_counter()
+                base = states[group]
+                solutions, local_test = [], []
+                for cid in members:
+                    data = train[cid]
+                    model.set_params(base)
+                    if proximal:
+                        opt.set_params(base, model)
+                    before_loss = model.test(data)[1] if mode == "qfedavg" else None
+                    solution, _ = model.solve_inner(data, num_epochs=cfg["num_epochs"], batch_size=cfg["batch_size"])
+                    solutions.append((len(data["y"]), solution, before_loss))
+                    if mode == "qfedavg":
+                        correct, _ = model.test(common_test)
+                        local_test.append(float(correct) / len(common_test["y"]))
+                if mode == "qfedavg":
+                    updated = q_aggregate(base, solutions, lr, q)
+                else:
+                    updated = weighted_average([(count, sol) for count, sol, _ in solutions])
+                states[group] = updated
+                stats = measure_model(updated, common_test)
+                stats.update({"round": n, "duration_ms": (time.perf_counter() - start) * 1000})
+                if local_test:
+                    stats["low"] = float(np.percentile(local_test, 10))
+                results[group].append(stats)
+    finally:
+        model.close()
+    return results
+
+
+def add_baselines(run_dir):
+    side_path = run_dir / "logs" / "dashboard-extra.json"
+    extra = read_json(side_path)
+    regional = independent_comparison(run_dir, "regional")
+    extra["regional"] = [{"edge": edge, "rounds": values} for edge, values in sorted(regional.items())]
+    write_json(side_path, extra)
+    if read_json(run_dir / "run_config.json")["algorithm"] == "fedavg":
+        q = independent_comparison(run_dir, "qfedavg", q=1.)
+        extra["comparators"] = [{"id": "qfedavg", "kind": "algorithm", "q": 1,
+                                 "label": "q-FedAvg · q=1 · in-process",
+                                 "rounds": q["qfedavg"]}]
+        write_json(side_path, extra)
+
+
+def run_suite():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--rounds", type=int, default=20)
+    parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--assignment", choices=("preference", "random"), default="preference")
+    parser.add_argument("--config", type=Path, default=ROOT / "configs" / "experiment.yaml")
+    args = parser.parse_args()
+    if args.rounds < 1:
+        parser.error("--rounds must be positive")
+    if not (ROOT / "run_experiment.py").is_file():
+        parser.error("Save this file inside the repository's web folder")
+    import yaml
+    from pdf_mnist_loader import load_pdf_mnist
+    with args.config.open(encoding="utf-8") as stream:
+        cfg = yaml.safe_load(stream)
+    data_dir = ROOT / cfg["data_dir"]
+    needs_split = not (data_dir / "split_manifest.json").is_file() or not any(data_dir.rglob("*.npz"))
+    if not needs_split:
+        try:
+            load_pdf_mnist(data_dir)
+        except FileNotFoundError:
+            needs_split = True
+    if needs_split:
+        prep = ROOT / "FedProx" / "prepare_mnist_split.py"
+        subprocess.check_call([sys.executable, str(prep)], cwd=str(prep.parent))
+        load_pdf_mnist(data_dir)
+    stamp = datetime.now().strftime("%Y%m%d-%H%M%S-%f")
+    output = ROOT / "runs" / ("dashboard-" + stamp)
+    output.mkdir(parents=True)
+    for alg in ("fedavg", "fedprox"):
+        name = "dashboard_{}_{}_s{}_{}".format(args.assignment, alg, args.seed, stamp)
+        directory = output / name
+        cmd = [sys.executable, SCRIPT, "_capture", str(directory),
+               "--config", str(args.config.resolve()), "--output-root", str(output),
+               "--experiment-id", name, "--algorithm", alg, "--assignment", args.assignment,
+               "--rounds", str(args.rounds), "--seed", str(args.seed)]
+        subprocess.check_call(cmd, cwd=str(ROOT))
+        subprocess.check_call([sys.executable, "-m", "server.verify_run", str(directory)], cwd=str(ROOT))
+        subprocess.check_call([sys.executable, SCRIPT, "_baselines", str(directory)], cwd=str(ROOT))
+    print("Open this folder in the dashboard: {}".format(output))
+
+
+if __name__ == "__main__":
+    if len(sys.argv) > 1 and sys.argv[1] == "_server":
+        serve_recorded(Path(sys.argv[2]), sys.argv[3], sys.argv[4:])
+    elif len(sys.argv) > 1 and sys.argv[1] == "_capture":
+        run_instrumented(Path(sys.argv[2]), sys.argv[3:])
+    elif len(sys.argv) > 1 and sys.argv[1] == "_baselines":
+        add_baselines(Path(sys.argv[2]))
+    else:
+        run_suite()
+</script>
+  <script type="module">
+    // Reading experiments and calculating metrics
+    "use strict";
+    const $ = id => document.getElementById(id);
+    const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const num = Number.isFinite;
+    const sum = a => a.reduce((v, x) => v + x, 0);
+    const mean = a => { const v = a.filter(num); return v.length ? sum(v) / v.length : null; };
+    const fmt = (x, d = 2) => num(x) ? x.toFixed(d) : "—";
+    const pct = x => num(x) ? (100 * x).toFixed(2) + "%" : "—";
+    const int = x => num(x) ? x.toLocaleString("en-US") : "—";
+    const natural = (a, b) => String(a).localeCompare(String(b), "en", { numeric: true });
+    const digits = Array.from({ length: 10 }, (_, i) => i);
+    const colors = ["#147b72", "#4f6ca5", "#a05b25", "#836995", "#53773c", "#a44d67", "#506d75", "#73653f"];
+    const dash = "—";
+    const quantile = (values, p) => {
+      const a = values.filter(num).sort((x, y) => x - y);
+      if (!a.length) return null;
+      const k = (a.length - 1) * p, lo = Math.floor(k), hi = Math.ceil(k);
+      return a[lo] + (a[hi] - a[lo]) * (k - lo);
+    };
+    const numericMax = values => values.filter(num).reduce((a, b) => Math.max(a, b), -Infinity);
+    const weighted = items => {
+      const ok = items.filter(([v, w]) => num(v) && num(w) && w > 0);
+      return ok.length ? sum(ok.map(([v, w]) => v * w)) / sum(ok.map(([, w]) => w)) : null;
+    };
+    const runs = new Map();
+    const state = {
+      id: "sample_pref_fedavg_20r", round: null, focus: "", hover: "", source: "measured", demo: null,
+      trend: "global", trainMetric: "accuracy", digit: "count", heat: "latency", flow: "requests", sim: "auto", simView: "tree",
+      contribution: "pareto", resource: "time", algorithmMetric: "accuracy", regionalMetric: "accuracy",
+      logScope: "round", clusterMetric: "common_test_accuracy", comparison: "alg", assignMode: "matrix", rankMode: "quality"
+    };
+    const algorithmName = a => ({ fedavg: "FedAvg", fedprox: "FedProx", qfedavg: "q-FedAvg", qffedavg: "q-FedAvg" }[a] || a || "Unspecified");
+    const assignmentName = a => ({ preference: "Preference", random: "Random" }[a] || a || "Unspecified");
+    const sampleNames = { sample_pref_fedavg_20r: "Preference · FedAvg", sample_rand_fedavg_20r: "Random · FedAvg" };
+    const expName = run => sampleNames[run.id] || (algorithmName(run.cfg.algorithm) + " · " + assignmentName(run.assignment.method) + " · " + run.id);
+    const current = () => runs.get(state.id);
+    const currentPoint = r => r.byRound.get(state.round);
+    const col = (r, id) => id === "central" ? "#18384d" : id === "evaluator" ? "#6b7984" : colors[Math.max(0, r.edges.includes(id) ? r.edges.indexOf(id) : r.ids.indexOf(id)) % colors.length];
+    const eventOK = a => a.success === true;
+    const timeoutEvent = e => /timeout|timed.out/i.test(String(e.error || ""));
+    function getSource(base, files = null) {
+      const root = new URL(base, files ? "https://local-run.invalid/" : location.href);
+      const resolve = (name, parent = root) => {
+        const u = new URL(name, parent);
+        if (u.origin !== root.origin || !u.pathname.startsWith(root.pathname)) throw Error("Log path escapes its experiment folder");
+        return u;
+      };
+      async function read(name, parent = root, optional = false, asText = false) {
+        const u = resolve(name, parent); let body;
+        if (files) {
+          const file = files.get(decodeURIComponent(u.pathname.slice(root.pathname.length)));
+          if (!file) { if (optional) return null; throw Error("Missing " + name); }
+          body = await file.text();
+        } else {
+          const response = await fetch(u);
+          if (!response.ok) { if (optional && response.status === 404) return null; throw Error("HTTP " + response.status + " for " + name); }
+          body = await response.text();
+        }
+        return asText ? body : JSON.parse(body);
+      }
+      return { root, resolve, read, files };
+    }
+    function parseEvents(body, id) {
+      if (body === null) return null;
+      return body.split(/\r?\n/).flatMap((line, i) => {
+        if (!line.trim()) return [];
+        let e; try { e = JSON.parse(line); } catch { throw Error("Invalid communication JSON on line " + (i + 1)); }
+        if (e.experiment_id && e.experiment_id !== id) throw Error("Communication record belongs to a different experiment");
+        return [e];
+      });
+    }
+    async function loadRun(source) {
+      const result = await source.read("result.json", source.root, true);
+      const indexPath = result?.log_index || "logs/index.json";
+      const index = await source.read(indexPath);
+      const base = source.resolve(indexPath);
+      const id = index.experiment_id || result?.experiment_id;
+      if (!id || (result?.experiment_id && result.experiment_id !== id)) throw Error("Inconsistent experiment ID in result and index");
+      const read = (name, optional = false, asText = false) => source.read(name, base, optional, asText);
+      const entries = (index.round_logs || []).slice();
+      if (index.initial_model_file && !entries.some(e => e.round === 0)) entries.unshift({ round: 0, file: index.initial_model_file });
+      const notices = [];
+      async function optionalDoc(path) {
+        const doc = await read(path, true);
+        if (!doc) notices.push("Missing " + path);
+        return doc;
+      }
+      const [cfg, assignment, eventsText, documents, histories, extra] = await Promise.all([
+        optionalDoc(index.run_config_file || "../run_config.json"), optionalDoc(index.assignment_file || "assignment.json"),
+        read(index.comm_log_file || "comm.jsonl", true, true),
+        Promise.all(entries.map(async e => {
+          const doc = e.file ? await optionalDoc(e.file) : null;
+          if (doc && (doc.round !== e.round || (doc.experiment_id && doc.experiment_id !== id))) throw Error("Inconsistent round file " + e.file);
+          return {
+            round: e.round, status: doc?.status || e.status || (e.round === 0 ? "initial" : "unknown"),
+            raw: doc || {}, url: !source.files && e.file ? source.resolve(e.file, base).href : null
+          };
+        })),
+        Promise.all(Object.entries(index.client_logs || {}).map(async ([client, path]) => {
+          const doc = await optionalDoc(path);
+          if (doc && (doc.client_id !== client || (doc.experiment_id && doc.experiment_id !== id))) throw Error("Inconsistent client file " + path);
+          return [client, doc || {}];
+        })),
+        index.dashboard_file ? optionalDoc(index.dashboard_file) : Promise.resolve(null)
+      ]);
+      for (const v of [cfg, assignment, extra]) if (v?.experiment_id && v.experiment_id !== id) throw Error("Mismatched experiment files");
+      const logs = Object.fromEntries(histories);
+      const ids = [...new Set([...Object.keys(assignment?.clients || {}), ...Object.keys(logs)])].sort(natural);
+      const edges = [...new Set([...Object.keys(assignment?.edges || {}), ...ids.map(c => assignment?.clients?.[c]?.edge_id ?? logs[c]?.edge_id).filter(Boolean)])].sort(natural);
+      const events = parseEvents(eventsText, id);
+      if (!events) notices.push("Communication log unavailable");
+      const run = { id, cfg: cfg || {}, assignment: assignment || {}, logs, ids, edges, events, extra: extra || {}, index, source, notices, points: [], byRound: new Map() };
+      const captures = new Map();
+      for (const m of extra?.transfers || []) {
+        const key = eventKey(m);
+        if (!captures.has(key)) captures.set(key, []);
+        captures.get(key).push(m);
+      }
+      for (const e of events || []) {
+        const measurements = captures.get(eventKey(e));
+        if (e.success === true && (e.source || "measured") === "measured" && measurements?.length) {
+          const m = measurements.shift();
+          e.request_bytes = m.request_bytes; e.response_bytes = m.response_bytes;
+        }
+      }
+      for (const doc of documents.sort((a, b) => a.round - b.round)) {
+        if (run.byRound.has(doc.round)) throw Error("Duplicate round " + doc.round);
+        const p = { ...doc, g: doc.raw.global_model_metrics || {}, locals: {}, statusById: {}, edge: {}, qRank: {}, zs: {}, weight: {} };
+        const refs = new Map((doc.raw.client_record_refs || []).map(x => [x.client_id, x.record_index]));
+        for (const c of ids) {
+          const i = refs.get(c), log = logs[c], record = Number.isInteger(i) ? log?.records?.[i] : null;
+          if (!p.round) { p.statusById[c] = "Before training"; continue; }
+          if (!refs.has(c)) { p.statusById[c] = Array.isArray(doc.raw.client_record_refs) ? "Did not participate" : "Unknown"; continue; }
+          if (!record || record.round !== p.round) { p.statusById[c] = "Record unavailable"; continue; }
+          p.statusById[c] = record.status || "Unknown";
+          if (record.status === "completed") p.locals[c] = record;
+        }
+        const ranked = ids.map(c => [c, p.locals[c]?.metrics?.common_test_accuracy]).filter(([, v]) => num(v)).sort((a, b) => b[1] - a[1]);
+        ranked.forEach(([c, v]) => { p.qRank[c] = 1 + ranked.filter(([, a]) => a > v).length; });
+        const trained = Object.keys(p.locals);
+        const weights = trained.map(c => samples(run, c));
+        const total = p.status === "completed" && weights.every(n => num(n) && n > 0) ? sum(weights) : null;
+        for (const c of trained) p.weight[c] = total ? samples(run, c) / total : null;
+        for (const edge of edges) {
+          const members = ids.filter(c => edgeOf(run, c, p) === edge);
+          p.edge[edge] = weighted(members.map(c => [p.locals[c]?.metrics?.common_test_accuracy, samples(run, c)]));
+          for (const c of members) {
+            const acc = p.locals[c]?.metrics?.common_test_accuracy;
+            const peerValues = members.filter(o => o !== c).map(o => p.locals[o]?.metrics?.common_test_accuracy).filter(num);
+            if (!num(acc) || peerValues.length < 2) continue;
+            const avg = mean(peerValues), variance = mean(peerValues.map(v => (v - avg) ** 2));
+            if (variance > 0) p.zs[c] = (avg - acc) / Math.sqrt(variance);
+          }
+        }
+        run.points.push(p); run.byRound.set(p.round, p);
+      }
+      if (!run.points.length) throw Error("No rounds in " + id);
+      return run;
+    }
+    function eventKey(e) { return [e.round, e.src, e.dst, e.method, e.endpoint].join("|"); }
+    function edgeOf(r, c, p) { return p?.locals[c]?.edge_id ?? r.assignment.clients?.[c]?.edge_id ?? r.logs[c]?.edge_id ?? null; }
+    function samples(r, c) { return r.logs[c]?.num_train_samples ?? r.assignment.clients?.[c]?.num_train_samples ?? null; }
+    function counts(r, id) {
+      if (r.edges.includes(id)) {
+        const direct = r.assignment.edges?.[id]?.digit_counts;
+        if (direct) return direct;
+        const children = r.ids.filter(c => edgeOf(r, c) === id).map(c => counts(r, c));
+        if (!children.length || children.some(x => !x)) return null;
+        return Object.fromEntries(digits.map(d => [d, sum(children.map(v => v[d] ?? 0))]));
+      }
+      return r.logs[id]?.digit_counts ?? r.assignment.clients?.[id]?.digit_counts ?? null;
+    }
+    function entropy(v) { if (!v) return null; const ns = Object.values(v).filter(num), n = sum(ns); return n ? -sum(ns.filter(x => x > 0).map(x => x / n * Math.log2(x / n))) : null; }
+    function coverage(v) { return v ? digits.filter(d => num(v[d]) && v[d] > 0).length : null; }
+    function ranking(r, c) {
+      const a = r.assignment.clients?.[c], edge = a?.edge_id;
+      if (!a || !edge) return [null, null];
+      const er = a.preference?.indexOf(edge) ?? -1, cr = r.assignment.edges?.[edge]?.preference?.indexOf(c) ?? -1;
+      return [er >= 0 ? er + 1 : a.edge_rank_by_client, cr >= 0 ? cr + 1 : a.client_rank_by_edge];
+    }
+    function satisfaction(r) { const a = r.ids.map(c => ranking(r, c)[0]); return a.length && a.every(num) ? [a.filter(v => v === 1).length, a.length] : null; }
+    function rowsFor(r) {
+      const records = state.demo?.experiment_id === r.id ? [...(r.events || []), state.demo] : (r.events || []);
+      return records.filter(e => state.source === "all" || (e.source || "measured") === state.source);
+    }
+    function modelParameterCount(r, e) {
+      if (r.cfg.dataset !== "mnist" || r.cfg.model !== "mclr" || !e.success || (e.source || "measured") !== "measured") return null;
+      if ((e.method === "GET" && e.endpoint === "/model") || (e.method === "POST" && e.endpoint === "/submit")) return 784 * 10 + 10;
+      return null;
+    }
+    function avgLatency(a) { return mean(a.map(e => e.latency_ms)); }
+    function metricAt(p, c, k) { return p.locals[c]?.metrics?.[k] ?? null; }
+    function extraAt(r, n) { return r.extra.rounds?.[String(n)] ?? {}; }
+    function qualityFlags(p) { return Object.values(p.zs).filter(v => v > 3).length; }
+    function sumKnown(a) { return a.length && a.every(num) ? sum(a) : null; }
+    function selOptions(items, selected) { return items.map(([value, label]) => '<option value="' + esc(value) + '"' + (String(value) === String(selected) ? ' selected' : '') + '>' + esc(label) + '</option>').join(""); }
+    function controls(label, key, items) { return '<label>' + esc(label) + ' <select aria-label="' + esc(label) + '" data-option="' + esc(key) + '">' + selOptions(items, state[key]) + '</select></label>'; }
+    function keyAttrs(id, other = "") { return id ? ' data-pick="' + esc(id) + '"' + (other ? ' data-other="' + esc(other) + '"' : '') : ''; }
+    function buttonId(id, other = "") { return '<button type="button" class="minibtn"' + keyAttrs(id, other) + '>' + esc(id) + '</button>'; }
+    function table(headers, body, label = "") { return '<div class="scroll"><table class="tbl" aria-label="' + esc(label || headers.join(", ")) + '"><thead><tr>' + headers.map(h => '<th scope="col">' + esc(h) + '</th>').join("") + '</tr></thead><tbody>' + body.join("") + '</tbody></table></div>'; }
+    function tr(cells, id = "", other = "") { return '<tr' + keyAttrs(id, other) + '>' + cells.map(x => '<td>' + x + '</td>').join("") + '</tr>'; }
+    function note(t) { return '<p class="note">' + esc(t) + '</p>'; }
+    function small(t) { return '<p class="caption">' + esc(t) + '</p>'; }
+    function detail(title, body) { return '<details><summary>' + esc(title) + '</summary>' + body + '</details>'; }
+    function comparable(a, b, axis) {
+      const fields = ["dataset", "model", "seed", "split_manifest_sha256", "batch_size", "learning_rate", "num_epochs", "clients_per_round", "drop_percent"];
+      if (fields.some(k => a.cfg[k] == null || b.cfg[k] !== a.cfg[k])) return false;
+      if (axis === "assignment") return a.cfg.algorithm === b.cfg.algorithm && (a.cfg.mu ?? 0) === (b.cfg.mu ?? 0);
+      if (a.assignment.method !== b.assignment.method || !a.ids.length || a.ids.join("|") !== b.ids.join("|")) return false;
+      return a.ids.every(c => edgeOf(a, c) === edgeOf(b, c));
+    }
+    function matchingRuns(r, axis) { return [...runs.values()].filter(o => o === r || comparable(r, o, axis)); }
+    function treeFor(ids, distance) {
+      let clusters = ids.map(id => ({ ids: [id], height: 0, left: null, right: null }));
+      const dist = (a, b) => mean(a.ids.flatMap(i => b.ids.map(j => distance(i, j))));
+      while (clusters.length > 1) {
+        let found = null;
+        for (let i = 0; i < clusters.length; i++)for (let j = i + 1; j < clusters.length; j++) {
+          const d = dist(clusters[i], clusters[j]);
+          if (num(d) && (!found || d < found.d)) found = { i, j, d };
+        }
+        if (!found) break;
+        const a = clusters[found.i], b = clusters[found.j];
+        const merged = { ids: [...a.ids, ...b.ids], height: Math.max(a.height, b.height, found.d), left: a, right: b };
+        clusters = clusters.filter(c => c !== a && c !== b); clusters.push(merged);
+      }
+      return clusters;
+    }
+    function trajectoryDistance(r, a, b, k) {
+      const squared = r.points.filter(p => p.round > 0 && p.round <= state.round).map(p => {
+        const x = metricAt(p, a, k), y = metricAt(p, b, k); return num(x) && num(y) ? (x - y) ** 2 : null;
+      }).filter(num);
+      return squared.length ? Math.sqrt(mean(squared)) : null;
+    }
+
+    // Reusable chart drawing and tables
+    function svg(w, h, body, label) { return '<svg class="plot" viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="' + esc(label) + '"><title>' + esc(label) + '</title>' + body + '</svg>'; }
+    function txt(x, y, value, anchor = "start", extra = "") { return '<text x="' + x + '" y="' + y + '" text-anchor="' + anchor + '" ' + extra + '>' + esc(value) + '</text>'; }
+    function path(d, stroke, width = 2, attrs = "") { return '<path d="' + d + '" fill="none" stroke="' + stroke + '" stroke-width="' + width + '" ' + attrs + '/>'; }
+    function dot(x, y, color, r = 4, attrs = "", title = "") { return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + color + '" ' + attrs + '><title>' + esc(title) + '</title></circle>'; }
+    function line(x1, y1, x2, y2, color, w = 1, attrs = "") { return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + color + '" stroke-width="' + w + '" ' + attrs + '/>'; }
+    function legend(series) { return '<div class="legend">' + series.map(s => '<span' + keyAttrs(s.id || "") + '><i style="--c:' + s.color + '"></i>' + esc(s.name) + '</span>').join("") + '</div>'; }
+    function linePlot(series, opts = {}) {
+      const fs = series.flatMap(s => s.v.filter(p => num(p[0]) && num(p[1])));
+      if (!fs.length) return note(opts.empty || "No observations for this selection.");
+      const xs = series.flatMap(s => s.v.map(p => p[0])).filter(num);
+      const W = 500, H = opts.h || 200, L = 56, R = 478, T = 13, B = H - 35;
+      const x0 = Math.min(...xs), x1 = Math.max(...xs);
+      let ymin = opts.min ?? 0, ymax = opts.max ?? numericMax(fs.map(p => p[1])) * 1.05;
+      if (ymax <= ymin) ymax = ymin + 1;
+      const x = v => x0 === x1 ? (L + R) / 2 : L + (v - x0) / (x1 - x0) * (R - L);
+      const y = v => opts.reverse ? T + (v - ymin) / (ymax - ymin) * (B - T) : B - (v - ymin) / (ymax - ymin) * (B - T);
+      const f = opts.format || ((v) => fmt(v, 2));
+      let out = "";
+      const yt = opts.ticks || Array.from({ length: 5 }, (_, i) => ymin + (ymax - ymin) * i / 4);
+      for (const t of yt) out += line(L, y(t), R, y(t), "#d9e4e8") + txt(L - 5, y(t) + 4, f(t), "end");
+      const ticks = [...new Set(Array.from({ length: Math.min(x1 - x0 + 1, 5) }, (_, i) => Math.round(x0 + (x1 - x0) * i / Math.max(1, Math.min(x1 - x0, 4)))))];
+      for (const t of ticks) out += txt(x(t), B + 17, t, "middle");
+      out += txt((L + R) / 2, H - 1, opts.xLabel || "Round", "middle");
+      if (state.round >= x0 && state.round <= x1) out += line(x(state.round), T, x(state.round), B, "#b57739", 1, 'stroke-dasharray="3 4"');
+      for (const s of series) {
+        let d = "", prev = null, pts = "";
+        for (const [n, v] of s.v) {
+          if (!num(v)) { prev = null; continue; }
+          d += (prev === null || n > prev + 1 ? "M" : "L") + x(n).toFixed(2) + " " + y(v).toFixed(2) + " ";
+          const radius = n === state.round ? 3.5 : (opts.dots ? 2.5 : 1.8);
+          pts += dot(x(n), y(v), s.color, radius, 'data-round="' + n + '"', s.name + " · Round " + n + " · " + f(v)); prev = n;
+        }
+        out += '<g' + keyAttrs(s.id || "") + '>' + path(d, s.color, s.width || 2.3, 'class="series" ' + (s.dashed ? 'stroke-dasharray="5 4"' : '')) + pts + '</g>';
+      }
+      return svg(W, H, out, opts.label || series.map(s => s.name).join(" / ")) + legend(series);
+    }
+    function bars(data, format, label, max = null) {
+      const valid = data.map(d => d.v).filter(num);
+      if (!valid.length) return note("No recorded values for this selection.");
+      const largest = max ?? Math.max(0, ...valid);
+      return '<ul class="dlist" aria-label="' + esc(label) + '">' + data.map(d => '<li' + keyAttrs(d.id || "") + '><span>' + esc(d.name) + '</span><span class="track"><i style="width:' + (num(d.v) && largest > 0 ? Math.min(100, Math.max(0, 100 * d.v / largest)) : 0) + '%;background:' + (d.color || "#147b72") + '"></i></span><span>' + esc(format(d.v)) + '</span></li>').join("") + '</ul>';
+    }
+    function gradient(v) { if (!num(v)) return "#e6ebee"; const t = Math.min(1, Math.max(0, v)); const lo = [233, 243, 245], hi = [32, 77, 118]; return "rgb(" + lo.map((a, i) => Math.round(a + (hi[i] - a) * t)).join(",") + ")"; }
+    function heat(rows, columns, opts = {}) {
+      if (!rows.length || !columns.length) return note("No observations for this selection.");
+      const vmax = opts.max ?? numericMax(rows.flatMap(r => r.vals));
+      const head = columns.map((x, i) => '<th scope="col">' + (columns.length <= 12 || i === 0 || i === columns.length - 1 || (i + 1) % 5 === 0 ? esc(x) : "") + '</th>').join("");
+      const body = rows.map(r => {
+        const cells = columns.map((x, i) => {
+          const v = r.vals[i], n = vmax > 0 && num(v) ? v / vmax : 0, desc = r.label + " · " + (opts.rounds ? "round " : "") + x + " · " + (opts.format || int)(v);
+          const color = opts.color ? opts.color(v) : gradient(num(v) ? n : null);
+          const act = opts.rounds ? ' data-round="' + Number(x) + '"' : "";
+          const cls = opts.rounds && x === state.round ? " pickround" : "";
+          return '<td class="roundcell' + cls + '"' + act + ' style="background:' + color + ';color:' + (n > .6 ? "white" : "#17374b") + '" title="' + esc(desc) + '" aria-label="' + esc(desc) + '">' + (opts.values ? esc((opts.format || int)(v)) : "") + '</td>';
+        }).join("");
+        return '<tr' + keyAttrs(r.id || "") + '><th class="item-label" scope="row">' + (r.id ? buttonId(r.id) : esc(r.label)) + '</th>' + cells + '</tr>';
+      }).join("");
+      return '<div class="heat-scroll"><table class="heat" aria-label="' + esc(opts.title || "Heatmap") + '"><thead><tr><th scope="col">' + esc(opts.rowTitle || "") + '</th>' + head + '</tr></thead><tbody>' + body + '</tbody></table></div>';
+    }
+    function spark(values, color = "#147b72") {
+      const a = values.filter(num); if (!a.length) return dash;
+      const min = Math.min(...a), max = Math.max(...a); let d = "", previous = false;
+      values.forEach((v, i) => { if (!num(v)) { previous = false; return; } d += (previous ? "L" : "M") + (2 + i * 78 / Math.max(1, values.length - 1)) + " " + (max === min ? 10 : 19 - (v - min) * 16 / (max - min)) + " "; previous = true; });
+      return '<svg class="mini" viewBox="0 0 82 22" aria-hidden="true">' + path(d, color, 1.7) + '</svg>';
+    }
+    function vectors(r, id, m) { return r.points.map(p => [p.round, metricAt(p, id, m)]); }
+    function pointVals(r, get) { return r.points.map(p => [p.round, get(p)]); }
+    function series(name, color, v, id) { return { name, color, v, id }; }
+    function metric(v, label) { return '<span class="submetric">' + esc(v) + ' <small>' + esc(label) + '</small></span>'; }
+    function card(id, title, sub, body, width = "", opts = "") { return '<article class="card ' + width + '" id="' + id + '"><div class="card-head"><h3>' + esc(title) + '</h3>' + opts + '</div>' + small(sub) + body + '</article>'; }
+
+    // Hierarchy and assignment comparisons
+    function hierarchy(r, p) {
+      const W = 520, H = Math.max(225, 38 + r.ids.length * 31), ys = new Map();
+      let cursor = 23;
+      const grouped = new Map(r.edges.map(e => [e, r.ids.filter(c => edgeOf(r, c, p) === e)]));
+      for (const [e, members] of grouped) {
+        for (const c of members) { ys.set(c, cursor); cursor += 29; }
+        ys.set(e, mean(members.map(c => ys.get(c))) ?? cursor); cursor += 8;
+      }
+      let g = "";
+      for (const [e, members] of grouped) {
+        const ey = ys.get(e), color = col(r, e), active = members.filter(c => p.locals[c]).length;
+        g += '<g' + keyAttrs(e) + '>' + path("M45 " + H / 2 + " C105 " + H / 2 + " 112 " + ey + " 194 " + ey, color, 3, 'class="series"') + dot(194, ey, color, 7) + txt(180, ey - 10, e + " · " + active + "/" + members.length, "middle") + '</g>';
+        for (const c of members) {
+          const cy = ys.get(c), status = p.statusById[c], fill = status === "completed" ? color : status === "failed" ? "#ad354c" : "#9aa9ad";
+          g += '<g' + keyAttrs(c, e) + '>' + path("M199 " + ey + " C268 " + ey + " 298 " + cy + " 360 " + cy, color, 1.6, 'class="series"') + dot(360, cy, fill, 5) + txt(371, cy + 4, c + " · " + (status === "completed" ? "trained" : status || "Unknown")) + '</g>';
+        }
+      }
+      g += dot(45, H / 2, "#17384c", 7) + txt(10, H / 2 - 13, "Central");
+      return svg(W, Math.max(H, cursor + 8), g, "Central server, assigned edges, and client participation for round " + p.round);
+    }
+    function assignmentView(r) {
+      const modes = controls("Table", "assignMode", [["matrix", "Preference ranks"], ["grid", "Sorted assignment grid"], ["compare", "Compare assignments"]]);
+      const heads = ["Client", ...r.edges, "Assigned", "Client’s choice", "Edge’s rank"];
+      const matrix = table(heads, r.ids.map(c => {
+        const a = r.assignment.clients?.[c], edge = a?.edge_id, ranks = ranking(r, c);
+        const cell = e => {
+          const i = a?.preference?.indexOf(e) ?? -1, j = r.assignment.edges?.[e]?.preference?.indexOf(c) ?? -1;
+          return '<span class="' + (edge === e ? "chosen chip" : "") + '" title="Client preference / edge preference">' + (i >= 0 ? i + 1 : dash) + " / " + (j >= 0 ? j + 1 : dash) + (edge === e ? " ✓" : "") + "</span>";
+        };
+        return tr([buttonId(c), ...r.edges.map(cell), esc(edge || dash), int(ranks[0]), int(ranks[1])], c, edge);
+      }));
+      const peers = matchingRuns(r, "assignment");
+      const rows = peers.map(o => {
+        const s = satisfaction(o), rs = o.ids.map(c => ranking(o, c));
+        return tr([esc(expName(o)), esc(s ? s[0] + " / " + s[1] : dash), fmt(mean(rs.map(v => v[0]))), fmt(mean(rs.map(v => v[1]))), ...r.edges.map(e => esc(o.ids.filter(c => edgeOf(o, c) === e).join(", ") || dash) + " · " + int(coverage(counts(o, e))) + "/10 digits")]);
+      });
+      const comp = table(["Run", "First choice", "Mean client rank", "Mean edge rank", ...r.edges], rows);
+      const dist = table(["Run", "Edge", ...digits.map(String)], peers.flatMap(o => r.edges.map(e => tr([esc(expName(o)), esc(e), ...digits.map(d => int(counts(o, e)?.[d]))], e))));
+      const a = satisfaction(r);
+      const sm = metric(a ? a[0] + "/" + a[1] : dash, "first choice") + r.edges.map(e => metric((r.assignment.edges?.[e]?.num_clients ?? dash) + "/" + (r.assignment.edges?.[e]?.capacity ?? dash), e + " capacity")).join("");
+      let out = sm + "<div class=\"controls\">" + modes + "</div>";
+      if (state.assignMode === "grid") {
+        for (const edge of r.edges) {
+          const preference = r.assignment.edges?.[edge]?.preference || [];
+          const sorted = [...preference, ...r.ids.filter(c => !preference.includes(c))];
+          const choices = sorted.map(c => tr([buttonId(c), ...r.edges.map(e => {
+            const i = r.assignment.clients?.[c]?.preference?.indexOf(e) ?? -1, chosen = edgeOf(r, c) === e;
+            const rank = i >= 0 ? i + 1 : dash;
+            return '<span class="' + (chosen ? "chosen chip" : "") + '">' + (chosen ? "✓ " : "") + rank + '</span>';
+          })], c, edgeOf(r, c)));
+          out += "<h4>" + esc(edge) + " preference order</h4>" + table(["Client", ...r.edges], choices);
+        }
+        out += small("Rows follow each edge’s preference order. Each number is the client’s rank for that edge. Checks show assigned partners.");
+      } else if (state.assignMode === "matrix") out += matrix + small("Each cell gives the client’s rank for the edge, then the edge’s rank for the client. A check marks the assignment.") + detail("Compare first choices, composition and digit coverage", comp + dist);
+      else out += comp + dist + detail("Both preference lists and assigned partners", matrix);
+      return out + '<button type="button" id="export-assignment">Download assignment comparison (.csv)</button>';
+    }
+    function assignmentComparisonCsv(run) {
+      const columns = ["experiment_id", "assignment", "algorithm", "final_round", "global_test_accuracy", "first_choices", "total_clients", "mean_client_rank", "mean_edge_rank", "edge", "members", "capacity", "digits_present", ...digits.map(d => "digit_" + d)];
+      const rows = [columns];
+      for (const peer of matchingRuns(run, "assignment")) {
+        const final = peer.points.at(-1), first = satisfaction(peer), ranks = peer.ids.map(c => ranking(peer, c));
+        for (const edge of peer.edges) {
+          const countsByDigit = counts(peer, edge);
+          rows.push([peer.id, peer.assignment.method, peer.cfg.algorithm, final.round, final.g.accuracy,
+          first?.[0], first?.[1], mean(ranks.map(pair => pair[0])), mean(ranks.map(pair => pair[1])), edge,
+          peer.ids.filter(c => edgeOf(peer, c) === edge).join(" "), peer.assignment.edges?.[edge]?.capacity,
+          coverage(countsByDigit), ...digits.map(d => countsByDigit?.[d])]);
+        }
+      }
+      const cell = value => {
+        let s = String(value ?? "");
+        if (typeof value === "string" && /^[\s]*[=+@-]/.test(s)) s = "'" + s;
+        return '"' + s.replaceAll('"', '""') + '"';
+      };
+      return rows.map(row => row.map(cell).join(",")).join("\r\n") + "\r\n";
+    }
+    function hierarchySection(r, p) {
+      const rankKind = state.rankMode;
+      const ranks = r.ids.map(c => series(c, col(r, c), pointVals(r, d => rankKind === "quality" ? d.qRank[c] : ranking(r, c)[rankKind === "client" ? 0 : 1]), c));
+      const rankCount = rankKind === "client" ? r.edges.length : r.ids.length;
+      const rankTools = '<div class="controls">' + controls("Rank", "rankMode", [["quality", "Common-test accuracy"], ["edge", "Edge preference for client"], ["client", "Client preference for assigned edge"]]) + '</div>';
+      const quality = r.edges.map(e => series(e, col(r, e), pointVals(r, d => d.edge[e]), e));
+      const z = r.ids.map(c => series(c, col(r, c), pointVals(r, d => d.zs[c]), c));
+      const zvals = z.flatMap(s => s.v.map(v => v[1])).filter(num);
+      if (zvals.length) z.push({ ...series("Flag at z > 3", "#a13e56", pointVals(r, () => 3)), dashed: true });
+      const flags = Object.entries(p.zs).filter(([, v]) => v > 3).map(([c]) => c);
+      const outlier = metric(flags.length ? flags.join(", ") : (Object.keys(p.zs).length ? "None" : dash), "flagged this round")
+        + linePlot(z, { min: Math.min(0, ...zvals), max: Math.max(3.2, ...zvals) * 1.04, format: v => fmt(v, 1), dots: true, label: "Peer-relative accuracy z-score" })
+        + small("z = (other clients’ mean accuracy − client accuracy) / their population standard deviation within the edge. Requires two peers and nonzero variance.");
+      return card("tree", "Hierarchy tree", "Assigned clients and completed local updates in the selected round.", hierarchy(r, p)) +
+        card("ranks", "Client quality rank", "Compare local models on the common test set or inspect the assigned partners’ preference ranks.", rankTools + linePlot(ranks, { min: 1, max: Math.max(2, rankCount), reverse: true, ticks: rankCount <= 10 ? Array.from({ length: rankCount }, (_, i) => i + 1) : null, format: v => fmt(v, 0) }) + small(rankKind === "quality" ? "The highest local common-test accuracy ranks first. Ties share a rank." : "Preferences and assignments are fixed before round 1 in these experiments.")) +
+        card("edge-trend", "Edge training trend", "Sample-weighted mean common-test accuracy of participating clients assigned to each edge.", linePlot(quality, { max: 1, format: pct }) + small("These project runs assign clients once before training.")) +
+        card("matrix", "Preference & assignment matrix", "Both sides’ preferences, edge capacity, and comparison under the same training settings.", assignmentView(r), "wide") +
+        card("outliers", "Peer outliers", "A positive score indicates lower common-test accuracy than the client’s edge peers.", outlier);
+    }
+
+    // Communication and request logs
+    function byKey(items, fn) { const m = new Map(); for (const item of items) { const k = fn(item); if (!m.has(k)) m.set(k, []); m.get(k).push(item); } return m; }
+    function linksFor(events) { return [...byKey(events, e => e.src + "\u0000" + e.dst).values()].map(rows => ({ a: rows[0].src, b: rows[0].dst, rows })); }
+    function networkMap(r, p, events) {
+      const pts = { central: [0, 0] }, edgeAngles = r.edges.map((_, i) => -Math.PI / 2 + 2 * Math.PI * i / Math.max(1, r.edges.length) + .32);
+      for (const [i, edge] of r.edges.entries()) {
+        const a = edgeAngles[i]; pts[edge] = [.47 * Math.cos(a), .47 * Math.sin(a)];
+        const cs = r.ids.filter(c => edgeOf(r, c, p) === edge);
+        cs.forEach((c, j) => { const t = a + (j - (cs.length - 1) / 2) * Math.min(.32, 1.8 / Math.max(1, cs.length)); pts[c] = [.83 * Math.cos(t), .83 * Math.sin(t)]; });
+      }
+      pts.evaluator = [-.84, .12];
+      const focus = pts[state.focus] || [0, 0];
+      const loc = v => {
+        const [x, y] = v, [a, b] = focus;
+        const dx = x - a, dy = y - b, dr = 1 - a * x - b * y, di = b * x - a * y, den = dr * dr + di * di;
+        return [245 + 202 * (dx * dr + dy * di) / den, 126 + 105 * (dy * dr - dx * di) / den];
+      };
+      const links = linksFor(events);
+      let body = '<ellipse cx="245" cy="126" rx="211" ry="112" fill="#f4f8f9" stroke="#c7d6db"/>';
+      for (const { a, b, rows } of links) {
+        if (!pts[a] || !pts[b]) continue;
+        const [x, y] = loc(pts[a]), [xx, yy] = loc(pts[b]), lat = avgLatency(rows), bad = rows.some(e => e.success === false);
+        body += '<g' + keyAttrs(a, b) + '><title>' + esc(a + " → " + b + " · " + fmt(lat, 1) + " ms · " + rows.length + " requests") + '</title>' + line(x, y, xx, yy, bad ? "#a7374c" : gradient(num(lat) ? Math.min(1, lat / Math.max(1, ...links.map(l => avgLatency(l.rows) || 0))) : null), 2.8, 'class="pickline"') + '</g>';
+      }
+      for (const [id, v] of Object.entries(pts)) {
+        if (id === "evaluator" && !events.some(e => e.src === id || e.dst === id)) continue;
+        const [x, y] = loc(v); const align = x > 390 ? "end" : x < 85 ? "start" : "middle";
+        body += '<g' + keyAttrs(id) + '>' + dot(x, y, col(r, id), r.ids.includes(id) ? 4.2 : 6.5) + txt(x, y - 8, id, align) + '</g>';
+      }
+      return svg(490, 252, body, "Communication links by latency for round " + p.round) + small("Select an edge to center the disk. Darker links have higher mean latency. Failed links appear in red.");
+    }
+    function commHeat(r, events) {
+      const mode = state.heat, ns = r.points.filter(p => p.round > 0).map(p => p.round), senders = [...new Set([...(r.events || []).map(e => e.src), ...r.ids, ...r.edges])].sort(natural);
+      const cells = byKey(events, e => e.src + "|" + e.round);
+      const calc = a => {
+        if (!a?.length) return null;
+        if (mode === "latency") return avgLatency(a);
+        if (mode === "status") return mean(a.filter(e => typeof e.success === "boolean").map(e => e.success ? 1 : 0));
+        if (mode === "uploads") return a.filter(x => x.method === "POST" && x.endpoint === "/submit").length;
+        const uploads = a.filter(x => x.method === "POST" && x.endpoint === "/submit");
+        return uploads.length ? sumKnown(uploads.map(e => mode === "tensor" ? modelParameterCount(r, e) : e.request_bytes)) : 0;
+      };
+      const fmtCell = mode === "latency" ? v => num(v) ? fmt(v, 1) + " ms" : dash : mode === "status" ? pct : int;
+      const data = senders.map(id => ({ id, label: id, vals: ns.map(n => calc(cells.get(id + "|" + n))) }));
+      const opts = controls("Metric", "heat", [["latency", "Mean latency (ms)"], ["status", "Request success"], ["uploads", "Upload requests"], ["tensor", "Model parameters (derived)"], ["bytes", "Upload body bytes (measured)"]]);
+      const color = mode === "status" ? v => !num(v) ? "#e6ebee" : v === 1 ? "#378579" : v === 0 ? "#ac354e" : "#d3a157" : null;
+      return '<div class="controls">' + opts + '</div>' + heat(data, ns, { rounds: true, rowTitle: "Sender", title: "Communication by sender and round", format: fmtCell, color, max: mode === "status" ? 1 : undefined }) +
+        small(mode === "tensor" ? "Each successful MNIST MCLR upload carries 7,840 weights and 10 biases. The derived count is independent of serialization." : mode === "bytes" ? "Bytes cover recorded POST /submit request bodies. Gray means unavailable." : "Rows are senders and columns are rounds. Select a cell to inspect its round. Gray means no observation.");
+    }
+    function eventTable(r, events, p) {
+      const rows = events.filter(e => state.logScope === "all" || e.round === p.round).filter(e => {
+        if (!state.focus) return true;
+        if (r.edges.includes(state.focus)) return e.src === state.focus || e.dst === state.focus || edgeOf(r, e.src) === state.focus || edgeOf(r, e.dst) === state.focus;
+        return e.src === state.focus || e.dst === state.focus;
+      });
+      return '<div class="controls">' + controls("Requests", "logScope", [["round", "Selected round"], ["all", "All rounds"]]) + metric(rows.length, "records") + '</div>' +
+        table(["Round", "Sender", "Receiver", "Request", "Version", "Latency (ms)", "Outcome", "Source"], rows.map(e => tr([int(e.round), buttonId(e.src), buttonId(e.dst), esc(e.method + " " + e.endpoint), int(e.model_version), fmt(e.latency_ms, 2), esc(e.success === true ? "Success " + (e.status_code ?? "") : e.success === false ? (e.error || "Failed") + " " + (e.status_code ?? "") : "Unknown"), esc(e.demo ? "Injected demo" : e.source || "measured")], e.src, e.dst)));
+    }
+    function profiles(r, events, p) {
+      const sel = events.filter(e => e.round <= p.round), nrounds = r.points.filter(x => x.round > 0 && x.round <= p.round).length;
+      const rows = r.ids.map(id => {
+        const a = sel.filter(e => e.src === id || e.dst === id), part = r.points.filter(x => x.round > 0 && x.round <= p.round && x.locals[id]).length;
+        const l = a.map(e => e.latency_ms).filter(num);
+        return { id, v: [avgLatency(a), l.length ? Math.max(...l) : null, a.length ? a.filter(timeoutEvent).length : null, nrounds ? part / nrounds : null, a.length ? a.filter(e => e.method === "POST" && e.endpoint === "/submit").length : null, metricAt(p, id, "common_test_accuracy")] };
+      });
+      const axes = ["Mean ms", "Max ms", "Timeouts", "Partic.", "Uploads", "Accuracy"], max = axes.map((_, i) => [3, 5].includes(i) ? 1 : Math.max(1, ...rows.map(o => o.v[i]).filter(num)));
+      let g = ""; const X = i => 40 + i * 85, Y = (v, i) => 155 - 116 * v / max[i];
+      axes.forEach((k, i) => { g += line(X(i), 36, X(i), 155, "#c6d5dc") + txt(X(i), 18, k, "middle") + txt(X(i), 33, [3, 5].includes(i) ? "100%" : fmt(max[i], 0), "middle"); });
+      rows.forEach(o => { let d = "", prev = false; for (const [i, v] of o.v.entries()) { if (!num(v)) { prev = false; continue; } d += (prev ? "L" : "M") + X(i) + " " + Y(v, i) + " "; prev = true; } g += '<g' + keyAttrs(o.id) + '><title>' + esc(o.id + " · " + o.v.map((v, i) => axes[i] + " " + fmt(v, 2)).join(", ")) + '</title>' + path(d, col(r, o.id), 1.7, 'class="series"') + '</g>'; });
+      return svg(510, 174, g, "Parallel coordinates for observed client communication and learning") + legend(rows.map(o => series(o.id, col(r, o.id), [], o.id)));
+    }
+    function flowPlot(r, events, p) {
+      const rows = events.filter(e => e.round <= p.round), kind = state.flow, bytes = kind !== "requests";
+      const volume = e => kind === "tensor" ? modelParameterCount(r, e) : kind === "bytes" ? (num(e.request_bytes) && num(e.response_bytes) ? e.request_bytes + e.response_bytes : null) : 1;
+      const measured = rows.filter(e => num(volume(e)));
+      const links = linksFor(measured).map(l => ({ ...l, w: sum(l.rows.map(volume)) })).filter(l => l.w > 0);
+      const opts = '<div class="controls">' + controls("Width", "flow", [["requests", "Request count"], ["tensor", "Model parameters (derived)"], ["bytes", "HTTP body bytes (measured)"]]) + '</div>';
+      if (!links.length) return opts + note(kind === "bytes" ? "HTTP body sizes were not recorded for these requests. The experiment recorder captures both directions." : kind === "tensor" ? "No successful MNIST MCLR model transfers for this selection." : "No traffic through this round for the selected record source.");
+      const nodes = [...new Set(links.flatMap(l => [l.a, l.b]))];
+      const layers = [nodes.filter(n => n !== "central" && !r.edges.includes(n)), nodes.filter(n => r.edges.includes(n)), nodes.filter(n => n === "central")];
+      const size = id => Math.max(sum(links.filter(l => l.a === id).map(l => l.w)), sum(links.filter(l => l.b === id).map(l => l.w)));
+      const H = 245, gap = 6, px = Math.min(...layers.filter(a => a.length).map(a => (H - 25 - gap * (a.length - 1)) / sum(a.map(size))));
+      const pos = {};
+      layers.forEach((ns, i) => { let top = (H - (sum(ns.map(size)) * px + (ns.length - 1) * gap)) / 2; for (const id of ns.sort(natural)) { pos[id] = { x: 68 + i * 172, y: top, ins: 0, outs: 0 }; top += size(id) * px + gap; } });
+      let g = "";
+      for (const l of links) {
+        const a = pos[l.a], b = pos[l.b]; if (!a || !b) continue;
+        const x = a.x + 9, xx = b.x, y = a.y + a.outs, yy = b.y + b.ins, h = l.w * px, mid = (x + xx) / 2;
+        const d = "M" + x + " " + y + " C" + mid + " " + y + " " + mid + " " + yy + " " + xx + " " + yy + " V" + (yy + h) + " C" + mid + " " + (yy + h) + " " + mid + " " + (y + h) + " " + x + " " + (y + h) + " Z";
+        g += '<path d="' + d + '" fill="' + col(r, r.edges.includes(l.a) ? l.a : l.b) + '" fill-opacity=".48"' + keyAttrs(l.a, l.b) + '><title>' + esc(l.a + " → " + l.b + " · " + int(l.w) + (kind === "tensor" ? " parameters" : bytes ? " bytes" : " requests")) + '</title></path>';
+        a.outs += h; b.ins += h;
+      }
+      for (const [id, n] of Object.entries(pos)) { g += '<g' + keyAttrs(id) + '><rect x="' + n.x + '" y="' + n.y + '" width="9" height="' + size(id) * px + '" fill="' + col(r, id) + '"/>' + txt(n.x - 4, n.y + size(id) * px / 2 + 4, id, "end") + '</g>'; }
+      const caption = kind === "tensor" ? int(sum(measured.map(volume))) + " model parameters transferred in " + int(measured.length) + " successful model exchanges. Ribbons follow the initiating request. Each model has 7,850 parameters." : bytes ? int(measured.length) + " of " + int(rows.length) + " requests include measured request and response body sizes. Ribbons follow the request route." : "Ribbons count requests in the logged sender → receiver direction, through round " + p.round + ".";
+      return opts + svg(490, H, g, "Sankey diagram of request routes through the selected round") + small(caption);
+    }
+    function commSection(r, p, ev) {
+      const here = ev.filter(e => e.round === p.round);
+      const demo = state.demo?.experiment_id === r.id ? state.demo : null;
+      const demoControl = detail("Demonstrate a communication timeout",
+        small(demo ? "Injected demo active at round " + demo.round + " on " + demo.src + " → " + demo.dst + ". The Measured filter shows the original requests." : "Add one clearly labeled, simulated timeout for the selected client and round. It is visible only in this dashboard session.") +
+        '<button type="button" id="demo-toggle"' + (!demo && (!p.round || !r.ids.length) ? " disabled" : "") + '>' + (demo ? "Remove demo timeout" : "Add demo timeout") + '</button>');
+      return card("map", "Communication link map", "Poincaré disk focused on the selected node. Each line is an observed request route.", networkMap(r, p, here)) +
+        card("comm-heat", "Communication by round", "Latency, outcomes, and upload activity from HTTP request records.", commHeat(r, ev) + detail("Inspect individual requests and model versions", eventTable(r, ev, p)) + demoControl, "wide") +
+        card("parallel", "Client communication profiles", "Cumulative communication and participation through the selected round. Axes use individual scales.", profiles(r, ev, p), "wide") +
+        card("sankey", "Network traffic flow", "Client and evaluator requests, edge forwarding, and central-server traffic.", flowPlot(r, ev, p));
+    }
+
+    // Client learning and data distributions
+    function distribution(r) {
+      const ids = [...r.ids, ...r.edges], fraction = state.digit === "share";
+      const rows = ids.map(id => {
+        const v = counts(r, id), total = v ? sum(Object.values(v).filter(num)) : null;
+        return { id, label: id, vals: digits.map(d => v ? (fraction ? (total ? v[d] / total : null) : v[d]) : null) };
+      });
+      const stats = table(["Node", "Training examples", "Digit coverage", "Entropy (bits)"], ids.map(id => {
+        const v = counts(r, id); return tr([buttonId(id), v ? int(sum(Object.values(v).filter(num))) : dash, v ? coverage(v) + "/10" : dash, fmt(entropy(v), 3)], id);
+      }));
+      return '<div class="controls">' + controls("Cells", "digit", [["count", "Example counts"], ["share", "Within-node share"]]) + '</div>' +
+        heat(rows, digits, { title: "MNIST digit distribution by client and edge", rowTitle: "Node / digit", values: true, max: fraction ? 1 : undefined, format: fraction ? v => num(v) ? Math.round(v * 100) + "%" : dash : int }) +
+        detail("Sample totals and Shannon entropy", bars(ids.map(id => ({ name: id, id, v: entropy(counts(r, id)), color: col(r, id) })), v => fmt(v, 2), "Shannon entropy in bits", Math.log2(10)) + stats);
+    }
+    function cutClusters(forest, k) {
+      const groups = forest.slice();
+      while (groups.length < k) {
+        const candidate = groups.filter(n => n.left).sort((a, b) => b.height - a.height)[0];
+        if (!candidate) break;
+        const i = groups.indexOf(candidate); groups.splice(i, 1, candidate.left, candidate.right);
+      }
+      return groups;
+    }
+    function clientClusters(r, p) {
+      const k = state.clusterMetric, metrics = [["common_test_accuracy", "Common-test accuracy"], ["train_accuracy", "Training accuracy"], ["train_loss", "Training loss"]];
+      const through = r.points.filter(x => x.round > 0 && x.round <= p.round);
+      const ids = r.ids.filter(id => through.some(x => num(metricAt(x, id, k))));
+      const opts = '<div class="controls">' + controls("Metric", "clusterMetric", metrics) + '</div>';
+      if (!ids.length) return opts + note("Client learning starts in round 1.");
+      const forest = treeFor(ids, (a, b) => trajectoryDistance(r, a, b, k)), groups = cutClusters(forest, Math.min(3, ids.length));
+      const vals = ids.map(c => ({ id: c, x: mean(through.map(point => metricAt(point, c, k))), y: metricAt(p, c, k) }));
+      const m = k.includes("accuracy") ? 1 : Math.max(1, ...vals.flatMap(v => [v.x, v.y]).filter(num));
+      let g = line(60, 140, 460, 140, "#a9bfc7") + line(60, 140, 60, 20, "#a9bfc7");
+      for (const t of [0, .5, 1]) { g += txt(60 + 380 * t, 157, fmt(m * t, 1), "middle") + txt(52, 144 - 116 * t, fmt(m * t, 1), "end"); }
+      g += txt(252, 175, "Mean through selected round", "middle") + txt(8, 13, "Selected round");
+      for (const [i, group] of groups.entries()) for (const id of group.ids) {
+        const v = vals.find(a => a.id === id); if (!num(v.x) || !num(v.y)) continue;
+        const x = 60 + 380 * v.x / m, y = 140 - 116 * v.y / m;
+        g += '<g' + keyAttrs(id) + '>' + dot(x, y, colors[i], 5, "", id + " · mean " + fmt(v.x, 3) + " · current " + fmt(v.y, 3)) + txt(x + (i % 2 ? 5 : -5), y + (i % 2 ? 14 : -7), id, i % 2 ? "start" : "end") + '</g>';
+      }
+      const heatRows = groups.flatMap(gr => gr.ids.map(id => ({ id, label: id, vals: through.map(x => metricAt(x, id, k)) })));
+      return opts + svg(495, 182, g, "Clients grouped by common-round learning trajectory") +
+        small(groups.map((g, i) => "Group " + (i + 1) + " · " + g.ids.join(", ")).join("  |  ")) +
+        heat(heatRows, through.map(x => x.round), { rounds: true, rowTitle: "Client", title: "Learning metric by client and round", max: k.includes("accuracy") ? 1 : undefined, format: k.includes("accuracy") ? pct : v => fmt(v, 4) });
+    }
+    function similarity(r, p) {
+      const cos = extraAt(r, p.round).update_cosine;
+      const measured = !!cos && Object.keys(cos).some(a => Object.values(cos[a]).some(num));
+      const useUpdates = state.sim === "updates" || (state.sim === "auto" && measured);
+      const opts = '<div class="controls">' + controls("Source", "sim", [["auto", "Best available"], ["updates", "Model updates"], ["trajectory", "Accuracy trajectories"]]) + controls("View", "simView", [["tree", "Dendrogram"], ["network", "Nearest neighbors"]]) + '</div>';
+      if (useUpdates && !measured) return opts + note("Client parameter updates were not saved in this round. The experiment recorder calculates pairwise update cosines before discarding the tensors.");
+      const desc = useUpdates ? "Measured update distance = 1 − cosine of each client’s weight change in this round." : "Performance distance = RMS difference in common-test accuracy on shared rounds through round " + p.round + ".";
+      const distance = useUpdates ? (a, b) => num(cos[a]?.[b]) ? 1 - cos[a][b] : null : (a, b) => trajectoryDistance(r, a, b, "common_test_accuracy");
+      const ids = r.ids.filter(a => r.ids.some(b => a !== b && num(distance(a, b))));
+      if (ids.length < 2) return opts + note("Two clients with comparable observations are needed here.");
+      const forest = treeFor(ids, distance), order = forest.flatMap(n => n.ids);
+      let g = "";
+      if (state.simView === "tree") {
+        const max = Math.max(.000001, ...forest.map(n => n.height)), H = 35 + order.length * 27;
+        const walk = node => {
+          if (!node.left) { const id = node.ids[0], y = 19 + order.indexOf(id) * 27; g += '<g' + keyAttrs(id) + '>' + dot(419, y, col(r, id), 4) + txt(430, y + 4, id) + '</g>'; return [419, y]; }
+          const [xl, yl] = walk(node.left), [xr, yr] = walk(node.right), x = 414 - 347 * node.height / max;
+          g += path("M" + xl + " " + yl + " H" + x + " V" + yr + " H" + xr, "#668394", 1.6);
+          return [x, (yl + yr) / 2];
+        };
+        forest.forEach(walk); g += txt(67, H - 2, "Distance " + fmt(max, 3)) + txt(419, H - 2, "0", "middle");
+        g = svg(493, H, g, "Average-linkage dendrogram");
+      } else {
+        const xy = new Map(order.map((id, i) => { const a = i * 2 * Math.PI / order.length; return [id, [250 + 138 * Math.cos(a), 103 + 69 * Math.sin(a)]]; }));
+        const seen = new Set();
+        for (const id of order) {
+          const near = order.filter(a => a !== id && num(distance(id, a))).sort((a, b) => distance(id, a) - distance(id, b))[0];
+          if (!near) continue; const key = [id, near].sort().join("|"); if (seen.has(key)) continue; seen.add(key);
+          const [x, y] = xy.get(id), [xx, yy] = xy.get(near);
+          g += '<g' + keyAttrs(id, near) + '><title>' + esc(id + " ↔ " + near + " · " + fmt(distance(id, near), 4)) + '</title>' + line(x, y, xx, yy, "#7191a2", 2, 'class="pickline"') + '</g>';
+        }
+        for (const [id, [x, y]] of xy) g += '<g' + keyAttrs(id) + '>' + dot(x, y, col(r, id), 6) + txt(x, y - 9, id, "middle") + '</g>';
+        g = svg(490, 210, g, "Nearest neighbor similarity network");
+      }
+      const pairs = order.map(a => ({ id: a, label: a, vals: order.map(b => distance(a, b)) }));
+      return opts + small(desc) + g + heat(pairs, order, { rowTitle: "Client", title: "Pairwise client distance", values: true, format: v => fmt(v, 3) }) +
+        detail("Pairwise distances", table(["Client", ...order], order.map(a => tr([buttonId(a), ...order.map(b => fmt(distance(a, b), 4))], a))));
+    }
+    function clientLogs(r, p, events) {
+      const through = r.points.filter(x => x.round > 0 && x.round <= p.round), ev = events.filter(e => e.round <= p.round);
+      const rows = r.ids.map(c => {
+        const rec = p.locals[c], m = rec?.metrics || {}, edge = edgeOf(r, c, p), ce = ev.filter(e => e.src === c || e.dst === c);
+        return tr([buttonId(c), buttonId(edge || ""), esc(p.statusById[c] || dash), pct(m.train_accuracy), fmt(m.train_loss, 4), pct(m.common_test_accuracy),
+        spark(through.map(x => metricAt(x, c, "train_accuracy")), col(r, c)), spark(through.map(x => avgLatency(ce.filter(e => e.round === x.round))), "#9a6626"),
+        spark(through.map(x => x.qRank[c]), "#735785"),
+        r.events ? int(ce.filter(timeoutEvent).length) : dash, through.some(x => num(x.zs[c])) ? int(through.filter(x => num(x.zs[c]) && x.zs[c] > 3).length) : dash], c, edge);
+      });
+      return table(["Client", "Edge", "Round status", "Train acc.", "Train loss", "Common-test acc.", "Train history", "Latency history", "Rank history", "Timeouts", "Peer flags"], rows);
+    }
+    function dataSection(r, p, ev) {
+      return card("distribution", "Digit distribution & entropy", "Training examples of digits 0–9 at each client and edge.", distribution(r)) +
+        card("clusters", "Client learning clusters", "Average-linkage groups use distances between observed learning histories.", clientClusters(r, p), "wide") +
+        card("similarity", "Model and trajectory similarity", "Inspect the distances that group clients together.", similarity(r, p)) +
+        card("client-log", "Client training log", "Current client metrics and histories through the selected round.", clientLogs(r, p, ev), "wide");
+    }
+
+    // Global performance and experiment comparisons
+    function trendPanel(r, p, events) {
+      const scope = state.trend, k = state.trainMetric, isLoss = k === "loss", f = isLoss ? v => fmt(v, 4) : pct;
+      const isDigit = scope.startsWith("digit-");
+      const opts = '<div class="controls">' + controls("Trend", "trend", [["global", "Global model"], ...r.ids.map(c => [c, c + " training"]), ...digits.map(d => ["digit-" + d, "Digit " + d + " test"])]) + (isDigit ? "" : controls("Primary chart", "trainMetric", [["accuracy", "Accuracy"], ["loss", "Loss"]])) + '</div>';
+      let seriesList, value;
+      if (scope === "global") {
+        const main = pointVals(r, d => d.g[k]); value = p.g[k];
+        let prev = null;
+        const ema = main.map(([n, v]) => { if (!num(v)) return [n, null]; prev = prev === null ? v : .3 * v + .7 * prev; return [n, prev]; });
+        const tail = pointVals(r, d => quantile(r.ids.map(c => metricAt(d, c, "common_test_" + k)), isLoss ? .9 : .1));
+        seriesList = [series("Global test", "#17394d", main), { ...series("EMA 0.3", "#7398a0", ema), dashed: true }, series(isLoss ? "90th pct. client loss" : "10th pct. client accuracy", "#9c6d9b", tail)];
+        const focusClients = r.ids.filter(c => state.focus === c || edgeOf(r, c, p) === state.focus);
+        for (const c of focusClients) seriesList.push(series(c + " common test", col(r, c), vectors(r, c, "common_test_" + k), c));
+      } else if (scope.startsWith("digit-")) {
+        const d = scope.slice(6); value = p.g.per_digit?.[d]?.[k];
+        seriesList = [series("Digit " + d + " test", "#147b72", pointVals(r, x => x.g.per_digit?.[d]?.[k]))];
+      } else { value = metricAt(p, scope, "train_" + k); seriesList = [series(scope + " training", col(r, scope), vectors(r, scope, "train_" + k), scope)]; }
+      const per = digits.map(d => ({ name: "Digit " + d, v: p.g.per_digit?.[d]?.accuracy }));
+      const byRound = table(["Round", "Global test accuracy", "Global test loss"], r.points.map(a => tr([a.url ? '<a href="' + esc(a.url) + '" target="_blank" rel="noopener">' + a.round + '</a>' : int(a.round), pct(a.g.accuracy), fmt(a.g.loss, 4)])));
+      const byEvent = byKey(events, e => e.round);
+      const alerts = [series("Peer flags", "#a33e5c", pointVals(r, x => Object.keys(x.zs).length ? qualityFlags(x) : null)), series("HTTP timeouts", "#6b7484", pointVals(r, x => x.round && r.events ? (byEvent.get(x.round) || []).filter(timeoutEvent).length : null))];
+      let companion = "";
+      if (!isDigit) {
+        const other = isLoss ? "accuracy" : "loss", name = (scope === "global" ? "Global test" : scope + " training") + " " + other;
+        const values = scope === "global" ? pointVals(r, x => x.g[other]) : vectors(r, scope, "train_" + other);
+        const currentValue = scope === "global" ? p.g[other] : metricAt(p, scope, "train_" + other);
+        const format = isLoss ? pct : v => fmt(v, 4);
+        companion = '<h4>' + esc(name) + ' · ' + format(currentValue) + '</h4>' + linePlot([series(name, "#80628b", values, scope === "global" ? "" : scope)], { max: isLoss ? 1 : undefined, format, h: 150 });
+      }
+      return opts + metric(f(value), (isLoss ? "loss" : "accuracy") + " · round " + p.round) + linePlot(seriesList, { max: isLoss ? undefined : 1, format: f, empty: "This metric is unavailable for this selection." }) + companion +
+        detail("Outlier and timeout counts", linePlot(alerts, { format: v => fmt(v, 0), dots: true, h: 162 })) +
+        '<h4>Global test accuracy by digit · round ' + p.round + '</h4>' + bars(per, pct, "Global test accuracy for digits zero through nine", 1) + detail("Round values and source logs", byRound);
+    }
+    function comparisonData(r) {
+      const axis = state.comparison === "assignment" ? "assignment" : "algorithm";
+      const peers = matchingRuns(r, axis);
+      const items = peers.map(o => ({
+        key: o.id, label: expName(o), algorithm: o.cfg.algorithm, rounds: new Map(o.points.map(p => [p.round, {
+          accuracy: p.g.accuracy, loss: p.g.loss, per_digit: p.g.per_digit, macro_f1: extraAt(o, p.round).macro_f1,
+          low: quantile(o.ids.map(c => metricAt(p, c, "common_test_accuracy")), .1)
+        }]))
+      }));
+      if (axis === "algorithm") {
+        const attached = new Set();
+        for (const peer of peers) for (const b of peer.extra.comparators || []) {
+          if (b.kind !== "algorithm" || attached.has(b.id)) continue;
+          attached.add(b.id); items.push({ key: peer.id + "/" + b.id, label: b.label, algorithm: b.id, rounds: new Map(b.rounds.map(x => [x.round, x])) });
+        }
+      }
+      return { items, axis };
+    }
+    function accuracyComparison(r) {
+      const { items, axis } = comparisonData(r), base = items.find(i => i.key === r.id);
+      const diff = state.curveMode === "delta";
+      const points = items.map((a, i) => series(a.label, colors[i % colors.length], [...a.rounds].sort((x, y) => x[0] - y[0]).map(([n, v]) => {
+        const ref = base.rounds.get(n)?.accuracy;
+        return [n, diff ? (num(ref) && num(v.accuracy) ? (v.accuracy - ref) * 100 : null) : v.accuracy];
+      })));
+      const options = '<div class="controls">' + controls("Compare", "comparison", [["assignment", "Assignments"], ["alg", "Algorithms"]]) + controls("Scale", "curveMode", [["absolute", "Accuracy"], ["delta", "Difference"]]) + '</div>';
+      const vals = points.flatMap(s => s.v.map(x => x[1])).filter(num);
+      return options + linePlot(points, { min: diff ? Math.min(-.01, ...vals) : 0, max: diff ? Math.max(.01, ...vals) : 1, format: diff ? v => fmt(v, 2) + " pp" : pct }) +
+        small(axis === "assignment" ? "Matching seed, split, algorithm and training settings. Identical accuracies draw on the same line." : "Matching split, seed, training settings and client-to-edge assignment.") +
+        (axis === "algorithm" && new Set(items.map(i => i.algorithm)).size < 2 ? note(algorithmName(r.cfg.algorithm) + " is the only loaded algorithm for these settings. Open a matching run to compare algorithms.") : "");
+    }
+    function metricComparison(r, p) {
+      const { items } = comparisonData(r), byDigit = state.algorithmMetric === "digits";
+      const names = byDigit ? digits.map(d => "D" + d) : ["Test accuracy", "10th pct. client", "Worst digit"];
+      const matrix = items.map(o => {
+        const m = o.rounds.get(p.round) || {}, ds = digits.map(d => m.per_digit?.[d]?.accuracy);
+        return { label: o.label, vals: byDigit ? ds : [m.accuracy, m.low, ds.every(num) ? Math.min(...ds) : null] };
+      });
+      const opts = '<div class="controls">' + controls("Metrics", "algorithmMetric", [["summary", "Summary"], ["digits", "Per digit"]]) + '</div>';
+      const W = 540, H = 195, L = 45, R = 524, T = 14, B = 155;
+      let g = "";
+      for (const v of [0, .5, 1]) g += line(L, B - (B - T) * v, R, B - (B - T) * v, "#d9e3e6") + txt(L - 3, B - (B - T) * v + 4, Math.round(v * 100) + "%", "end");
+      const slot = (R - L) / names.length, bar = Math.min(25, slot * .82 / Math.max(1, matrix.length));
+      names.forEach((n, j) => {
+        g += txt(L + (j + .5) * slot, B + 17, n, "middle"); matrix.forEach((row, i) => {
+          const v = row.vals[j]; if (!num(v)) return; const h = (B - T) * v;
+          g += '<rect x="' + (L + (j + .5) * slot - bar * matrix.length / 2 + i * bar) + '" y="' + (B - h) + '" width="' + Math.max(1, bar - 1) + '" height="' + h + '" fill="' + colors[i % colors.length] + '"><title>' + esc(row.label + " · " + n + " · " + pct(v)) + '</title></rect>';
+        });
+      });
+      return opts + svg(W, H, g, "Grouped comparison of measured accuracy metrics") + legend(items.map((v, i) => series(v.label, colors[i % colors.length], []))) + detail("Values for round " + p.round, table(["Run", ...names], matrix.map(row => tr([esc(row.label), ...row.vals.map(pct)]))));
+    }
+    function contributions(r, p) {
+      const through = r.points.filter(x => x.round > 0 && x.round <= p.round && Object.values(x.weight).some(num));
+      const opts = '<div class="controls">' + controls("Display", "contribution", [["pareto", "Pareto"], ["stream", "Stacked by round"]]) + '</div>';
+      if (!through.length) return opts + note("No completed client aggregation weights through this round.");
+      const data = r.ids.map(id => ({ id, v: sum(through.map(d => d.weight[id] || 0)) / through.length })).sort((a, b) => b.v - a.v || natural(a.id, b.id));
+      const W = 500, H = 182, L = 47, R = 476, B = 143, T = 13;
+      let g = "";
+      for (const t of [0, .5, 1]) g += line(L, B - (B - T) * t, R, B - (B - T) * t, "#d8e2e6") + txt(L - 4, B - (B - T) * t + 4, Math.round(t * 100) + "%", "end");
+      if (state.contribution === "pareto") {
+        let cumulative = 0, d = "";
+        data.forEach((a, i) => {
+          const step = (R - L) / data.length, x = L + (i + .5) * step, y = B - (B - T) * a.v; cumulative += a.v;
+          g += '<g' + keyAttrs(a.id) + '><rect x="' + (x - step * .32) + '" y="' + y + '" width="' + step * .64 + '" height="' + (B - y) + '" fill="' + col(r, a.id) + '"><title>' + esc(a.id + " · " + pct(a.v)) + '</title></rect>' + txt(x, B + 17, a.id, "middle") + '</g>';
+          d += (i ? "L" : "M") + x + " " + (B - (B - T) * cumulative) + " ";
+        }); g += path(d, "#203f50", 2.7);
+      } else {
+        const first = through[0].round, last = through.at(-1).round, x = n => last === first ? (L + R) / 2 : L + (R - L) * (n - first) / (last - first);
+        let floor = through.map(() => 0);
+        for (const id of r.ids) {
+          const top = floor.map((b, i) => b + (through[i].weight[id] || 0));
+          const upper = through.map((a, i) => [x(a.round), B - (B - T) * top[i]]);
+          const lower = through.map((a, i) => [x(a.round), B - (B - T) * floor[i]]).reverse();
+          g += '<path d="M' + upper.concat(lower).map(v => v.join(" ")).join(" L") + ' Z" fill="' + col(r, id) + '" fill-opacity=".8"' + keyAttrs(id) + '><title>' + esc(id) + '</title></path>'; floor = top;
+        }
+        g += txt(L, B + 18, first, "middle") + txt(R, B + 18, last, "middle") + txt((L + R) / 2, B + 22, "Round", "middle");
+      }
+      return opts + svg(W, H, g, "Sample-weighted client contribution") + small("Weights use each participant’s training sample count divided by the participating total. The Pareto line is cumulative share.") +
+        detail("Client weights", table(["Client", "Selected round", "Mean through round"], data.map(a => tr([buttonId(a.id), pct(p.weight[a.id]), pct(a.v)], a.id))));
+    }
+    function resourcePanel(r, events) {
+      const mode = state.resource, opts = '<div class="controls">' + controls("Resource", "resource", [["time", "Computation"], ["traffic", "Communication"], ["cpu", "CPU"], ["memory", "Peak memory"]]) + '</div>';
+      let lines, format, label;
+      if (mode === "time") {
+        lines = [series("Round", "#203e55", pointVals(r, p => p.raw.timing?.round_duration_ms)), series("Local training sum", "#147b72", pointVals(r, p => sumKnown(Object.values(p.locals).map(c => c.timing?.local_training_ms)))), series("Global evaluation", "#98613b", pointVals(r, p => p.raw.timing?.global_evaluation_ms)), series("Central aggregation", "#82668f", pointVals(r, p => p.raw.timing?.aggregation_ms))];
+        format = v => fmt(v, 0); label = "Milliseconds per round, measured by the project runner.";
+      } else if (mode === "traffic") {
+        const grouped = byKey(events, e => e.round);
+        lines = [series("Mean latency", "#147b72", pointVals(r, p => avgLatency(grouped.get(p.round) || []))), series("Maximum latency", "#516fa5", pointVals(r, p => { const a = (grouped.get(p.round) || []).map(e => e.latency_ms).filter(num); return a.length ? Math.max(...a) : null; }))];
+        format = v => fmt(v, 1); label = "Measured request latency in milliseconds.";
+      } else {
+        const c = mode === "cpu", key = c ? "cpu_pct" : "peak_rss_mib";
+        lines = [series(c ? "Trainer CPU (%)" : "Trainer peak RSS (MiB)", "#147b72", pointVals(r, p => extraAt(r, p.round)[key]))];
+        label = c ? "Trainer process CPU time divided by wall time per round. Multiple cores can exceed 100%." : "Peak resident memory of the trainer process through each round, in MiB.";
+        format = v => fmt(v, 1);
+      }
+      return opts + linePlot(lines, { format, empty: "This resource was not recorded in this run. Run the experiment recorder to measure it." }) + small(label);
+    }
+    function regionalPanel(r, p) {
+      const mode = state.regionalMode, measure = state.regionalMetric;
+      const extras = r.extra.regional || [], has = extras.length > 0;
+      const independent = mode === "independent" || (mode === "auto" && has);
+      const measureName = { accuracy: "Common-test accuracy", macro_f1: "Macro F1", cost: "Wall time (ms)" };
+      const opts = '<div class="controls">' + controls("Models", "regionalMode", [["auto", "Best available"], ["independent", "Independent edges"], ["clients", "Pre-aggregation clients"]]) + controls("Metric", "regionalMetric", Object.entries(measureName)) + '</div>';
+      if (independent && !has) return opts + note("Independent regional training needs a separate run. The recorder starts each edge from the same initial model and trains it without central averaging.");
+      if (!independent && measure !== "accuracy") return opts + note("The legacy logs contain client common-test accuracy. Use an instrumented regional experiment for macro F1 and cost.");
+      const global = pointVals(r, x => measure === "accuracy" ? x.g.accuracy : measure === "cost" ? x.raw.timing?.round_duration_ms : extraAt(r, x.round).macro_f1);
+      const lines = [series("Federated global", "#193d50", global)];
+      if (independent) { for (const b of extras) lines.push(series(b.edge + " independent", col(r, b.edge), b.rounds.map(v => [v.round, v[measure === "cost" ? "duration_ms" : measure]]), b.edge)); }
+      else for (const edge of r.edges) lines.push(series(edge + " clients", col(r, edge), pointVals(r, x => x.edge[edge]), edge));
+      return opts + linePlot(lines, { max: measure === "cost" ? undefined : 1, format: measure === "cost" ? v => fmt(v, 0) : pct }) +
+        small(independent ? "Each independent edge learns from its own last model across rounds. All models use the same common test set. Timing uses separate executions." : "Local diagnostic: these are weighted scores of pre-aggregation client models that received the global model each round. Independent edge-only training is available with the recorder.");
+    }
+    function modelSection(r, p, ev) {
+      return card("training", "Training trend & outliers", "Model performance across rounds and per-digit test results.", trendPanel(r, p, ev)) +
+        card("algorithm-curves", "Run accuracy comparison", "Compare assignments or algorithms on matched experiments.", accuracyComparison(r)) +
+        card("algorithm-bars", "Run metric comparison", "Performance and fairness measures at the selected round.", metricComparison(r, p)) +
+        card("contribution", "Client contribution", "Sample-weighted participation in aggregation through this round.", contributions(r, p)) +
+        card("resources", "Resources & timing", "Measured computation, latency, and optional process telemetry.", resourcePanel(r, ev)) +
+        card("regional", "Regional vs federated", "Compare the global model with the available regional evidence.", regionalPanel(r, p));
+    }
+
+    // Dashboard controls, downloads and data sources
+    Object.assign(state, { curveMode: "absolute", comparison: "assignment", algorithmMetric: "summary", regionalMode: "auto" });
+    function section(id, name, html) { return '<section class="section" id="' + id + '"><h2>' + esc(name) + '</h2><div class="grid">' + html + '</div></section>'; }
+    function metricBox(title, value, detailText) { return '<div class="metric"><span>' + esc(title) + '</span><strong>' + esc(value) + '</strong><small>' + esc(detailText) + '</small></div>'; }
+    function sourceName(r) { return r.origin || "Project logs"; }
+    function paintFocus() {
+      const r = current(); if (!r) return;
+      const id = state.hover || state.focus, p = currentPoint(r), edge = r.edges.includes(id);
+      for (const node of document.querySelectorAll("[data-pick]")) {
+        const a = node.dataset.pick, b = node.dataset.other;
+        const hit = !!id && (a === id || b === id || (edge && (edgeOf(r, a, p) === id || edgeOf(r, b, p) === id)) || (!edge && a === edgeOf(r, id, p) && !b));
+        node.classList.toggle("is-hot", hit); node.classList.toggle("is-dim", !!id && !hit);
+      }
+      const count = edge ? r.ids.filter(c => edgeOf(r, c, p) === id).length : 0;
+      $("focus-read").textContent = id ? (state.hover && !state.focus ? "Highlight " : "Pinned ") + id + (edge ? " · " + count + " clients" : edgeOf(r, id, p) ? " · " + edgeOf(r, id, p) : "") : "Select a client or edge to highlight it across views.";
+      $("clear").disabled = !id;
+    }
+    function selectRun(id) {
+      const r = runs.get(id); if (!r) return;
+      state.id = id; if (!r.byRound.has(state.round)) state.round = r.points.at(-1).round;
+      if (![...r.ids, ...r.edges, "central", "evaluator"].includes(state.focus)) state.focus = "";
+      if (!["global", ...r.ids, ...digits.map(d => "digit-" + d)].includes(state.trend)) state.trend = "global";
+      state.hover = ""; render();
+    }
+    function runOptions() { return [...runs.values()].map(r => [r.id, expName(r)]); }
+    function render() {
+      const r = current(); if (!r) return;
+      const p = currentPoint(r); if (!p) return;
+      const active = document.activeElement?.dataset?.option;
+      const isOpen = new Set([...document.querySelectorAll("#sections details[open]")].map(d => d.querySelector("summary").textContent));
+      const ev = rowsFor(r), currentEvents = ev.filter(e => e.round === p.round), allEvents = ev.filter(e => e.round <= p.round);
+      const satisfactionValue = satisfaction(r), g = p.g;
+      const dValues = digits.map(d => g.per_digit?.[d]?.accuracy).filter(num);
+      const min = dValues.length ? Math.min(...dValues) : null;
+      const outcomeCount = allEvents.filter(e => typeof e.success === "boolean").length;
+      $("run").innerHTML = selOptions(runOptions(), state.id);
+      $("round").innerHTML = selOptions(r.points.map(o => [o.round, o.round === 0 ? "0 · initial model" : String(o.round)]), state.round);
+      $("focus").innerHTML = selOptions([["", "All nodes"], ["central", "Central server"], ...r.edges.map(id => [id, id + " · edge"]), ...r.ids.map(id => [id, id + " · " + (edgeOf(r, id, p) || "unassigned")]), ...(r.events?.some(e => e.src === "evaluator") ? [["evaluator", "Evaluator"]] : [])], state.focus);
+      $("event-source").value = state.source;
+      $("metrics").innerHTML = metricBox("Round", p.round + " / " + r.points.at(-1).round, algorithmName(r.cfg.algorithm) + " · " + r.ids.length + " clients · " + r.edges.length + " edges") +
+        metricBox("Global test accuracy", pct(g.accuracy), "Loss " + fmt(g.loss, 4)) +
+        metricBox("Lowest digit accuracy", pct(min), min === null ? "No digit evaluation" : "Digit " + digits.filter(d => g.per_digit?.[d]?.accuracy === min).join(", ")) +
+        metricBox("First-choice assignments", satisfactionValue ? satisfactionValue.join(" / ") : dash, assignmentName(r.assignment.method) + " assignment") +
+        metricBox("Successful requests", r.events ? allEvents.filter(eventOK).length + " / " + outcomeCount : dash, "Through round " + p.round + " · " + state.source) +
+        metricBox("Mean request latency", num(avgLatency(currentEvents)) ? fmt(avgLatency(currentEvents), 1) + " ms" : dash, "Round " + p.round + " · " + currentEvents.length + " requests");
+      $("sections").innerHTML = section("hierarchy", "Hierarchy & assignment", hierarchySection(r, p)) + section("communication", "Communication", commSection(r, p, ev)) + section("clients", "Data & client learning", dataSection(r, p, ev)) + section("performance", "Global model, comparison & cost", modelSection(r, p, ev));
+      for (const d of document.querySelectorAll("#sections details")) if (isOpen.has(d.querySelector("summary").textContent)) d.open = true;
+      for (const target of document.querySelectorAll("#sections svg [data-pick]")) {
+        target.setAttribute("tabindex", "0"); target.setAttribute("role", "button");
+        target.setAttribute("aria-label", "Highlight " + target.dataset.pick);
+      }
+      $("provenance").innerHTML = table(["Loaded experiment", "Data source", "Training rounds", "Requests", "Recorded extras"], [...runs.values()].map(o => tr([esc(o.id), esc(sourceName(o)), int(o.points.filter(p => p.round > 0).length), o.events ? int(o.events.length) : dash, o.index.dashboard_file ? "Yes" : "No"])));
+      $("main-data").hidden = false;
+      $("status").textContent = sourceName(r) + " · " + r.id + (r.notices.length ? " · " + r.notices.join(" · ") : "");
+      $("status").className = r.notices.length ? "status error" : "status";
+      paintFocus();
+      if (active) document.querySelector('[data-option="' + active + '"]')?.focus({ preventScroll: true });
+    }
+    function pickFocus(id) { state.focus = id === state.focus ? "" : id; state.hover = ""; render(); }
+    $("run").addEventListener("change", e => selectRun(e.target.value));
+    $("round").addEventListener("change", e => { state.round = Number(e.target.value); render(); });
+    $("focus").addEventListener("change", e => { state.focus = e.target.value; state.hover = ""; render(); });
+    $("event-source").addEventListener("change", e => { state.source = e.target.value; render(); });
+    $("clear").addEventListener("click", () => { state.focus = ""; state.hover = ""; render(); });
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") { state.focus = ""; state.hover = ""; render(); }
+      const node = e.target.closest?.("svg [data-pick]");
+      if (node && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); pickFocus(node.dataset.pick); }
+    });
+    $("sections").addEventListener("click", e => {
+      if (e.target.closest("#export-assignment")) {
+        downloadText("assignment-comparison.csv", assignmentComparisonCsv(current()), "text/csv;charset=utf-8");
+        return;
+      }
+      if (e.target.closest("#demo-toggle")) {
+        const r = current(), p = currentPoint(r);
+        if (state.demo?.experiment_id === r.id) { state.demo = null; }
+        else {
+          const c = r.ids.includes(state.focus) ? state.focus : r.ids.find(id => edgeOf(r, id, p) === state.focus) || r.ids[0];
+          const dst = edgeOf(r, c, p);
+          if (!dst || !p.round) return;
+          state.demo = {
+            experiment_id: r.id, round: p.round, src: c, dst, source: "injected", record_type: "request", demo: true,
+            method: "POST", endpoint: "/submit", model_version: p.raw.input_model_version, success: false, error: "Simulated timeout", latency_ms: null
+          };
+          state.source = "all";
+        }
+        render(); document.getElementById("demo-toggle")?.focus({ preventScroll: true }); return;
+      }
+      const rd = e.target.closest("[data-round]"), key = e.target.closest("[data-pick]");
+      if (rd) { const n = Number(rd.dataset.round); if (current().byRound.has(n)) state.round = n; }
+      if (key) { if (rd) { state.focus = key.dataset.pick; state.hover = ""; render(); } else pickFocus(key.dataset.pick); }
+      else if (rd) render();
+    });
+    $("sections").addEventListener("change", e => {
+      const key = e.target.dataset.option; if (!Object.hasOwn(state, key)) return;
+      state[key] = e.target.value;
+      if (state.trend.startsWith("digit-")) state.trainMetric = "accuracy";
+      render();
+    });
+    $("sections").addEventListener("pointerover", e => {
+      if (state.focus || e.pointerType === "touch") return;
+      const id = e.target.closest("[data-pick]")?.dataset.pick || "";
+      if (state.hover !== id) { state.hover = id; paintFocus(); }
+    });
+    $("sections").addEventListener("pointerleave", () => { if (state.hover) { state.hover = ""; paintFocus(); } });
+    $("add-run").addEventListener("click", () => $("folder").click());
+    $("folder").addEventListener("change", async e => {
+      const files = [...e.target.files].filter(f => /\.jsonl?$/i.test(f.name));
+      const roots = new Set();
+      for (const f of files) {
+        const p = f.webkitRelativePath;
+        if (p.endsWith("/result.json")) roots.add(p.slice(0, -"result.json".length));
+        if (p.endsWith("/logs/index.json")) roots.add(p.slice(0, -"logs/index.json".length));
+      }
+      const added = [], errors = [];
+      for (const root of roots) {
+        const map = new Map(files.filter(f => f.webkitRelativePath.startsWith(root)).map(f => [f.webkitRelativePath.slice(root.length), f]));
+        try { const run = await loadRun(getSource("/", map)); run.origin = "Opened folder"; runs.set(run.id, run); added.push(run.id); }
+        catch (error) { errors.push(root + " · " + error.message); }
+      }
+      if (added.length) selectRun(added[0]);
+      if (errors.length || !added.length) { $("status").className = "status error"; $("status").textContent = errors.join(" · ") || "Select a project run folder containing result.json or logs/index.json."; }
+      e.target.value = "";
+    });
+    function downloadText(filename, content, type) {
+      const a = document.createElement("a"), url = URL.createObjectURL(new Blob([content], { type }));
+      a.href = url; a.download = filename; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+    $("get-recorder").addEventListener("click", () => downloadText("record_dashboard.py", $("recorder-source").textContent.trimStart(), "text/x-python"));
+    let bundled;
+    async function embedded() {
+      if (!bundled) bundled = (async () => {
+        const bin = Uint8Array.from(atob($("sample-snapshot").textContent.trim()), c => c.charCodeAt(0));
+        const raw = await new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream("gzip"))).text();
+        return JSON.parse(raw);
+      })();
+      return bundled;
+    }
+    async function defaultRun(id) {
+      let reason = "";
+      if (location.protocol === "http:" || location.protocol === "https:") {
+        try { const r = await loadRun(getSource("../logs/" + id + "/")); r.origin = "Project logs"; return r; }
+        catch (e) { reason = e.message; }
+      }
+      const data = (await embedded())[id];
+      if (!data) throw Error("Sample snapshot is unavailable");
+      const files = new Map(Object.entries(data).map(([path, body]) => [path, { text: async () => typeof body === "string" ? body : JSON.stringify(body) }]));
+      const r = await loadRun(getSource("/", files)); r.origin = "Bundled real sample";
+      if (reason) r.notices.push("Project logs could not load (" + reason + "). Displaying the bundled snapshot.");
+      return r;
+    }
+    async function start() {
+      const ids = Object.keys(sampleNames);
+      const results = await Promise.allSettled(ids.map(defaultRun));
+      const failures = [];
+      results.forEach((v, i) => { if (v.status === "fulfilled") runs.set(v.value.id, v.value); else failures.push(ids[i] + " · " + v.reason.message); });
+      if (runs.size) selectRun(runs.has(state.id) ? state.id : runs.keys().next().value);
+      if (failures.length) { $("status").className = "status error"; $("status").textContent = failures.join(" · "); }
+    }
+    start().catch(e => { $("status").className = "status error"; $("status").textContent = e.message; });
+
+  </script>
+</body>
+
+</html>
