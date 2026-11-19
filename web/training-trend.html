@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Training trend · FL Monitor</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      color: #192c3d;
+      background: #f3f6f8;
+      font: 16px/1.5 Inter, system-ui, sans-serif;
+    }
+
+    main {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 32px 20px;
+    }
+
+    a {
+      color: #1e6091;
+    }
+
+    header,
+    .controls,
+    .panel-heading {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    header {
+      margin: 22px 0 14px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    p {
+      margin: 4px 0;
+    }
+
+    label {
+      display: grid;
+      gap: 4px;
+      font-size: .9rem;
+    }
+
+    select {
+      max-width: 100%;
+      padding: 7px 10px;
+      font: inherit;
+      color: inherit;
+      background: white;
+      border: 1px solid #abb8c3;
+      border-radius: 5px;
+    }
+
+    :focus-visible {
+      outline: 3px solid #1e6091;
+      outline-offset: 3px;
+    }
+
+    .controls {
+      justify-content: flex-start;
+      margin-top: 16px;
+    }
+
+    .round-heading {
+      margin: 26px 0 0;
+      font-size: 1.3rem;
+    }
+
+    .charts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+      gap: 16px;
+      margin-top: 14px;
+    }
+
+    figure,
+    details,
+    .panel {
+      min-width: 0;
+      margin: 0;
+      padding: 16px;
+      background: #fff;
+      border: 1px solid #d6dfe5;
+      border-radius: 10px;
+    }
+
+    .panel h3 {
+      font-size: 1rem;
+      margin: 0;
+    }
+
+    .muted {
+      color: #526675;
+      font-size: .88rem;
+    }
+
+    figure strong {
+      font-size: 1.7rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    canvas {
+      width: 100%;
+      height: 220px;
+      display: block;
+    }
+
+    details {
+      margin-top: 16px;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    th,
+    td {
+      padding: 6px 8px;
+      text-align: right;
+      border-bottom: 1px solid #e5ebef;
+    }
+
+    th:first-child,
+    td:first-child {
+      text-align: left;
+    }
+
+    .current-row {
+      background: #edf6f4;
+    }
+
+    .digits {
+      list-style: none;
+      margin: 12px 0 0;
+      padding: 0;
+    }
+
+    .digits li {
+      display: grid;
+      grid-template-columns: 3.3rem 1fr 4.5rem;
+      align-items: center;
+      gap: 10px;
+      margin: 6px 0;
+    }
+
+    .digits .value {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .track,
+    .fill {
+      display: block;
+      height: 9px;
+      border-radius: 3px;
+    }
+
+    .track {
+      background: #e1e8eb;
+    }
+
+    .fill {
+      background: #007569;
+    }
+
+    #client-note {
+      margin-top: 10px;
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <nav><a href="./">← Dashboard</a></nav>
+    <header>
+      <div>
+        <h1>Training trend</h1>
+        <p>Shared MNIST test results and local client training metrics</p>
+      </div>
+      <label>FedAvg experiment
+        <select id="run">
+          <option value="sample_pref_fedavg_20r">Preference-based assignment</option>
+          <option value="sample_rand_fedavg_20r">Random assignment</option>
+        </select>
+      </label>
+    </header>
+    <p id="status" class="muted" role="status">Loading experiment logs…</p>
+    <section id="results" hidden>
+      <div class="controls">
+        <label>Selected round <select id="round"></select></label>
+        <label>Trend for <select id="scope"></select></label>
+      </div>
+      <div class="charts">
+        <figure>
+          <figcaption>
+            <h2 id="accuracy-title">Global test accuracy</h2>
+            <strong id="selected-accuracy"></strong> <span class="muted stat-round"></span>
+          </figcaption>
+          <canvas id="accuracy" role="img" aria-label="Accuracy by round. Values are in the round table."></canvas>
+        </figure>
+        <figure>
+          <figcaption>
+            <h2 id="loss-title">Global test loss</h2>
+            <strong id="selected-loss"></strong> <span class="muted stat-round"></span>
+          </figcaption>
+          <canvas id="loss" role="img" aria-label="Loss by round. Values are in the round table."></canvas>
+        </figure>
+      </div>
+      <div class="panel-heading">
+        <h2 class="round-heading" id="round-heading">Round details</h2>
+        <a id="round-source">Open round log</a>
+      </div>
+      <div class="charts" aria-labelledby="round-heading" role="group">
+        <section class="panel">
+          <h3>Global test accuracy by digit</h3>
+          <p class="muted">Accuracy on test images of each digit.</p>
+          <ul id="digits" class="digits"></ul>
+        </section>
+        <section class="panel">
+          <h3>Client training results</h3>
+          <p class="muted">Each client is evaluated on its own training data.</p>
+          <p id="client-note" class="muted" hidden></p>
+          <table id="client-table" aria-label="Client training results for the selected round">
+            <thead>
+              <tr>
+                <th scope="col">Client</th>
+                <th scope="col">Accuracy</th>
+                <th scope="col">Loss</th>
+              </tr>
+            </thead>
+            <tbody id="clients"></tbody>
+          </table>
+        </section>
+      </div>
+      <details>
+        <summary id="values-title">Round values and source logs</summary>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Round log</th>
+              <th scope="col">Accuracy</th>
+              <th scope="col">Loss</th>
+            </tr>
+          </thead>
+          <tbody id="values"></tbody>
+        </table>
+      </details>
+    </section>
+  </main>
+  <script type="module">
+    const select = document.querySelector("#run");
+    const roundSelect = document.querySelector("#round");
+    const scopeSelect = document.querySelector("#scope");
+    const status = document.querySelector("#status");
+    const results = document.querySelector("#results");
+    const accuracyChart = document.querySelector("#accuracy");
+    const lossChart = document.querySelector("#loss");
+    const formatAccuracy = value => Number.isFinite(value) ? (value * 100).toFixed(2) + "%" : "—";
+    const formatLoss = value => Number.isFinite(value) ? value.toFixed(4) : "—";
+    const formatRound = round => round === 0 ? "0 (before training)" : String(round);
+    let points = [];
+    let clientLogs = new Map();
+    let series = [];
+    let activeRequest;
+
+    async function readJSON(url, signal) {
+      const response = await fetch(url, { signal });
+      if (!response.ok) throw new Error("Could not load " + url.pathname + " (HTTP " + response.status + ")");
+      return response.json();
+    }
+
+    async function loadPoints(index, indexURL, signal) {
+      const entries = index.round_logs.filter(entry => entry.status === "completed");
+      if (index.initial_model_file) entries.unshift({ round: 0, file: index.initial_model_file });
+      const rows = await Promise.all(entries.map(async entry => {
+        const url = new URL(entry.file, indexURL);
+        const record = await readJSON(url, signal);
+        const metrics = record.global_model_metrics;
+        const wrongRun = index.experiment_id && record.experiment_id && record.experiment_id !== index.experiment_id;
+        if (wrongRun || record.round !== entry.round || !Number.isFinite(metrics?.accuracy) || !Number.isFinite(metrics?.loss)) {
+          throw new Error("Missing or inconsistent metrics in " + entry.file);
+        }
+        return {
+          round: record.round, accuracy: metrics.accuracy, loss: metrics.loss,
+          perDigit: metrics.per_digit, refs: record.client_record_refs, url
+        };
+      }));
+      return rows.sort((a, b) => a.round - b.round);
+    }
+
+    async function loadClients(index, indexURL, signal) {
+      const paths = Object.entries(index.client_logs || {}).sort(([a], [b]) => a.localeCompare(b, "en", { numeric: true }));
+      const clients = await Promise.all(paths.map(async ([id, path]) => {
+        const url = new URL(path, indexURL);
+        try {
+          const log = await readJSON(url, signal);
+          if (log.client_id === id && log.experiment_id === index.experiment_id && Array.isArray(log.records)) {
+            return [id, { url, records: log.records }];
+          }
+        } catch (error) {
+          if (signal.aborted) throw error;
+        }
+        return [id, { url, records: null }];
+      }));
+      return new Map(clients);
+    }
+
+    function clientMetrics(point, id) {
+      if (point.round === 0) return { note: "Before training" };
+      if (!Array.isArray(point.refs)) return { note: "Round references unavailable" };
+      const ref = point.refs.find(item => item.client_id === id);
+      if (!ref) return { note: "Did not participate" };
+      const log = clientLogs.get(id);
+      if (!log?.records) return { note: "Log unavailable" };
+      const record = log.records[ref.record_index];
+      if (!Number.isInteger(ref.record_index) || record?.round !== point.round) return { note: "Record unavailable" };
+      if (record.status !== "completed") return { note: record.status || "Incomplete record" };
+      return { accuracy: record.metrics?.train_accuracy, loss: record.metrics?.train_loss };
+    }
+
+    function drawSeries(canvas, key, ymax, color, formatTick) {
+      const width = canvas.clientWidth;
+      const height = canvas.clientHeight;
+      if (!series.length || !width || !height) return;
+      const ratio = window.devicePixelRatio || 1;
+      canvas.width = Math.round(width * ratio);
+      canvas.height = Math.round(height * ratio);
+      const ctx = canvas.getContext("2d");
+      ctx.scale(ratio, ratio);
+
+      const left = 48, right = width - 14, top = 14, bottom = height - 45;
+      const first = series[0].round, last = series[series.length - 1].round;
+      const x = round => first === last ? (left + right) / 2 : left + (round - first) / (last - first) * (right - left);
+      const y = value => bottom - value / ymax * (bottom - top);
+      ctx.font = "12px system-ui, sans-serif";
+      ctx.textAlign = "right";
+      ctx.fillStyle = "#435566";
+      ctx.strokeStyle = "#d9e2e8";
+      for (let tick = 0; tick <= 4; tick++) {
+        const value = ymax * tick / 4;
+        ctx.beginPath();
+        ctx.moveTo(left, y(value));
+        ctx.lineTo(right, y(value));
+        ctx.stroke();
+        ctx.fillText(formatTick(value), left - 6, y(value) + 4);
+      }
+      ctx.textAlign = "center";
+      const numTicks = Math.min(5, last - first + 1);
+      for (let tick = 0; tick < numTicks; tick++) {
+        const round = first + Math.round(tick * (last - first) / Math.max(1, numTicks - 1));
+        ctx.fillText(String(round), x(round), bottom + 18);
+      }
+      ctx.fillText("Round", (left + right) / 2, height - 4);
+
+      const selectedRound = Number(roundSelect.value);
+      ctx.strokeStyle = "#718190";
+      ctx.setLineDash([3, 4]);
+      ctx.beginPath();
+      ctx.moveTo(x(selectedRound), top);
+      ctx.lineTo(x(selectedRound), bottom);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.lineWidth = 2.5;
+      ctx.strokeStyle = color;
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      series.forEach((point, i) => {
+        if (!Number.isFinite(point[key])) return;
+        if (!i || !Number.isFinite(series[i - 1][key]) || point.round !== series[i - 1].round + 1) {
+          ctx.moveTo(x(point.round), y(point[key]));
+        } else {
+          ctx.lineTo(x(point.round), y(point[key]));
+        }
+      });
+      ctx.stroke();
+      for (const point of series) {
+        if (!Number.isFinite(point[key])) continue;
+        ctx.beginPath();
+        ctx.arc(x(point.round), y(point[key]), point.round === selectedRound ? 4.7 : 2.7, 0, 2 * Math.PI);
+        ctx.fill();
+      }
+    }
+
+    function drawCharts() {
+      if (!series.length || results.hidden) return;
+      const maxLoss = Math.max(0, ...series.map(point => point.loss).filter(Number.isFinite));
+      const lossCeiling = Math.max(0.25, Math.ceil(maxLoss * 4) / 4);
+      drawSeries(accuracyChart, "accuracy", 1, "#007569", value => Math.round(value * 100) + "%");
+      drawSeries(lossChart, "loss", lossCeiling, "#9b4c17", value => String(Number(value.toFixed(3))));
+    }
+
+    function showDigits(point) {
+      const list = document.querySelector("#digits");
+      list.replaceChildren();
+      for (let digit = 0; digit <= 9; digit++) {
+        const accuracy = point.perDigit?.[digit]?.accuracy;
+        const item = document.createElement("li");
+        const label = document.createElement("span");
+        label.textContent = "Digit " + digit;
+        const track = document.createElement("span");
+        track.className = "track";
+        track.setAttribute("aria-hidden", "true");
+        const fill = document.createElement("span");
+        fill.className = "fill";
+        fill.style.width = Number.isFinite(accuracy) ? Math.min(100, Math.max(0, accuracy * 100)) + "%" : "0%";
+        track.append(fill);
+        const value = document.createElement("span");
+        value.className = "value";
+        value.textContent = formatAccuracy(accuracy);
+        item.append(label, track, value);
+        list.append(item);
+      }
+    }
+
+    function showClients(point) {
+      const table = document.querySelector("#client-table");
+      const body = document.querySelector("#clients");
+      const note = document.querySelector("#client-note");
+      body.replaceChildren();
+      table.hidden = point.round === 0 || !clientLogs.size;
+      note.hidden = !table.hidden;
+      if (table.hidden) {
+        note.textContent = point.round === 0
+          ? "Round 0 is the initial model. Client training starts in round 1."
+          : "No client logs listed for this experiment.";
+        return;
+      }
+      for (const [id, log] of clientLogs) {
+        const metrics = clientMetrics(point, id);
+        const row = body.insertRow();
+        const source = document.createElement("a");
+        source.textContent = id;
+        source.href = log.url.href;
+        row.insertCell().append(source);
+        if (metrics.note) {
+          const cell = row.insertCell();
+          cell.colSpan = 2;
+          cell.textContent = metrics.note;
+        } else {
+          row.insertCell().textContent = formatAccuracy(metrics.accuracy);
+          row.insertCell().textContent = formatLoss(metrics.loss);
+        }
+      }
+    }
+
+    function showValues() {
+      const client = scopeSelect.value;
+      const point = points.find(point => point.round === Number(roundSelect.value));
+      if (!point) return;
+      const label = client ? client + " training" : "Global test";
+      series = client ? points.map(point => ({ round: point.round, url: point.url, ...clientMetrics(point, client) })) : points;
+      const selected = series.find(entry => entry.round === point.round);
+      document.querySelector("#accuracy-title").textContent = label + " accuracy";
+      document.querySelector("#loss-title").textContent = label + " loss";
+      document.querySelector("#selected-accuracy").textContent = formatAccuracy(selected.accuracy);
+      document.querySelector("#selected-loss").textContent = formatLoss(selected.loss);
+      for (const caption of document.querySelectorAll(".stat-round")) caption.textContent = "Round " + point.round;
+      document.querySelector("#round-heading").textContent = "Round " + point.round + " details";
+      document.querySelector("#round-source").href = point.url.href;
+      document.querySelector("#values-title").textContent = label + " values and round logs";
+      showDigits(point);
+      showClients(point);
+      const table = document.querySelector("#values");
+      table.replaceChildren();
+      for (const entry of series) {
+        const row = table.insertRow();
+        if (entry.round === point.round) row.className = "current-row";
+        const link = document.createElement("a");
+        link.href = entry.url.href;
+        link.textContent = formatRound(entry.round);
+        row.insertCell().append(link);
+        row.insertCell().textContent = formatAccuracy(entry.accuracy);
+        row.insertCell().textContent = formatLoss(entry.loss);
+      }
+      drawCharts();
+    }
+
+    async function changeRun() {
+      activeRequest?.abort();
+      const controller = new AbortController();
+      activeRequest = controller;
+      results.hidden = true;
+      const oldRound = roundSelect.value;
+      const oldClient = scopeSelect.value;
+      points = [];
+      series = [];
+      status.textContent = "Loading experiment logs…";
+      try {
+        const runURL = new URL("../logs/" + select.value + "/", location.href);
+        const result = await readJSON(new URL("result.json", runURL), controller.signal);
+        const indexURL = new URL(result.log_index, runURL);
+        const index = await readJSON(indexURL, controller.signal);
+        const [rows, clients] = await Promise.all([
+          loadPoints(index, indexURL, controller.signal),
+          loadClients(index, indexURL, controller.signal)
+        ]);
+        if (controller.signal.aborted) return;
+        if (!rows.length) {
+          status.textContent = "This run has no global evaluation records yet.";
+          return;
+        }
+        points = rows;
+        clientLogs = clients;
+        const roundOptions = points.map(point => new Option(formatRound(point.round), String(point.round)));
+        roundSelect.replaceChildren(...roundOptions);
+        const latestRound = points[points.length - 1].round;
+        roundSelect.value = roundOptions.some(option => option.value === oldRound) ? oldRound : String(latestRound);
+        const clientOptions = Array.from(clients.keys(), id => new Option(id + " (training)", id));
+        scopeSelect.replaceChildren(new Option("Global model (test)", ""), ...clientOptions);
+        scopeSelect.value = clients.has(oldClient) ? oldClient : "";
+        status.textContent = "Latest logged round " + latestRound;
+        results.hidden = false;
+        showValues();
+      } catch (error) {
+        if (!controller.signal.aborted) status.textContent = "Unable to display the run. " + error.message;
+      }
+    }
+
+    select.addEventListener("change", changeRun);
+    roundSelect.addEventListener("change", showValues);
+    scopeSelect.addEventListener("change", showValues);
+    window.addEventListener("resize", drawCharts);
+    changeRun();
+  </script>
+</body>
+
+</html>
