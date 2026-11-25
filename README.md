@@ -126,6 +126,7 @@ python -m experiments.compare_assignments --preference runs/<ID1> --random runs/
 실행 명령:
 
 ```bash
+python -m experiments.compare_fedprox_mu --runs logs/sample_fedprox_mu01 logs/sample_fedprox_mu1 # 샘플 로그
 python -m experiments.compare_fedprox_mu --runs FedProx/runs/<ID1> FedProx/runs/<ID2>
 ```
 
