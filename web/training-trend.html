@@ -1432,6 +1432,34 @@ if __name__ == "__main__":
       g += dot(45, H / 2, "#17384c", 7) + txt(10, H / 2 - 13, "Central");
       return svg(W, Math.max(H, cursor + 8), g, "Central server, assigned edges, and client participation for round " + p.round);
     }
+    function blockingPairs(assignment) {
+      const { clients, edges } = assignment;
+      if (!clients || !edges || !Object.keys(clients).length || !Object.keys(edges).length) return null;
+      for (const edge of Object.values(edges)) {
+        if (!Array.isArray(edge?.preference) || !Array.isArray(edge.client_ids) ||
+            !Number.isInteger(edge.capacity) || edge.capacity < edge.client_ids.length ||
+            edge.client_ids.some(id => !edge.preference.includes(id))) return null;
+      }
+
+      const pairs = [];
+      for (const [id, client] of Object.entries(clients)) {
+        if (!Array.isArray(client?.preference)) return null;
+        const assigned = client.edge_id;
+        const rank = assigned == null ? client.preference.length : client.preference.indexOf(assigned);
+        if (rank < 0 || (assigned != null && !edges[assigned]?.client_ids.includes(id))) return null;
+        for (const edgeId of new Set(client.preference.slice(0, rank))) {
+          const edge = edges[edgeId];
+          if (!edge) return null;
+          const candidateRank = edge.preference.indexOf(id);
+          if (candidateRank < 0) continue;
+          const vacancy = edge.client_ids.length < edge.capacity;
+          if (vacancy || edge.client_ids.some(member => candidateRank < edge.preference.indexOf(member))) {
+            pairs.push([id, edgeId]);
+          }
+        }
+      }
+      return pairs;
+    }
     function assignmentView(r) {
       const modes = controls("Table", "assignMode", [["matrix", "Preference ranks"], ["grid", "Sorted assignment grid"], ["compare", "Compare assignments"]]);
       const heads = ["Client", ...r.edges, "Assigned", "Client’s choice", "Edge’s rank"];
@@ -1446,9 +1474,14 @@ if __name__ == "__main__":
       const peers = matchingRuns(r, "assignment");
       const rows = peers.map(o => {
         const s = satisfaction(o), rs = o.ids.map(c => ranking(o, c));
-        return tr([esc(expName(o)), esc(s ? s[0] + " / " + s[1] : dash), fmt(mean(rs.map(v => v[0]))), fmt(mean(rs.map(v => v[1]))), ...r.edges.map(e => esc(o.ids.filter(c => edgeOf(o, c) === e).join(", ") || dash) + " · " + int(coverage(counts(o, e))) + "/10 digits")]);
+        const pairs = blockingPairs(o.assignment);
+        const pairCell = pairs === null ? dash : '<span title="' + esc(pairs.map(pair => pair.join(" / ")).join(", ")) + '">' + pairs.length + '</span>';
+        return tr([esc(expName(o)), esc(s ? s[0] + " / " + s[1] : dash),
+          pairCell, pct(o.points.at(-1)?.g.accuracy), fmt(mean(rs.map(v => v[0]))), fmt(mean(rs.map(v => v[1]))),
+          ...r.edges.map(e => esc(o.ids.filter(c => edgeOf(o, c) === e).join(", ") || dash) + " · " + int(coverage(counts(o, e))) + "/10 digits")]);
       });
-      const comp = table(["Run", "First choice", "Mean client rank", "Mean edge rank", ...r.edges], rows);
+      const comp = table(["Run", "First choice", "Blocking pairs", "Final test accuracy", "Mean client rank", "Mean edge rank", ...r.edges], rows) +
+        small("A client and an edge form a blocking pair if the client prefers that edge and the edge has room or prefers the client to an assigned member.");
       const dist = table(["Run", "Edge", ...digits.map(String)], peers.flatMap(o => r.edges.map(e => tr([esc(expName(o)), esc(e), ...digits.map(d => int(counts(o, e)?.[d]))], e))));
       const a = satisfaction(r);
       const sm = metric(a ? a[0] + "/" + a[1] : dash, "first choice") + r.edges.map(e => metric((r.assignment.edges?.[e]?.num_clients ?? dash) + "/" + (r.assignment.edges?.[e]?.capacity ?? dash), e + " capacity")).join("");
@@ -1470,16 +1503,17 @@ if __name__ == "__main__":
       return out + '<button type="button" id="export-assignment">Download assignment comparison (.csv)</button>';
     }
     function assignmentComparisonCsv(run) {
-      const columns = ["experiment_id", "assignment", "algorithm", "final_round", "global_test_accuracy", "first_choices", "total_clients", "mean_client_rank", "mean_edge_rank", "edge", "members", "capacity", "digits_present", ...digits.map(d => "digit_" + d)];
+      const columns = ["experiment_id", "assignment", "algorithm", "final_round", "global_test_accuracy", "first_choices", "total_clients", "mean_client_rank", "mean_edge_rank", "edge", "members", "capacity", "digits_present", ...digits.map(d => "digit_" + d), "blocking_pairs"];
       const rows = [columns];
       for (const peer of matchingRuns(run, "assignment")) {
         const final = peer.points.at(-1), first = satisfaction(peer), ranks = peer.ids.map(c => ranking(peer, c));
+        const pairCount = blockingPairs(peer.assignment)?.length;
         for (const edge of peer.edges) {
           const countsByDigit = counts(peer, edge);
           rows.push([peer.id, peer.assignment.method, peer.cfg.algorithm, final.round, final.g.accuracy,
           first?.[0], first?.[1], mean(ranks.map(pair => pair[0])), mean(ranks.map(pair => pair[1])), edge,
           peer.ids.filter(c => edgeOf(peer, c) === edge).join(" "), peer.assignment.edges?.[edge]?.capacity,
-          coverage(countsByDigit), ...digits.map(d => countsByDigit?.[d])]);
+          coverage(countsByDigit), ...digits.map(d => countsByDigit?.[d]), pairCount]);
         }
       }
       const cell = value => {
