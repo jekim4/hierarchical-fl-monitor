@@ -70,7 +70,7 @@ def main():
     }
     run_tag = datetime.utcnow().strftime("%Y%m%dT%H%M%SZ") + "_" + uuid.uuid4().hex[:8]
     experiment_id = args.experiment_id or "pdf_fedavg_" + run_tag
-    output = args.output or project_dir / "runs" / ("pdf_fedavg_" + run_tag)
+    output = args.output or project_dir / "runs" / experiment_id
     if output.exists() and any(output.iterdir()):
         raise ValueError("Output directory must be empty; choose a new --output path.")
     output.mkdir(parents=True, exist_ok=True)

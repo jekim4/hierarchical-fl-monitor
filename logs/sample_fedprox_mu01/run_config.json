@@ -1,0 +1,30 @@
+{
+  "dataset": "mnist",
+  "model": "mclr",
+  "optimizer": "fedprox",
+  "model_params": [
+    10
+  ],
+  "seed": 42,
+  "num_rounds": 20,
+  "eval_every": 1,
+  "clients_per_round": 6,
+  "drop_percent": 0.0,
+  "num_epochs": 1,
+  "num_iters": 1,
+  "batch_size": 64,
+  "learning_rate": 0.01,
+  "mu": 0.1,
+  "schema_version": 2,
+  "experiment_id": "mu01",
+  "data_dir": "C:\\Users\\cjk87\\Desktop\\Web System\\team-project\\FedProx\\data\\mnist\\project_split_seed42_n1200",
+  "data_split_seed": 42,
+  "source_mnist_sha256": "731c5ac602752760c8e48fbffcf8c3b850d9dc2a2aedcf2cc48468fc17b673d1",
+  "split_manifest_sha256": "ea23770f9d66e2f9fc3fc39dd5d31c97f4530ee8b1284d2bfb0f885d4aece73a",
+  "preprocessing": "uint8 [N,28,28] -> float32 [N,784], divide by 255",
+  "total_training_samples": 7200,
+  "architecture": "single central aggregation with per-client and per-round logs",
+  "transport": "in_process",
+  "http_communication_measured": false,
+  "log_index": "logs/index.json"
+}

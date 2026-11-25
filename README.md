@@ -62,7 +62,7 @@ hierarchical-fl-monitor/
 ├── assign/            클라이언트 배정 (선호 기반, 무작위) — B
 ├── run_experiment.py  계층적 연합학습 실험 실행 (배정 → 서버 실행 → 라운드 반복)
 ├── tests/             집계 계산·서버 API 검사
-├── experiments/       배정 방식 비교 보고서 생성 — B
+├── experiments/       배정 방식·FedProx μ 비교 보고서 생성 — A·B
 ├── reports/           비교 보고서 (표·그래프)
 ├── web/               웹 모니터링 화면 — C
 ├── configs/           실험 설정, 선호 순위
@@ -118,3 +118,15 @@ python -m experiments.compare_assignments --preference runs/<ID1> --random runs/
 ```
 
 결과: [reports/assignment_comparison/comparison.md](reports/assignment_comparison/comparison.md) (선호 충족도·엣지별 숫자 분포·학습 성능·실행 기록 표와 그래프)
+
+**6. FedProx μ 비교 보고서**
+
+`FedProx/run_pdf_fedavg.py`의 단일 중앙 구조에서 학습한 μ=0.1과 1의 결과를 비교합니다. μ를 제외한 데이터 분할과 학습 설정은 동일하게 유지합니다.
+
+실행 명령:
+
+```bash
+python -m experiments.compare_fedprox_mu --runs FedProx/runs/<ID1> FedProx/runs/<ID2>
+```
+
+결과: [reports/fedprox_mu_comparison/comparison.md](reports/fedprox_mu_comparison/comparison.md) (정확도·손실·숫자별 정확도 비교 표와 그래프)

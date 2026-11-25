@@ -1,0 +1,8 @@
+{
+  "schema_version": 2,
+  "experiment_id": "mu01",
+  "completed_rounds": 20,
+  "final_round_file": "logs/rounds/round_0020.json",
+  "final_model_file": "final_model.npz",
+  "log_index": "logs/index.json"
+}
