@@ -2,7 +2,7 @@
 
 **November 25 · English dashboard · MNIST · 6 clients, 2 edges, 1 central server**
 
-Rechecked on November 25 at GitHub `main` commit `195142d`. The merged dashboard passed all four demo interactions. Its comparison table shows first choices, mean ranks and edge composition. The accompanying patch adds the blocking-pair counts from the report and puts the final accuracy beside them.
+Rechecked on November 25 at GitHub `main` commit `195142d`. The dashboard passed all four demo interactions. Its comparison table shows first choices, blocking pairs, final accuracy, mean ranks and edge composition.
 
 ## Six required views and their 19 cards
 
@@ -20,7 +20,7 @@ The dashboard has four navigation sections. This table assigns each card to the 
 
 ## Four interactions to rehearse
 
-From the repository root, run `python3 -m http.server 8000 --bind 127.0.0.1` and open `http://127.0.0.1:8000/web/training-trend.html`. Start with **Preference · FedAvg** and **Communication records → Measured**. The source line should say **Project logs**.
+From the repository root, run `python -m http.server 8000 --bind 127.0.0.1` (`python3` on macOS/Linux) and open `http://127.0.0.1:8000/web/training-trend.html`. Start with **Preference · FedAvg** and **Communication records → Measured**. The source line should say **Project logs**.
 
 | Check | Click sequence | Observed result |
 |---|---|---|
@@ -57,18 +57,6 @@ Select **Preference & assignment matrix → Table → Compare assignments**. In 
 
 The dashboard loaded `logs/sample_pref_fedavg_20r/` and `logs/sample_rand_fedavg_20r/`. All 19 cards appeared. In both experiments, selecting each of the 20 training rounds updated the displayed round and accuracy, and selecting each of the six clients highlighted its assigned edge. First-choice counts, mean ranks, edge membership, digit totals, final accuracy and loss, and round-20 per-digit accuracies matched the report. The random baseline shown here uses seed 42. The report separately gives **2.78** first choices on average across 100 random assignments. [Team comparison report](https://github.com/jekim4/hierarchical-fl-monitor/blob/main/reports/assignment_comparison/comparison.md)
 
-The original comparison table on `main` has no blocking-pair column. The patch calculates the pairs from both preference lists, current assignments and capacities. In the updated table, **0** and **3** appear alongside **80.44%** for both runs. Hovering over **3** identifies the three pairs. The assignment CSV includes a `blocking_pairs` column.
-
-To apply the checked update on a fresh branch, download both files to `~/Downloads`, then run the following from the repository root. The guide belongs in `docs/dashboard-demo-guide.md`.
-
-```bash
-git switch main
-git pull --ff-only origin main
-git switch -c role-c-demo-check
-git apply --check ~/Downloads/dashboard-comparison.patch && git apply ~/Downloads/dashboard-comparison.patch
-cp ~/Downloads/dashboard-demo-guide.md docs/dashboard-demo-guide.md
-git add web/training-trend.html docs/dashboard-demo-guide.md
-git commit -m "Show blocking pairs and document the dashboard demo"
-```
+The dashboard calculates blocking pairs from both preference lists, current assignments and capacities. In the comparison table, **0** and **3** appear alongside **80.44%** for both runs. Hovering over **3** identifies the three pairs. The assignment CSV includes a `blocking_pairs` column.
 
 For the team’s separate FedProx comparison, use Role A’s **single-central-server** results. The team previously reported **80.43% at μ = 0.01**. A’s November 25 report gives round-20 accuracy of **80.36% at μ = 0.1** and **79.86% at μ = 1**. [Team FedProx report](https://github.com/jekim4/hierarchical-fl-monitor/blob/main/reports/fedprox_mu_comparison/comparison.md)
