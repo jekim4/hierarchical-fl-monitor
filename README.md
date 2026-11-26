@@ -101,7 +101,7 @@ python run_experiment.py --rounds 20 --assignment random      # 무작위 배정
 python run_experiment.py --rounds 20 --algorithm fedprox      # FedProx
 ```
 
-결과는 `runs/<실험 ID>/`에 저장됩니다. 실행 중에는 포트 5000~5002를 사용합니다.
+결과는 `runs/<실험 ID>/`에 저장됩니다. 실행 중에는 포트 5000~5002를 사용합니다 (다른 프로그램이 쓰고 있으면 아래 "문제 해결" 참고).
 
 **4. 검사**
 
@@ -131,3 +131,41 @@ python -m experiments.compare_fedprox_mu --runs FedProx/runs/<ID1> FedProx/runs/
 ```
 
 결과: [reports/fedprox_mu_comparison/comparison.md](reports/fedprox_mu_comparison/comparison.md) (정확도·손실·숫자별 정확도 비교 표와 그래프)
+
+**7. 웹 모니터링 화면**
+
+저장소 최상위 폴더에서 로컬 웹 서버를 켜고, 브라우저에서 `http://127.0.0.1:8000/web/training-trend.html`을 엽니다.
+
+```bash
+python -m http.server 8000 --bind 127.0.0.1    # macOS/Linux는 python3
+```
+
+- 화면은 `logs/sample_pref_fedavg_20r`, `logs/sample_rand_fedavg_20r`의 로그를 읽어 표시합니다. 화면의 출처 표시가 **Project logs**이면 실제 로그 폴더를 읽은 것입니다.
+- HTML 파일을 더블클릭해 바로 열면 로그 폴더를 읽지 못합니다. 이때는 파일 안에 넣어 둔 같은 실행의 샘플 스냅샷으로 표시되고, 출처 표시는 **Bundled real sample**이 됩니다.
+- 화면 언어는 영어입니다. 화면 구성과 시연 순서는 [docs/dashboard-demo-guide.md](docs/dashboard-demo-guide.md)를 참고하세요.
+- **사용 기술:** 외부 차트 라이브러리(Chart.js, D3 등) 없이 HTML·CSS·JavaScript와 SVG로 직접 그렸습니다. 인터넷 연결 없이 동작합니다.
+
+## 문제 해결
+
+**"central 서버가 30초 안에 준비되지 않았습니다"**
+
+포트 5000~5002를 다른 프로그램(예: 다른 Flask 앱)이 쓰고 있으면 서버가 시작되지 않습니다. `configs/experiment.yaml`을 복사해 `servers`의 포트만 바꾸고, `--config`로 그 파일을 지정합니다.
+
+```yaml
+servers:
+  central: {host: 127.0.0.1, port: 5100}
+  E1: {host: 127.0.0.1, port: 5101}
+  E2: {host: 127.0.0.1, port: 5102}
+```
+
+```bash
+python run_experiment.py --config configs/experiment_alt_ports.yaml --rounds 20
+```
+
+**git push·fetch가 인증 오류로 실패할 때**
+
+다른 도구(예: gcloud)가 git 인증 도우미로 등록되어 있으면 GitHub 인증이 실패할 수 있습니다. 명령마다 인증 도우미를 지정해 실행합니다.
+
+```bash
+git -c credential.helper= -c credential.helper=manager push origin main
+```
