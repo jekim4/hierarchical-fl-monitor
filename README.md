@@ -99,7 +99,10 @@ cd ..
 python run_experiment.py --rounds 20                          # 선호 기반 배정, FedAvg
 python run_experiment.py --rounds 20 --assignment random      # 무작위 배정
 python run_experiment.py --rounds 20 --algorithm fedprox      # FedProx
+python run_experiment.py --rounds 20 --preferences configs/preferences_alt.yaml   # 다른 선호 순위
 ```
+
+`--seed`, `--mu`, `--experiment-id`, `--output-root`로 설정 파일의 값을 덮어쓸 수 있습니다.
 
 결과는 `runs/<실험 ID>/`에 저장됩니다. 실행 중에는 포트 5000~5002를 사용합니다 (다른 프로그램이 쓰고 있으면 아래 "문제 해결" 참고).
 
@@ -149,14 +152,7 @@ python -m http.server 8000 --bind 127.0.0.1    # macOS/Linux는 python3
 
 **"central 서버가 30초 안에 준비되지 않았습니다"**
 
-포트 5000~5002를 다른 프로그램(예: 다른 Flask 앱)이 쓰고 있으면 서버가 시작되지 않습니다. `configs/experiment.yaml`을 복사해 `servers`의 포트만 바꾸고, `--config`로 그 파일을 지정합니다.
-
-```yaml
-servers:
-  central: {host: 127.0.0.1, port: 5100}
-  E1: {host: 127.0.0.1, port: 5101}
-  E2: {host: 127.0.0.1, port: 5102}
-```
+포트 5000~5002를 다른 프로그램(예: 다른 Flask 앱)이 쓰고 있으면 서버가 시작되지 않습니다. 포트만 5100~5102로 바꾼 설정 파일을 지정합니다. 다른 포트가 필요하면 이 파일의 `servers` 부분을 고칩니다.
 
 ```bash
 python run_experiment.py --config configs/experiment_alt_ports.yaml --rounds 20

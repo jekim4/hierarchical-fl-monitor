@@ -5,7 +5,9 @@
 | 파일 | 내용 |
 | --- | --- |
 | `experiment.yaml` | 알고리즘(fedavg/fedprox), μ, 배정 방식, 시드, 라운드 수, 학습 설정, 서버 주소 |
-| `preferences.yaml` | 엣지별 수용 인원, 클라이언트와 엣지의 선호 순위 (현재 예시 값) |
+| `preferences.yaml` | 엣지별 수용 인원, 클라이언트와 엣지의 선호 순위 (기본 실험에 사용) |
+| `experiment_alt_ports.yaml` | `experiment.yaml`과 같고 서버 포트만 5100~5102 (포트 충돌 시 사용) |
+| `preferences_alt.yaml` | 재현 검증용 대체 선호 순위 (`--preferences`로 지정). 한 엣지에 숫자 0~5만 모이는 배정이 나옴 |
 
 데이터 분할 목록과 분할 시드는 `FedProx/data/mnist/project_split_seed42_n1200/split_manifest.json`에 있습니다.
 

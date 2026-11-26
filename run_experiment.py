@@ -54,7 +54,7 @@ def measured_ms(start):
 def load_config(args):
     with args.config.open(encoding="utf-8") as source:
         cfg = yaml.safe_load(source)
-    for key in ("assignment", "algorithm", "rounds", "seed", "experiment_id", "output_root"):
+    for key in ("assignment", "algorithm", "rounds", "seed", "experiment_id", "output_root", "preferences_file"):
         value = getattr(args, key)
         if value is not None:
             cfg[key] = value
@@ -156,6 +156,7 @@ def main():
     parser.add_argument("--seed", type=int)
     parser.add_argument("--experiment-id")
     parser.add_argument("--output-root")
+    parser.add_argument("--preferences", dest="preferences_file", help="선호 순위 파일 (기본: 설정 파일의 preferences_file)")
     args = parser.parse_args()
     cfg = load_config(args)
     experiment_id, seed, rounds = cfg["experiment_id"], int(cfg["seed"]), int(cfg["rounds"])

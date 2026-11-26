@@ -164,7 +164,28 @@ TODO(A): 해석 보완. μ별로 한 번씩만 실행했다는 한계도 적기.
 - **제출 로그:** `logs/sample_pref_fedavg_20r`, `logs/sample_rand_fedavg_20r`, `logs/sample_fedprox_mu01`, `logs/sample_fedprox_mu1`
 - **재현:** README의 순서대로 환경 생성 → MNIST 분할 → `run_experiment.py`를 실행하면 같은 시드에서 같은 결과가 나옵니다.
 
-TODO(B): 명세 6주차의 "새 설정·로그로 재현 검증" 결과 추가. 예: 시드나 선호 순위를 바꾼 설정으로 실행해 verify_run 통과와 화면 표시 확인.
+### 8.1 재현·설정 변경 검증 (11/26)
+
+제출한 샘플 로그를 다시 만들 수 있는지, 그리고 설정을 바꿔도 시스템이 정상 동작하는지 세 가지 실행으로 확인했습니다. 서버 포트는 `configs/experiment_alt_ports.yaml`(5100~5102)을 썼습니다.
+
+| 실행 | 바꾼 설정 | 배정 결과 | 최종 정확도 | 결과 |
+|---|---|---|---|---|
+| R1 재현 | 없음 (기본 설정 다시 실행) | E1 = C1·C3·C5, E2 = C2·C4·C6 | 0.8044 | 20라운드 공동 모델 평가 기록이 샘플 로그(`sample_pref_fedavg_20r`)와 완전히 같음 |
+| R2 선호 순위 변경 | `--preferences configs/preferences_alt.yaml` | E1 = C1·C2·C4 (숫자 0~5만), E2 = C3·C5·C6 | 0.8044 | 배정이 설정 파일의 예상대로 바뀜. 한 엣지에 숫자 6~9가 없는데도 20라운드 정답 수·숫자별 정답 수가 기본 배정과 모두 같고, 손실 차이는 최대 1.2×10⁻⁷ (float32 계산 순서 차이) |
+| R3 시드·라운드 변경 | `--assignment random --seed 7 --rounds 10` | E1 = C1·C5·C6, E2 = C2·C3·C4 | 0.7154 | 시드가 바뀌어 초기 모델과 배정이 달라지고, 정확도도 달라짐 |
+
+- 세 실행 모두 `verify_run`의 9개 검사(미배정·중복 배정·수용 인원 위반 0, 로그의 담당 엣지 일치, 실행 완료, 라운드 수, 모델 버전, 라운드당 17개 요청 성공, 기록 수)를 통과했습니다.
+- R2는 5장의 해석을 다시 확인해 줍니다. 엣지별 숫자 구성이 크게 달라도, 2단계 표본 수 가중 평균은 6개 전체 가중 평균과 같으므로 공동 모델이 바뀌지 않습니다.
+- 재현 명령 (결과는 `runs/`에 저장되며 저장소에는 올리지 않습니다):
+
+```bash
+python run_experiment.py --config configs/experiment_alt_ports.yaml --experiment-id r1_default_pref_s42
+python run_experiment.py --config configs/experiment_alt_ports.yaml --preferences configs/preferences_alt.yaml --experiment-id r2_altpref_s42
+python run_experiment.py --config configs/experiment_alt_ports.yaml --assignment random --seed 7 --rounds 10 --experiment-id r3_random_s7_10r
+python -m server.verify_run runs/<실험 ID>
+```
+
+TODO(C/B): 새 로그를 대시보드의 **Open run folder**로 불러 표시되는지 확인 (R2 폴더 권장).
 
 ## 9. 한계와 개선 방향
 
