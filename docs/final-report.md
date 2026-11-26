@@ -29,7 +29,20 @@ MNIST를 클라이언트마다 다른 숫자 종류로 나눈 non-IID 환경에�
 - **모델과 학습 설정:** 모든 클라이언트가 같은 다항 로지스틱 회귀 모델(입력 784 → 출력 10)을 씁니다. 라운드 20, 로컬 에포크 1, 배치 64, 학습률 0.01, 학습 시드 42입니다.
 - **설정 파일:** 학습 설정과 서버 주소는 `configs/experiment.yaml`, 선호 순위는 `configs/preferences.yaml`에서 관리합니다.
 
-TODO(A): 공개 FedProx 저장소에서 수정한 부분(데이터 로더, 6개 클라이언트 구성, 로그 기록)을 3~4줄로 정리.
+### 2.1 공개 코드 활용과 수정
+
+학습·집계는 공개 [FedProx 저장소](https://github.com/litian96/FedProx)(TensorFlow 1.x)의 코드를 바탕으로 했습니다. 원본의 모델, 클라이언트 학습, FedAvg 집계, FedProx 최적화기는 그대로 쓰고, 이 프로젝트의 데이터 분할·평가·로그에 필요한 부분을 추가했습니다. 원본 라이선스는 `FedProx/UPSTREAM_FEDPROX_LICENSE.txt`에 보관했습니다.
+
+| 구분 | 파일 (`FedProx/` 기준) | 내용 |
+|---|---|---|
+| 원본 그대로 | `flearn/`, `utils/` | 다항 로지스틱 회귀 모델, 클라이언트 로컬 학습, 표본 수 가중 평균 집계, FedProx 최적화기(`PerturbedGradientDescent`) |
+| 새로 작성 | `prepare_mnist_split.py` | MNIST 다운로드, 클라이언트 6개에 숫자 종류별로 중복 없이 분할, 분할 기록(`split_manifest.json`)·분포표 저장 |
+| 새로 작성 | `pdf_mnist_loader.py` | 분할 데이터 로드, 전처리(0~255 → 0~1), 분할 기록 검증 |
+| 새로 작성 | `run_pdf_fedavg.py` | 단일 중앙 구조 실행 진입점, `--optimizer fedavg/fedprox`, `--mu` 옵션 |
+| 원본 확장 | `logged_fedavg.py`, `training_logs.py` | 원본 학습 흐름에 공통 시험 데이터 평가(숫자별 정확도 포함)와 클라이언트별·라운드별 JSON 로그 추가 |
+| 환경 | `requirements.txt` | Python 3.6.13, TensorFlow 1.10.0 CPU 환경 고정 |
+
+계층형 실행(`run_experiment.py`)은 위의 모델·클라이언트·최적화기·데이터 로더를 불러 클라이언트 학습과 평가에 쓰고, 가중 평균 집계는 엣지·중앙 Flask 서버(`server/common.py`의 `weighted_average`)에서 2단계로 수행합니다.
 
 ## 3. 계층적 연합학습 구현
 

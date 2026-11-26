@@ -12,7 +12,7 @@
 - 공통 테스트 데이터에 대한 정확도·손실 및 글로벌 모델의 숫자별 정확도 평가
 - 중복 정보를 줄인 클라이언트별·라운드별 JSON 로그 저장
 
-FedAvg와 FedProx 모두 하나의 프로세스 안에서 단일 중앙 서버로 실행합니다. 엣지 서버 2개를 거치는 계층형 집계와 Flask HTTP 통신은 추후 연동할 부분입니다. 현재 로그의 `edge_id`는 `null`이며, 실행 설정에는 `transport="in_process"`, `http_communication_measured=false`가 기록됩니다.
+이 폴더의 `run_pdf_fedavg.py`는 FedAvg와 FedProx를 하나의 프로세스 안에서 단일 중앙 서버로 실행합니다. 명세의 FedProx 비교(단일 중앙 집계 구조)와 계층형 결과 검증의 기준으로 사용합니다. 엣지 서버 2개를 거치는 계층형 집계와 Flask HTTP 통신은 저장소 최상위의 `run_experiment.py`와 `server/`가 담당합니다. 클라이언트 학습에는 이 폴더의 모델·클라이언트·최적화기·데이터 로더를 그대로 불러 쓰고, 가중 평균 집계는 엣지·중앙 서버(`server/common.py`)에서 수행합니다. 이 폴더의 실행 로그에서는 `edge_id`가 `null`이며, 실행 설정에는 `transport="in_process"`, `http_communication_measured=false`가 기록됩니다.
 
 ## 주요 파일
 
