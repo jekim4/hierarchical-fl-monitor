@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "experiment_id": "mu1",
+  "experiment_id": "sample_fedprox_mu1",
   "status": "completed",
   "created_at_utc": "2026-11-25T07:15:36.757Z",
   "updated_at_utc": "2026-11-25T07:15:40.107Z",

@@ -1,16 +1,15 @@
-"""단일 중앙 FedProx 실험의 μ=0.1, 1을 비교하는 보고서와 그래프를 생성합니다.
+"""단일 중앙 구조의 FedAvg와 FedProx μ=0.01, 0.1, 1을 비교합니다.
 
-compare_assignments.py의 표·그래프 생성 방식을 활용합니다.
 예시 실행 명령 (저장소 최상위 폴더 기준):
 
-    python -m experiments.compare_fedprox_mu --runs FedProx/runs/mu01 FedProx/runs/mu1
+    python -m experiments.compare_fedprox_mu --runs logs/sample_central_fedavg logs/sample_fedprox_mu001 logs/sample_fedprox_mu01 logs/sample_fedprox_mu1
 
-실험 로그는 Git에 포함하지 않습니다.
---runs의 예시 경로는 로컬에서 학습을 완료한 두 실험 결과 폴더 경로로 바꿔야 합니다.
-μ는 각 run_config.json에서 읽으므로 입력 순서는 상관없습니다.
-기본 출력 폴더: reports/fedprox_mu_comparison (한글 MD, JSON, 영어 PNG).
-필요 라이브러리: matplotlib (Python 3.6에서는 matplotlib==3.3.4).
---strict를 지정하면 비교 조건이 다르거나 확인할 수 없을 때 생성을 중단합니다.
+--runs에는 학습을 완료한 네 실험 결과 폴더를 지정합니다.
+예시 경로는 실제 로그 폴더 경로로 바꿔야 합니다.
+알고리즘과 μ는 run_config.json에서 읽으므로 입력 순서는 상관없습니다.
+기본 출력 폴더는 reports/fedprox_mu_comparison이며 한글 MD, JSON, 영어 PNG를 생성합니다.
+필요 라이브러리는 matplotlib입니다 (Python 3.6에서는 matplotlib==3.3.4).
+--strict는 비교 조건이 다르거나 확인할 수 없을 때 생성을 중단합니다.
 """
 
 import argparse
@@ -24,9 +23,14 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent if HERE.name == "experiments" else HERE
 DIGITS = [str(d) for d in range(10)]
-EXPECTED_MUS = (0.1, 1.0)
-COLORS = ("#2a6f97", "#d1495b")
+EXPECTED_RUNS = (("fedavg", 0.0), ("fedprox", 0.01),
+                 ("fedprox", 0.1), ("fedprox", 1.0))
+COLORS = ("#475569", "#2a6f97", "#d99b25", "#d1495b")
 CENTRAL_ARCHITECTURE = "single central aggregation with per-client and per-round logs"
+CENTRAL_ARCHITECTURES = (
+    CENTRAL_ARCHITECTURE,
+    "single central FedAvg with per-client and per-round logs",
+)
 # 실행 코드의 버전에 따른 설정 키 이름 차이를 처리합니다.
 CONDITIONS = [
     ("dataset", ("dataset",)), ("model", ("model",)),
@@ -112,13 +116,17 @@ def training_curve(documents):
 def load_run(run_dir):
     run_dir = Path(run_dir).resolve()
     config = load(run_dir / "run_config.json")
-    algorithm = get_setting(config, ("optimizer", "algorithm"))
-    if str(algorithm).lower().replace("_", "").replace("-", "") != "fedprox":
-        raise ValueError("{}: optimizer/algorithm must be FedProx, found {!r}".format(run_dir, algorithm))
-    if config.get("architecture") != CENTRAL_ARCHITECTURE or config.get("transport") != "in_process":
-        raise ValueError("{}: expected the A-code single central run (architecture={!r}, transport='in_process'); "
-                         "use FedProx/run_pdf_fedavg.py --optimizer fedprox".format(run_dir, CENTRAL_ARCHITECTURE))
+    raw_algorithm = get_setting(config, ("optimizer", "algorithm"))
+    algorithm = str(raw_algorithm).lower().replace("_", "").replace("-", "")
+    if algorithm not in ("fedavg", "fedprox"):
+        raise ValueError("{}: optimizer/algorithm must be FedAvg or FedProx, found {!r}".format(
+            run_dir, raw_algorithm))
+    if config.get("architecture") not in CENTRAL_ARCHITECTURES or config.get("transport") != "in_process":
+        raise ValueError("{}: expected a single central in-process run; "
+                         "use FedProx/run_pdf_fedavg.py".format(run_dir))
     mu = finite_number(config.get("mu"), "mu", 0)
+    if algorithm == "fedavg" and mu != 0:
+        raise ValueError("{}: the FedAvg baseline must have mu=0".format(run_dir))
     logs = run_dir / "logs"
     index = load(logs / "index.json")
     if index.get("status", "completed") != "completed":
@@ -133,21 +141,41 @@ def load_run(run_dir):
     trained = [row for row in curve if row["round"] > 0]
     durations = [row["round_duration_ms"] for row in trained if row["round_duration_ms"] is not None]
     best = max(trained, key=lambda row: row["accuracy"])
-    return {"dir": str(run_dir), "config": config, "mu": mu,
+    label = "FedAvg" if algorithm == "fedavg" else "FedProx (mu={:g})".format(mu)
+    return {"dir": str(run_dir), "config": config, "algorithm": algorithm, "mu": mu,
             "evaluation": index.get("evaluation"),
             "index_completed_rounds": index.get("completed_rounds"),
-            "label": "mu={:g}".format(mu), "curve": curve,
-            "summary": {"mu": mu, "final_round": trained[-1]["round"],
+            "label": label, "curve": curve,
+            "summary": {"algorithm": algorithm, "mu": mu, "final_round": trained[-1]["round"],
                         "completed_rounds": len(trained), "final_accuracy": trained[-1]["accuracy"],
                         "final_loss": trained[-1]["loss"], "best_accuracy": best["accuracy"],
                         "best_round": best["round"], "timed_rounds": len(durations),
                         "mean_round_ms": sum(durations) / len(durations) if durations else None}}
 
 
+def order_runs(runs):
+    """FedAvg 기준과 지정한 세 μ를 검사하고 표·그래프의 순서를 맞춥니다."""
+    ordered = []
+    for algorithm, mu in EXPECTED_RUNS:
+        matches = [run for run in runs if run["algorithm"] == algorithm
+                   and math.isclose(run["mu"], mu, rel_tol=1e-9, abs_tol=1e-12)]
+        if len(matches) != 1:
+            raise ValueError("Expected one FedAvg run (mu=0) and one FedProx run each "
+                             "for mu=0.01, 0.1 and 1; found {}".format(
+                                 [(run["algorithm"], run["mu"]) for run in runs]))
+        ordered.append(matches[0])
+    if len(runs) != len(EXPECTED_RUNS):
+        raise ValueError("Exactly four completed runs are required")
+    return ordered
+
+
 def compare_conditions(runs):
     conditions, warnings = [], []
     for key, aliases in CONDITIONS + OPTIONAL_CONDITIONS:
         values = [get_setting(run["config"], aliases) for run in runs]
+        if key == "architecture":
+            values = [CENTRAL_ARCHITECTURE if value in CENTRAL_ARCHITECTURES else value
+                      for value in values]
         if key in {item[0] for item in OPTIONAL_CONDITIONS} and all(v is None for v in values):
             continue
         status = "Unknown" if any(v is None for v in values) else ("Same" if all(v == values[0] for v in values) else "Different")
@@ -228,7 +256,7 @@ def draw_figures(out, runs, plt):
                          [100 * (row["accuracy"] - baseline[row["round"]]["accuracy"]) for row in shared],
                          color=COLORS[i], label=run["label"])
     axes[2].axhline(0, color="#999999", linewidth=1, linestyle="--")
-    titles = ("Global test accuracy", "Global test loss", "Accuracy difference vs mu=0.1")
+    titles = ("Global test accuracy", "Global test loss", "Accuracy difference vs FedAvg")
     for ax, title, ylabel in zip(axes, titles, ("Accuracy (%)", "Loss", "Difference (percentage points)")):
         ax.set_title(title)
         ax.set_xlabel("Round")
@@ -241,7 +269,7 @@ def draw_figures(out, runs, plt):
     fig.savefig(str(out / "fig_training.png"), dpi=160)
     plt.close(fig)
 
-    fig, axes = plt.subplots(1, 2, figsize=(10, 4.5))
+    fig, axes = plt.subplots(1, 2, figsize=(13, 5))
     for ax, key, factor, title in zip(axes, ("final_accuracy", "final_loss"), (100, 1),
                                     ("Final global test accuracy (%)", "Final global test loss")):
         values = [run["summary"][key] * factor for run in runs]
@@ -250,7 +278,7 @@ def draw_figures(out, runs, plt):
             ax.annotate("{:.4f}".format(value), (bar.get_x() + bar.get_width() / 2, bar.get_height()),
                         xytext=(0, 4), textcoords="offset points", ha="center", fontsize=9)
         ax.set_xticks(range(len(runs)))
-        ax.set_xticklabels([run["label"] for run in runs])
+        ax.set_xticklabels([run["label"].replace(" (", "\n(") for run in runs], fontsize=9)
         ax.set_title(title)
         ax.set_ylim(0, max(max(values) * 1.18, 0.01))
         ax.grid(axis="y", alpha=.25)
@@ -261,7 +289,7 @@ def draw_figures(out, runs, plt):
     if not any(value is not None for run in runs for value in run["curve"][-1]["per_digit"]):
         return False
     fig, ax = plt.subplots(figsize=(11, 4.5))
-    width = .34
+    width = .8 / len(runs)
     for i, run in enumerate(runs):
         values = [float("nan") if value is None else 100 * value for value in run["curve"][-1]["per_digit"]]
         ax.bar([d + (i - (len(runs) - 1) / 2) * width for d in range(10)], values, width, color=COLORS[i], label=run["label"])
@@ -325,7 +353,7 @@ def report_warning_ko(message):
     }
     if separator and detail in details:
         return "{}: {}".format(label.replace("mu=", "μ="), details[detail])
-    match = re.match(r"^(mu=[^:]+): (\d+) completed rounds, configured (.+)\.$", message)
+    match = re.match(r"^(.+): (\d+) completed rounds, configured (.+)\.$", message)
     if match:
         return "{}: 실제 완료 라운드는 {}개이며, 설정값은 {}개입니다.".format(
             match.group(1).replace("mu=", "μ="), match.group(2), match.group(3))
@@ -335,7 +363,7 @@ def report_warning_ko(message):
 def report_condition_value_ko(field, value):
     if isinstance(value, bool):
         return "예" if value else "아니요"
-    if field == "architecture" and value == CENTRAL_ARCHITECTURE:
+    if field == "architecture" and value in CENTRAL_ARCHITECTURES:
         return "단일 중앙 집계 (클라이언트별·라운드별 로그 기록)"
     if field == "transport" and value == "in_process":
         return "프로세스 내부 실행"
@@ -347,11 +375,13 @@ def report_condition_value_ko(field, value):
 def write_markdown(out, runs, conditions, warnings, initial_status, per_digit_figure):
     labels = [run["label"].replace("mu=", "μ=") for run in runs]
     summaries = [run["summary"] for run in runs]
-    lines = ["# FedProx μ 비교 보고서", "", "단일 중앙 구조에서 μ=0.1, 1의 학습 결과를 비교합니다.", "",
+    lines = ["# FedAvg·FedProx 비교 보고서", "",
+             "동일한 단일 중앙 집계 구조에서 FedAvg와 FedProx μ=0.01, 0.1, 1의 학습 결과를 비교합니다.", "",
              "수치는 지정한 실험 폴더의 로그에서 읽었습니다. 정확도는 백분율(%), 정확도 차이는 퍼센트포인트(%p)로 표시합니다.", "",
              "## 1. 실험과 비교 조건", "",
              table(["실험", "원본 결과 폴더"], [[label, run["dir"]] for label, run in zip(labels, runs)]), "",
-             "두 실험의 로컬 학습 방식은 모두 FedProx입니다. 비교에서는 μ만 변경하고 나머지 학습 조건은 동일하게 유지해야 합니다.", "",
+             "FedAvg(μ=0)를 기준으로 세 FedProx 실험을 비교합니다. 데이터 분할, 모델 초기화, 학습 시드와 나머지 학습 조건을 동일하게 유지해야 합니다.", "",
+             "FedProx는 로컬 목적함수에 (μ/2) × ||w − w_global||²를 추가합니다. μ=0이면 근접항이 사라져 FedAvg와 같은 업데이트 식이 됩니다.", "",
              table(["비교 항목"] + labels + ["확인 결과"],
                    [[REPORT_FIELDS_KO.get(item["field"], item["field"])] +
                     [report_condition_value_ko(item["field"], value) for value in item["values"]] +
@@ -361,13 +391,28 @@ def write_markdown(out, runs, conditions, warnings, initial_status, per_digit_fi
     if warnings:
         lines += ["### 비교 시 확인할 사항", ""] + ["- " + report_warning_ko(warning) for warning in warnings] + ["",
                   "현재 수치는 실행 결과를 정리한 것입니다. 성능 차이를 μ의 영향으로 해석하기 전에 서로 다른 조건과 누락된 설정 정보를 확인해야 합니다.", ""]
-    rows = [[s["mu"], s["final_round"], formatted(100 * s["final_accuracy"], 2), formatted(s["final_loss"]),
-             formatted(100 * s["best_accuracy"], 2), s["best_round"]] for s in summaries]
+    same_final_round = len({s["final_round"] for s in summaries}) == 1
+    baseline = summaries[0]
+    rows = []
+    for s in summaries:
+        accuracy_delta = 100 * (s["final_accuracy"] - baseline["final_accuracy"])
+        loss_delta = s["final_loss"] - baseline["final_loss"]
+        rows.append([
+            "FedAvg" if s["algorithm"] == "fedavg" else "FedProx",
+            s["mu"], s["final_round"], formatted(100 * s["final_accuracy"], 2),
+            formatted(s["final_loss"]),
+            formatted(accuracy_delta) if same_final_round else None,
+            formatted(loss_delta) if same_final_round else None,
+            formatted(100 * s["best_accuracy"], 2), s["best_round"],
+        ])
     lines += ["## 2. 학습 성능", "",
-              table(["μ", "최종 라운드", "최종 정확도 (%)", "최종 손실", "최고 정확도 (%)", "최고 정확도 최초 도달 라운드"], rows), "",
+              table(["알고리즘", "μ", "최종 라운드", "최종 정확도 (%)", "최종 손실",
+                     "FedAvg 대비 정확도 (%p)", "FedAvg 대비 손실",
+                     "최고 정확도 (%)", "최고 정확도 최초 도달 라운드"], rows), "",
+              "기준 대비 차이는 각 실험 값에서 FedAvg 값을 뺀 값입니다. 최종 라운드가 다르면 최종 차이를 N/A로 표시합니다.", "",
               "최고 정확도는 학습 전인 라운드 0을 제외하고 관측된 최댓값입니다. 별도의 검증 데이터로 측정한 점수는 아닙니다.", "",
               "![라운드별 정확도·손실 및 기준 대비 정확도 차이](fig_training.png)", "", "![최종 정확도와 손실 비교](fig_final_metrics.png)", "",
-              "정확도 차이 그래프는 같은 라운드 번호끼리 비교하며, μ=0.1을 기준으로 합니다. 그래프 내부의 제목·축·범례는 영어로 표시합니다.", "",
+              "정확도 차이 그래프는 같은 라운드 번호끼리 비교하며, FedAvg를 기준으로 합니다. 그래프 내부의 제목·축·범례는 영어로 표시합니다.", "",
               "## 3. 최종 라운드의 숫자별 정확도", "",
               table(["숫자"] + [label + " (%)" for label in labels],
                     [[d] + [formatted(None if run["curve"][-1]["per_digit"][int(d)] is None else
@@ -380,38 +425,42 @@ def write_markdown(out, runs, conditions, warnings, initial_status, per_digit_fi
                      for label, s in zip(labels, summaries)]), "",
               "라운드 0은 제외합니다. 미기록 값은 N/A로 표시합니다. 이 시간은 라운드 실행 시간이며 HTTP 지연 시간이 아닙니다. 실행 당시 컴퓨터의 부하에 따라 달라질 수 있습니다.", "",
               "## 5. 결과 해석", ""]
-    if len({s["final_round"] for s in summaries}) == 1:
+    if same_final_round:
         maximum = max(s["final_accuracy"] for s in summaries)
         leaders = [label for label, run in zip(labels, runs) if math.isclose(run["summary"]["final_accuracy"], maximum, abs_tol=1e-12, rel_tol=0)]
         lines += ["- 최종 정확도가 가장 높은 실험: {} ({:.2f}%).".format(", ".join(leaders), 100 * maximum)]
         for run in runs[1:]:
             delta = 100 * (run["summary"]["final_accuracy"] - summaries[0]["final_accuracy"])
-            lines.append("- {}의 μ=0.1 대비 최종 정확도 차이: {:+.4f}%p (라운드 {}).".format(run["label"].replace("mu=", "μ="), delta, run["summary"]["final_round"]))
+            loss_delta = run["summary"]["final_loss"] - baseline["final_loss"]
+            lines.append("- {}의 FedAvg 대비 최종 정확도 차이는 {:+.4f}%p, 손실 차이는 {:+.6f}입니다 (라운드 {}).".format(
+                run["label"].replace("mu=", "μ="), delta, loss_delta,
+                run["summary"]["final_round"]))
     else:
         lines.append("- 최종 라운드 번호가 서로 달라, 최종 정확도를 동일 라운드 기준으로 순위 비교하지 않았습니다.")
     lines += ["- μ가 커질수록 로컬 모델이 전역 모델에서 멀어지는 것을 억제하는 근접항의 영향이 강해집니다. 정확도가 반드시 높아지는 것은 아닙니다.",
-              "- μ별로 한 번씩 실행한 결과이므로, 학습 시드에 따른 성능 변동은 추정하지 않았습니다.",
+              "- 각 설정에서 한 번씩 실행한 결과이므로, 학습 시드에 따른 성능 변동은 추정하지 않았습니다.",
               "- 손실은 로그에 기록된 전역 모델의 평가 손실입니다. 로컬 학습의 근접항을 포함한 목적함수를 별도로 계산한 값은 아닙니다.", ""]
+    if all(get_setting(run["config"], ("num_epochs", "epochs")) == 1 for run in runs):
+        lines += ["- 이번 비교는 로컬 에포크가 1입니다. 라운드마다 글로벌 모델에서 시작해 짧게 학습하므로 로컬 모델의 이탈과 근접항의 영향이 제한될 수 있습니다. 관측된 성능 차이가 작다면 이 설정이 한 가지 원인일 수 있습니다.", ""]
     (out / "comparison.md").write_text("\n".join(lines), encoding="utf-8")
 
 
 def write_data(out, runs, conditions, warnings, initial_status):
-    data = {"schema_version": 1, "comparison": "central_fedprox_mu", "conditions": conditions,
+    data = {"schema_version": 2, "comparison": "central_fedavg_fedprox_mu",
+            "baseline": {"algorithm": "fedavg", "mu": 0.0}, "conditions": conditions,
             "warnings": warnings, "round_zero_metrics": initial_status, "runs": runs}
     (out / "comparison.json").write_text(json.dumps(data, indent=2, ensure_ascii=True, allow_nan=False) + "\n", encoding="utf-8")
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description="Generate a Korean Markdown report and English figures comparing central FedProx mu values.")
-    parser.add_argument("--runs", nargs=2, required=True, type=Path, metavar="RUN_DIR",
-                        help="two completed run directories for mu=0.1 and 1 (any order)")
+    parser = argparse.ArgumentParser(description="Compare single-central FedAvg and FedProx mu=0.01, 0.1 and 1.")
+    parser.add_argument("--runs", nargs=4, required=True, type=Path, metavar="RUN_DIR",
+                        help="four completed runs: FedAvg and FedProx mu=0.01, 0.1, 1 (any order)")
     parser.add_argument("--out", type=Path, default=ROOT / "reports" / "fedprox_mu_comparison")
     parser.add_argument("--strict", action="store_true", help="stop before writing when conditions differ or cannot be verified")
     args = parser.parse_args(argv)
     try:
-        runs = sorted([load_run(path) for path in args.runs], key=lambda run: run["mu"])
-        if any(not math.isclose(run["mu"], expected, rel_tol=1e-9, abs_tol=1e-12) for run, expected in zip(runs, EXPECTED_MUS)):
-            raise ValueError("Expected one run each for mu=0.1 and 1; found {}".format([run["mu"] for run in runs]))
+        runs = order_runs([load_run(path) for path in args.runs])
         conditions, warnings, initial_status = compare_conditions(runs)
         for warning in warnings:
             print("WARNING: " + warning, file=sys.stderr)

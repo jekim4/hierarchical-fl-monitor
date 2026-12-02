@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "experiment_id": "mu1",
+  "experiment_id": "sample_fedprox_mu1",
   "client_id": "C2",
   "edge_id": null,
   "num_train_samples": 1200,

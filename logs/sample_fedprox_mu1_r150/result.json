@@ -1,0 +1,8 @@
+{
+  "schema_version": 2,
+  "experiment_id": "sample_fedprox_mu1_r150",
+  "completed_rounds": 150,
+  "final_round_file": "logs/rounds/round_0150.json",
+  "final_model_file": "final_model.npz",
+  "log_index": "logs/index.json"
+}

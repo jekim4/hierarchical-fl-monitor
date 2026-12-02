@@ -1,0 +1,942 @@
+{
+  "schema_version": 2,
+  "experiment_id": "sample_fedprox_mu1_r150",
+  "status": "completed",
+  "created_at_utc": "2026-12-02T07:33:04.881Z",
+  "updated_at_utc": "2026-12-02T07:35:38.356Z",
+  "completed_rounds": 150,
+  "latest_completed_round": 150,
+  "run_config_file": "../run_config.json",
+  "initial_model_file": "initial_model.json",
+  "client_logs": {
+    "C1": "clients/C1.json",
+    "C2": "clients/C2.json",
+    "C3": "clients/C3.json",
+    "C4": "clients/C4.json",
+    "C5": "clients/C5.json",
+    "C6": "clients/C6.json"
+  },
+  "round_logs": [
+    {
+      "round": 1,
+      "status": "completed",
+      "file": "rounds/round_0001.json",
+      "model_version": 1
+    },
+    {
+      "round": 2,
+      "status": "completed",
+      "file": "rounds/round_0002.json",
+      "model_version": 2
+    },
+    {
+      "round": 3,
+      "status": "completed",
+      "file": "rounds/round_0003.json",
+      "model_version": 3
+    },
+    {
+      "round": 4,
+      "status": "completed",
+      "file": "rounds/round_0004.json",
+      "model_version": 4
+    },
+    {
+      "round": 5,
+      "status": "completed",
+      "file": "rounds/round_0005.json",
+      "model_version": 5
+    },
+    {
+      "round": 6,
+      "status": "completed",
+      "file": "rounds/round_0006.json",
+      "model_version": 6
+    },
+    {
+      "round": 7,
+      "status": "completed",
+      "file": "rounds/round_0007.json",
+      "model_version": 7
+    },
+    {
+      "round": 8,
+      "status": "completed",
+      "file": "rounds/round_0008.json",
+      "model_version": 8
+    },
+    {
+      "round": 9,
+      "status": "completed",
+      "file": "rounds/round_0009.json",
+      "model_version": 9
+    },
+    {
+      "round": 10,
+      "status": "completed",
+      "file": "rounds/round_0010.json",
+      "model_version": 10
+    },
+    {
+      "round": 11,
+      "status": "completed",
+      "file": "rounds/round_0011.json",
+      "model_version": 11
+    },
+    {
+      "round": 12,
+      "status": "completed",
+      "file": "rounds/round_0012.json",
+      "model_version": 12
+    },
+    {
+      "round": 13,
+      "status": "completed",
+      "file": "rounds/round_0013.json",
+      "model_version": 13
+    },
+    {
+      "round": 14,
+      "status": "completed",
+      "file": "rounds/round_0014.json",
+      "model_version": 14
+    },
+    {
+      "round": 15,
+      "status": "completed",
+      "file": "rounds/round_0015.json",
+      "model_version": 15
+    },
+    {
+      "round": 16,
+      "status": "completed",
+      "file": "rounds/round_0016.json",
+      "model_version": 16
+    },
+    {
+      "round": 17,
+      "status": "completed",
+      "file": "rounds/round_0017.json",
+      "model_version": 17
+    },
+    {
+      "round": 18,
+      "status": "completed",
+      "file": "rounds/round_0018.json",
+      "model_version": 18
+    },
+    {
+      "round": 19,
+      "status": "completed",
+      "file": "rounds/round_0019.json",
+      "model_version": 19
+    },
+    {
+      "round": 20,
+      "status": "completed",
+      "file": "rounds/round_0020.json",
+      "model_version": 20
+    },
+    {
+      "round": 21,
+      "status": "completed",
+      "file": "rounds/round_0021.json",
+      "model_version": 21
+    },
+    {
+      "round": 22,
+      "status": "completed",
+      "file": "rounds/round_0022.json",
+      "model_version": 22
+    },
+    {
+      "round": 23,
+      "status": "completed",
+      "file": "rounds/round_0023.json",
+      "model_version": 23
+    },
+    {
+      "round": 24,
+      "status": "completed",
+      "file": "rounds/round_0024.json",
+      "model_version": 24
+    },
+    {
+      "round": 25,
+      "status": "completed",
+      "file": "rounds/round_0025.json",
+      "model_version": 25
+    },
+    {
+      "round": 26,
+      "status": "completed",
+      "file": "rounds/round_0026.json",
+      "model_version": 26
+    },
+    {
+      "round": 27,
+      "status": "completed",
+      "file": "rounds/round_0027.json",
+      "model_version": 27
+    },
+    {
+      "round": 28,
+      "status": "completed",
+      "file": "rounds/round_0028.json",
+      "model_version": 28
+    },
+    {
+      "round": 29,
+      "status": "completed",
+      "file": "rounds/round_0029.json",
+      "model_version": 29
+    },
+    {
+      "round": 30,
+      "status": "completed",
+      "file": "rounds/round_0030.json",
+      "model_version": 30
+    },
+    {
+      "round": 31,
+      "status": "completed",
+      "file": "rounds/round_0031.json",
+      "model_version": 31
+    },
+    {
+      "round": 32,
+      "status": "completed",
+      "file": "rounds/round_0032.json",
+      "model_version": 32
+    },
+    {
+      "round": 33,
+      "status": "completed",
+      "file": "rounds/round_0033.json",
+      "model_version": 33
+    },
+    {
+      "round": 34,
+      "status": "completed",
+      "file": "rounds/round_0034.json",
+      "model_version": 34
+    },
+    {
+      "round": 35,
+      "status": "completed",
+      "file": "rounds/round_0035.json",
+      "model_version": 35
+    },
+    {
+      "round": 36,
+      "status": "completed",
+      "file": "rounds/round_0036.json",
+      "model_version": 36
+    },
+    {
+      "round": 37,
+      "status": "completed",
+      "file": "rounds/round_0037.json",
+      "model_version": 37
+    },
+    {
+      "round": 38,
+      "status": "completed",
+      "file": "rounds/round_0038.json",
+      "model_version": 38
+    },
+    {
+      "round": 39,
+      "status": "completed",
+      "file": "rounds/round_0039.json",
+      "model_version": 39
+    },
+    {
+      "round": 40,
+      "status": "completed",
+      "file": "rounds/round_0040.json",
+      "model_version": 40
+    },
+    {
+      "round": 41,
+      "status": "completed",
+      "file": "rounds/round_0041.json",
+      "model_version": 41
+    },
+    {
+      "round": 42,
+      "status": "completed",
+      "file": "rounds/round_0042.json",
+      "model_version": 42
+    },
+    {
+      "round": 43,
+      "status": "completed",
+      "file": "rounds/round_0043.json",
+      "model_version": 43
+    },
+    {
+      "round": 44,
+      "status": "completed",
+      "file": "rounds/round_0044.json",
+      "model_version": 44
+    },
+    {
+      "round": 45,
+      "status": "completed",
+      "file": "rounds/round_0045.json",
+      "model_version": 45
+    },
+    {
+      "round": 46,
+      "status": "completed",
+      "file": "rounds/round_0046.json",
+      "model_version": 46
+    },
+    {
+      "round": 47,
+      "status": "completed",
+      "file": "rounds/round_0047.json",
+      "model_version": 47
+    },
+    {
+      "round": 48,
+      "status": "completed",
+      "file": "rounds/round_0048.json",
+      "model_version": 48
+    },
+    {
+      "round": 49,
+      "status": "completed",
+      "file": "rounds/round_0049.json",
+      "model_version": 49
+    },
+    {
+      "round": 50,
+      "status": "completed",
+      "file": "rounds/round_0050.json",
+      "model_version": 50
+    },
+    {
+      "round": 51,
+      "status": "completed",
+      "file": "rounds/round_0051.json",
+      "model_version": 51
+    },
+    {
+      "round": 52,
+      "status": "completed",
+      "file": "rounds/round_0052.json",
+      "model_version": 52
+    },
+    {
+      "round": 53,
+      "status": "completed",
+      "file": "rounds/round_0053.json",
+      "model_version": 53
+    },
+    {
+      "round": 54,
+      "status": "completed",
+      "file": "rounds/round_0054.json",
+      "model_version": 54
+    },
+    {
+      "round": 55,
+      "status": "completed",
+      "file": "rounds/round_0055.json",
+      "model_version": 55
+    },
+    {
+      "round": 56,
+      "status": "completed",
+      "file": "rounds/round_0056.json",
+      "model_version": 56
+    },
+    {
+      "round": 57,
+      "status": "completed",
+      "file": "rounds/round_0057.json",
+      "model_version": 57
+    },
+    {
+      "round": 58,
+      "status": "completed",
+      "file": "rounds/round_0058.json",
+      "model_version": 58
+    },
+    {
+      "round": 59,
+      "status": "completed",
+      "file": "rounds/round_0059.json",
+      "model_version": 59
+    },
+    {
+      "round": 60,
+      "status": "completed",
+      "file": "rounds/round_0060.json",
+      "model_version": 60
+    },
+    {
+      "round": 61,
+      "status": "completed",
+      "file": "rounds/round_0061.json",
+      "model_version": 61
+    },
+    {
+      "round": 62,
+      "status": "completed",
+      "file": "rounds/round_0062.json",
+      "model_version": 62
+    },
+    {
+      "round": 63,
+      "status": "completed",
+      "file": "rounds/round_0063.json",
+      "model_version": 63
+    },
+    {
+      "round": 64,
+      "status": "completed",
+      "file": "rounds/round_0064.json",
+      "model_version": 64
+    },
+    {
+      "round": 65,
+      "status": "completed",
+      "file": "rounds/round_0065.json",
+      "model_version": 65
+    },
+    {
+      "round": 66,
+      "status": "completed",
+      "file": "rounds/round_0066.json",
+      "model_version": 66
+    },
+    {
+      "round": 67,
+      "status": "completed",
+      "file": "rounds/round_0067.json",
+      "model_version": 67
+    },
+    {
+      "round": 68,
+      "status": "completed",
+      "file": "rounds/round_0068.json",
+      "model_version": 68
+    },
+    {
+      "round": 69,
+      "status": "completed",
+      "file": "rounds/round_0069.json",
+      "model_version": 69
+    },
+    {
+      "round": 70,
+      "status": "completed",
+      "file": "rounds/round_0070.json",
+      "model_version": 70
+    },
+    {
+      "round": 71,
+      "status": "completed",
+      "file": "rounds/round_0071.json",
+      "model_version": 71
+    },
+    {
+      "round": 72,
+      "status": "completed",
+      "file": "rounds/round_0072.json",
+      "model_version": 72
+    },
+    {
+      "round": 73,
+      "status": "completed",
+      "file": "rounds/round_0073.json",
+      "model_version": 73
+    },
+    {
+      "round": 74,
+      "status": "completed",
+      "file": "rounds/round_0074.json",
+      "model_version": 74
+    },
+    {
+      "round": 75,
+      "status": "completed",
+      "file": "rounds/round_0075.json",
+      "model_version": 75
+    },
+    {
+      "round": 76,
+      "status": "completed",
+      "file": "rounds/round_0076.json",
+      "model_version": 76
+    },
+    {
+      "round": 77,
+      "status": "completed",
+      "file": "rounds/round_0077.json",
+      "model_version": 77
+    },
+    {
+      "round": 78,
+      "status": "completed",
+      "file": "rounds/round_0078.json",
+      "model_version": 78
+    },
+    {
+      "round": 79,
+      "status": "completed",
+      "file": "rounds/round_0079.json",
+      "model_version": 79
+    },
+    {
+      "round": 80,
+      "status": "completed",
+      "file": "rounds/round_0080.json",
+      "model_version": 80
+    },
+    {
+      "round": 81,
+      "status": "completed",
+      "file": "rounds/round_0081.json",
+      "model_version": 81
+    },
+    {
+      "round": 82,
+      "status": "completed",
+      "file": "rounds/round_0082.json",
+      "model_version": 82
+    },
+    {
+      "round": 83,
+      "status": "completed",
+      "file": "rounds/round_0083.json",
+      "model_version": 83
+    },
+    {
+      "round": 84,
+      "status": "completed",
+      "file": "rounds/round_0084.json",
+      "model_version": 84
+    },
+    {
+      "round": 85,
+      "status": "completed",
+      "file": "rounds/round_0085.json",
+      "model_version": 85
+    },
+    {
+      "round": 86,
+      "status": "completed",
+      "file": "rounds/round_0086.json",
+      "model_version": 86
+    },
+    {
+      "round": 87,
+      "status": "completed",
+      "file": "rounds/round_0087.json",
+      "model_version": 87
+    },
+    {
+      "round": 88,
+      "status": "completed",
+      "file": "rounds/round_0088.json",
+      "model_version": 88
+    },
+    {
+      "round": 89,
+      "status": "completed",
+      "file": "rounds/round_0089.json",
+      "model_version": 89
+    },
+    {
+      "round": 90,
+      "status": "completed",
+      "file": "rounds/round_0090.json",
+      "model_version": 90
+    },
+    {
+      "round": 91,
+      "status": "completed",
+      "file": "rounds/round_0091.json",
+      "model_version": 91
+    },
+    {
+      "round": 92,
+      "status": "completed",
+      "file": "rounds/round_0092.json",
+      "model_version": 92
+    },
+    {
+      "round": 93,
+      "status": "completed",
+      "file": "rounds/round_0093.json",
+      "model_version": 93
+    },
+    {
+      "round": 94,
+      "status": "completed",
+      "file": "rounds/round_0094.json",
+      "model_version": 94
+    },
+    {
+      "round": 95,
+      "status": "completed",
+      "file": "rounds/round_0095.json",
+      "model_version": 95
+    },
+    {
+      "round": 96,
+      "status": "completed",
+      "file": "rounds/round_0096.json",
+      "model_version": 96
+    },
+    {
+      "round": 97,
+      "status": "completed",
+      "file": "rounds/round_0097.json",
+      "model_version": 97
+    },
+    {
+      "round": 98,
+      "status": "completed",
+      "file": "rounds/round_0098.json",
+      "model_version": 98
+    },
+    {
+      "round": 99,
+      "status": "completed",
+      "file": "rounds/round_0099.json",
+      "model_version": 99
+    },
+    {
+      "round": 100,
+      "status": "completed",
+      "file": "rounds/round_0100.json",
+      "model_version": 100
+    },
+    {
+      "round": 101,
+      "status": "completed",
+      "file": "rounds/round_0101.json",
+      "model_version": 101
+    },
+    {
+      "round": 102,
+      "status": "completed",
+      "file": "rounds/round_0102.json",
+      "model_version": 102
+    },
+    {
+      "round": 103,
+      "status": "completed",
+      "file": "rounds/round_0103.json",
+      "model_version": 103
+    },
+    {
+      "round": 104,
+      "status": "completed",
+      "file": "rounds/round_0104.json",
+      "model_version": 104
+    },
+    {
+      "round": 105,
+      "status": "completed",
+      "file": "rounds/round_0105.json",
+      "model_version": 105
+    },
+    {
+      "round": 106,
+      "status": "completed",
+      "file": "rounds/round_0106.json",
+      "model_version": 106
+    },
+    {
+      "round": 107,
+      "status": "completed",
+      "file": "rounds/round_0107.json",
+      "model_version": 107
+    },
+    {
+      "round": 108,
+      "status": "completed",
+      "file": "rounds/round_0108.json",
+      "model_version": 108
+    },
+    {
+      "round": 109,
+      "status": "completed",
+      "file": "rounds/round_0109.json",
+      "model_version": 109
+    },
+    {
+      "round": 110,
+      "status": "completed",
+      "file": "rounds/round_0110.json",
+      "model_version": 110
+    },
+    {
+      "round": 111,
+      "status": "completed",
+      "file": "rounds/round_0111.json",
+      "model_version": 111
+    },
+    {
+      "round": 112,
+      "status": "completed",
+      "file": "rounds/round_0112.json",
+      "model_version": 112
+    },
+    {
+      "round": 113,
+      "status": "completed",
+      "file": "rounds/round_0113.json",
+      "model_version": 113
+    },
+    {
+      "round": 114,
+      "status": "completed",
+      "file": "rounds/round_0114.json",
+      "model_version": 114
+    },
+    {
+      "round": 115,
+      "status": "completed",
+      "file": "rounds/round_0115.json",
+      "model_version": 115
+    },
+    {
+      "round": 116,
+      "status": "completed",
+      "file": "rounds/round_0116.json",
+      "model_version": 116
+    },
+    {
+      "round": 117,
+      "status": "completed",
+      "file": "rounds/round_0117.json",
+      "model_version": 117
+    },
+    {
+      "round": 118,
+      "status": "completed",
+      "file": "rounds/round_0118.json",
+      "model_version": 118
+    },
+    {
+      "round": 119,
+      "status": "completed",
+      "file": "rounds/round_0119.json",
+      "model_version": 119
+    },
+    {
+      "round": 120,
+      "status": "completed",
+      "file": "rounds/round_0120.json",
+      "model_version": 120
+    },
+    {
+      "round": 121,
+      "status": "completed",
+      "file": "rounds/round_0121.json",
+      "model_version": 121
+    },
+    {
+      "round": 122,
+      "status": "completed",
+      "file": "rounds/round_0122.json",
+      "model_version": 122
+    },
+    {
+      "round": 123,
+      "status": "completed",
+      "file": "rounds/round_0123.json",
+      "model_version": 123
+    },
+    {
+      "round": 124,
+      "status": "completed",
+      "file": "rounds/round_0124.json",
+      "model_version": 124
+    },
+    {
+      "round": 125,
+      "status": "completed",
+      "file": "rounds/round_0125.json",
+      "model_version": 125
+    },
+    {
+      "round": 126,
+      "status": "completed",
+      "file": "rounds/round_0126.json",
+      "model_version": 126
+    },
+    {
+      "round": 127,
+      "status": "completed",
+      "file": "rounds/round_0127.json",
+      "model_version": 127
+    },
+    {
+      "round": 128,
+      "status": "completed",
+      "file": "rounds/round_0128.json",
+      "model_version": 128
+    },
+    {
+      "round": 129,
+      "status": "completed",
+      "file": "rounds/round_0129.json",
+      "model_version": 129
+    },
+    {
+      "round": 130,
+      "status": "completed",
+      "file": "rounds/round_0130.json",
+      "model_version": 130
+    },
+    {
+      "round": 131,
+      "status": "completed",
+      "file": "rounds/round_0131.json",
+      "model_version": 131
+    },
+    {
+      "round": 132,
+      "status": "completed",
+      "file": "rounds/round_0132.json",
+      "model_version": 132
+    },
+    {
+      "round": 133,
+      "status": "completed",
+      "file": "rounds/round_0133.json",
+      "model_version": 133
+    },
+    {
+      "round": 134,
+      "status": "completed",
+      "file": "rounds/round_0134.json",
+      "model_version": 134
+    },
+    {
+      "round": 135,
+      "status": "completed",
+      "file": "rounds/round_0135.json",
+      "model_version": 135
+    },
+    {
+      "round": 136,
+      "status": "completed",
+      "file": "rounds/round_0136.json",
+      "model_version": 136
+    },
+    {
+      "round": 137,
+      "status": "completed",
+      "file": "rounds/round_0137.json",
+      "model_version": 137
+    },
+    {
+      "round": 138,
+      "status": "completed",
+      "file": "rounds/round_0138.json",
+      "model_version": 138
+    },
+    {
+      "round": 139,
+      "status": "completed",
+      "file": "rounds/round_0139.json",
+      "model_version": 139
+    },
+    {
+      "round": 140,
+      "status": "completed",
+      "file": "rounds/round_0140.json",
+      "model_version": 140
+    },
+    {
+      "round": 141,
+      "status": "completed",
+      "file": "rounds/round_0141.json",
+      "model_version": 141
+    },
+    {
+      "round": 142,
+      "status": "completed",
+      "file": "rounds/round_0142.json",
+      "model_version": 142
+    },
+    {
+      "round": 143,
+      "status": "completed",
+      "file": "rounds/round_0143.json",
+      "model_version": 143
+    },
+    {
+      "round": 144,
+      "status": "completed",
+      "file": "rounds/round_0144.json",
+      "model_version": 144
+    },
+    {
+      "round": 145,
+      "status": "completed",
+      "file": "rounds/round_0145.json",
+      "model_version": 145
+    },
+    {
+      "round": 146,
+      "status": "completed",
+      "file": "rounds/round_0146.json",
+      "model_version": 146
+    },
+    {
+      "round": 147,
+      "status": "completed",
+      "file": "rounds/round_0147.json",
+      "model_version": 147
+    },
+    {
+      "round": 148,
+      "status": "completed",
+      "file": "rounds/round_0148.json",
+      "model_version": 148
+    },
+    {
+      "round": 149,
+      "status": "completed",
+      "file": "rounds/round_0149.json",
+      "model_version": 149
+    },
+    {
+      "round": 150,
+      "status": "completed",
+      "file": "rounds/round_0150.json",
+      "model_version": 150
+    }
+  ],
+  "units": {
+    "accuracy": "fraction_0_to_1",
+    "duration": "ms"
+  },
+  "evaluation": {
+    "dataset": "common_test",
+    "num_samples": 10000,
+    "digit_counts": {
+      "0": 980,
+      "1": 1135,
+      "2": 1032,
+      "3": 1010,
+      "4": 982,
+      "5": 892,
+      "6": 958,
+      "7": 1028,
+      "8": 974,
+      "9": 1009
+    }
+  },
+  "finished_at_utc": "2026-12-02T07:35:38.356Z"
+}

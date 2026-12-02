@@ -124,13 +124,13 @@ python -m experiments.compare_assignments --preference runs/<ID1> --random runs/
 
 **6. FedProx μ 비교 보고서**
 
-`FedProx/run_pdf_fedavg.py`의 단일 중앙 구조에서 학습한 μ=0.1과 1의 결과를 비교합니다. μ를 제외한 데이터 분할과 학습 설정은 동일하게 유지합니다.
+`FedProx/run_pdf_fedavg.py`의 단일 중앙 구조에서 학습한 fedavg와 μ=0.01, 0.1, 1의 결과를 비교합니다. μ를 제외한 데이터 분할과 학습 설정은 동일하게 유지합니다.
 
 실행 명령:
 
 ```bash
-python -m experiments.compare_fedprox_mu --runs logs/sample_fedprox_mu01 logs/sample_fedprox_mu1 # 샘플 로그
-python -m experiments.compare_fedprox_mu --runs FedProx/runs/<ID1> FedProx/runs/<ID2>
+python -m experiments.compare_fedprox_mu --runs logs/sample_central_fedavg logs/sample_fedprox_mu001 logs/sample_fedprox_mu01 logs/sample_fedprox_mu1 # 샘플 로그
+python -m experiments.compare_fedprox_mu --runs FedProx/runs/<ID1> FedProx/runs/<ID2> FedProx/runs/<ID3> FedProx/runs/<ID4>
 ```
 
 결과: [reports/fedprox_mu_comparison/comparison.md](reports/fedprox_mu_comparison/comparison.md) (정확도·손실·숫자별 정확도 비교 표와 그래프)

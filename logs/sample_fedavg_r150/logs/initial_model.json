@@ -1,0 +1,54 @@
+{
+  "schema_version": 2,
+  "experiment_id": "fedavg_r150_e10",
+  "round": 0,
+  "model_version": 0,
+  "evaluated_at_utc": "2026-12-02T07:40:11.229Z",
+  "global_model_metrics": {
+    "correct_count": 676,
+    "accuracy": 0.0676,
+    "loss": 2.4297289848327637,
+    "per_digit": {
+      "0": {
+        "correct_count": 2,
+        "accuracy": 0.0020408163265306124
+      },
+      "1": {
+        "correct_count": 49,
+        "accuracy": 0.04317180616740088
+      },
+      "2": {
+        "correct_count": 46,
+        "accuracy": 0.044573643410852716
+      },
+      "3": {
+        "correct_count": 29,
+        "accuracy": 0.028712871287128714
+      },
+      "4": {
+        "correct_count": 24,
+        "accuracy": 0.024439918533604887
+      },
+      "5": {
+        "correct_count": 2,
+        "accuracy": 0.002242152466367713
+      },
+      "6": {
+        "correct_count": 2,
+        "accuracy": 0.0020876826722338203
+      },
+      "7": {
+        "correct_count": 53,
+        "accuracy": 0.05155642023346303
+      },
+      "8": {
+        "correct_count": 310,
+        "accuracy": 0.3182751540041068
+      },
+      "9": {
+        "correct_count": 159,
+        "accuracy": 0.15758176412289396
+      }
+    }
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "experiment_id": "sample_fedprox_mu01_r150",
+  "round": 28,
+  "status": "completed",
+  "started_at_utc": "2026-12-02T07:30:38.301Z",
+  "finished_at_utc": "2026-12-02T07:30:39.344Z",
+  "input_model_version": 27,
+  "output_model_version": 28,
+  "client_record_refs": [
+    {
+      "client_id": "C3",
+      "record_index": 27
+    },
+    {
+      "client_id": "C6",
+      "record_index": 27
+    },
+    {
+      "client_id": "C4",
+      "record_index": 27
+    },
+    {
+      "client_id": "C1",
+      "record_index": 27
+    },
+    {
+      "client_id": "C2",
+      "record_index": 27
+    },
+    {
+      "client_id": "C5",
+      "record_index": 27
+    }
+  ],
+  "input_metrics_ref": "rounds/round_0027.json",
+  "global_model_metrics": {
+    "correct_count": 8728,
+    "accuracy": 0.8728,
+    "loss": 0.4915919303894043,
+    "per_digit": {
+      "0": {
+        "correct_count": 936,
+        "accuracy": 0.9551020408163265
+      },
+      "1": {
+        "correct_count": 1112,
+        "accuracy": 0.9797356828193833
+      },
+      "2": {
+        "correct_count": 842,
+        "accuracy": 0.8158914728682171
+      },
+      "3": {
+        "correct_count": 910,
+        "accuracy": 0.900990099009901
+      },
+      "4": {
+        "correct_count": 895,
+        "accuracy": 0.9114052953156823
+      },
+      "5": {
+        "correct_count": 729,
+        "accuracy": 0.8172645739910314
+      },
+      "6": {
+        "correct_count": 858,
+        "accuracy": 0.8956158663883089
+      },
+      "7": {
+        "correct_count": 911,
+        "accuracy": 0.8861867704280155
+      },
+      "8": {
+        "correct_count": 727,
+        "accuracy": 0.7464065708418891
+      },
+      "9": {
+        "correct_count": 808,
+        "accuracy": 0.800792864222002
+      }
+    }
+  },
+  "timing": {
+    "aggregation_ms": 0.18249999999753186,
+    "global_evaluation_ms": 49.838600000001065,
+    "round_duration_ms": 1042.7073
+  }
+}

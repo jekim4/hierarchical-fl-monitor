@@ -1,0 +1,162 @@
+{
+  "schema_version": 2,
+  "experiment_id": "fedavg",
+  "status": "completed",
+  "created_at_utc": "2026-12-02T06:51:45.874Z",
+  "updated_at_utc": "2026-12-02T06:51:51.394Z",
+  "completed_rounds": 20,
+  "latest_completed_round": 20,
+  "run_config_file": "../run_config.json",
+  "initial_model_file": "initial_model.json",
+  "client_logs": {
+    "C1": "clients/C1.json",
+    "C2": "clients/C2.json",
+    "C3": "clients/C3.json",
+    "C4": "clients/C4.json",
+    "C5": "clients/C5.json",
+    "C6": "clients/C6.json"
+  },
+  "round_logs": [
+    {
+      "round": 1,
+      "status": "completed",
+      "file": "rounds/round_0001.json",
+      "model_version": 1
+    },
+    {
+      "round": 2,
+      "status": "completed",
+      "file": "rounds/round_0002.json",
+      "model_version": 2
+    },
+    {
+      "round": 3,
+      "status": "completed",
+      "file": "rounds/round_0003.json",
+      "model_version": 3
+    },
+    {
+      "round": 4,
+      "status": "completed",
+      "file": "rounds/round_0004.json",
+      "model_version": 4
+    },
+    {
+      "round": 5,
+      "status": "completed",
+      "file": "rounds/round_0005.json",
+      "model_version": 5
+    },
+    {
+      "round": 6,
+      "status": "completed",
+      "file": "rounds/round_0006.json",
+      "model_version": 6
+    },
+    {
+      "round": 7,
+      "status": "completed",
+      "file": "rounds/round_0007.json",
+      "model_version": 7
+    },
+    {
+      "round": 8,
+      "status": "completed",
+      "file": "rounds/round_0008.json",
+      "model_version": 8
+    },
+    {
+      "round": 9,
+      "status": "completed",
+      "file": "rounds/round_0009.json",
+      "model_version": 9
+    },
+    {
+      "round": 10,
+      "status": "completed",
+      "file": "rounds/round_0010.json",
+      "model_version": 10
+    },
+    {
+      "round": 11,
+      "status": "completed",
+      "file": "rounds/round_0011.json",
+      "model_version": 11
+    },
+    {
+      "round": 12,
+      "status": "completed",
+      "file": "rounds/round_0012.json",
+      "model_version": 12
+    },
+    {
+      "round": 13,
+      "status": "completed",
+      "file": "rounds/round_0013.json",
+      "model_version": 13
+    },
+    {
+      "round": 14,
+      "status": "completed",
+      "file": "rounds/round_0014.json",
+      "model_version": 14
+    },
+    {
+      "round": 15,
+      "status": "completed",
+      "file": "rounds/round_0015.json",
+      "model_version": 15
+    },
+    {
+      "round": 16,
+      "status": "completed",
+      "file": "rounds/round_0016.json",
+      "model_version": 16
+    },
+    {
+      "round": 17,
+      "status": "completed",
+      "file": "rounds/round_0017.json",
+      "model_version": 17
+    },
+    {
+      "round": 18,
+      "status": "completed",
+      "file": "rounds/round_0018.json",
+      "model_version": 18
+    },
+    {
+      "round": 19,
+      "status": "completed",
+      "file": "rounds/round_0019.json",
+      "model_version": 19
+    },
+    {
+      "round": 20,
+      "status": "completed",
+      "file": "rounds/round_0020.json",
+      "model_version": 20
+    }
+  ],
+  "units": {
+    "accuracy": "fraction_0_to_1",
+    "duration": "ms"
+  },
+  "evaluation": {
+    "dataset": "common_test",
+    "num_samples": 10000,
+    "digit_counts": {
+      "0": 980,
+      "1": 1135,
+      "2": 1032,
+      "3": 1010,
+      "4": 982,
+      "5": 892,
+      "6": 958,
+      "7": 1028,
+      "8": 974,
+      "9": 1009
+    }
+  },
+  "finished_at_utc": "2026-12-02T06:51:51.394Z"
+}

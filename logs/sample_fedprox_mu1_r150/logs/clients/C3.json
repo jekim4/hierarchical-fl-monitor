@@ -1,0 +1,3321 @@
+{
+  "schema_version": 2,
+  "experiment_id": "sample_fedprox_mu1_r150",
+  "client_id": "C3",
+  "edge_id": null,
+  "num_train_samples": 1200,
+  "digit_counts": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 300,
+    "7": 300,
+    "8": 300,
+    "9": 300
+  },
+  "records": [
+    {
+      "round": 1,
+      "status": "completed",
+      "input_model_version": 0,
+      "target_global_model_version": 1,
+      "started_at_utc": "2026-12-02T07:33:05.356Z",
+      "finished_at_utc": "2026-12-02T07:33:05.608Z",
+      "metrics": {
+        "train_correct_count": 1058,
+        "train_accuracy": 0.8816666666666667,
+        "train_loss": 0.8374254107475281,
+        "common_test_correct_count": 3470,
+        "common_test_accuracy": 0.347,
+        "common_test_loss": 2.6372437477111816
+      },
+      "timing": {
+        "model_load_ms": 1.2536000000000214,
+        "local_training_ms": 141.08419999999998,
+        "evaluation_ms": 109.23450000000001,
+        "duration_ms": 251.64520000000002
+      }
+    },
+    {
+      "round": 2,
+      "status": "completed",
+      "input_model_version": 1,
+      "target_global_model_version": 2,
+      "started_at_utc": "2026-12-02T07:33:06.654Z",
+      "finished_at_utc": "2026-12-02T07:33:06.832Z",
+      "metrics": {
+        "train_correct_count": 1072,
+        "train_accuracy": 0.8933333333333333,
+        "train_loss": 0.7579878568649292,
+        "common_test_correct_count": 3517,
+        "common_test_accuracy": 0.3517,
+        "common_test_loss": 2.2816543579101562
+      },
+      "timing": {
+        "model_load_ms": 0.9848999999999553,
+        "local_training_ms": 153.95880000000005,
+        "evaluation_ms": 23.809499999999815,
+        "duration_ms": 178.82220000000015
+      }
+    },
+    {
+      "round": 3,
+      "status": "completed",
+      "input_model_version": 2,
+      "target_global_model_version": 3,
+      "started_at_utc": "2026-12-02T07:33:07.518Z",
+      "finished_at_utc": "2026-12-02T07:33:07.661Z",
+      "metrics": {
+        "train_correct_count": 1083,
+        "train_accuracy": 0.9025,
+        "train_loss": 0.6949477195739746,
+        "common_test_correct_count": 3569,
+        "common_test_accuracy": 0.3569,
+        "common_test_loss": 2.0198919773101807
+      },
+      "timing": {
+        "model_load_ms": 2.357600000000293,
+        "local_training_ms": 123.57089999999982,
+        "evaluation_ms": 16.63060000000005,
+        "duration_ms": 142.61159999999995
+      }
+    },
+    {
+      "round": 4,
+      "status": "completed",
+      "input_model_version": 3,
+      "target_global_model_version": 4,
+      "started_at_utc": "2026-12-02T07:33:08.283Z",
+      "finished_at_utc": "2026-12-02T07:33:08.429Z",
+      "metrics": {
+        "train_correct_count": 1092,
+        "train_accuracy": 0.91,
+        "train_loss": 0.6444985270500183,
+        "common_test_correct_count": 3814,
+        "common_test_accuracy": 0.3814,
+        "common_test_loss": 1.8234655857086182
+      },
+      "timing": {
+        "model_load_ms": 3.0084999999999695,
+        "local_training_ms": 126.35430000000002,
+        "evaluation_ms": 15.281800000000345,
+        "duration_ms": 144.69430000000028
+      }
+    },
+    {
+      "round": 5,
+      "status": "completed",
+      "input_model_version": 4,
+      "target_global_model_version": 5,
+      "started_at_utc": "2026-12-02T07:33:09.295Z",
+      "finished_at_utc": "2026-12-02T07:33:09.425Z",
+      "metrics": {
+        "train_correct_count": 1103,
+        "train_accuracy": 0.9191666666666667,
+        "train_loss": 0.6037822961807251,
+        "common_test_correct_count": 4179,
+        "common_test_accuracy": 0.4179,
+        "common_test_loss": 1.6679913997650146
+      },
+      "timing": {
+        "model_load_ms": 1.0004999999999598,
+        "local_training_ms": 117.18570000000028,
+        "evaluation_ms": 12.345899999999688,
+        "duration_ms": 130.58870000000056
+      }
+    },
+    {
+      "round": 6,
+      "status": "completed",
+      "input_model_version": 5,
+      "target_global_model_version": 6,
+      "started_at_utc": "2026-12-02T07:33:10.499Z",
+      "finished_at_utc": "2026-12-02T07:33:10.636Z",
+      "metrics": {
+        "train_correct_count": 1099,
+        "train_accuracy": 0.9158333333333334,
+        "train_loss": 0.570221483707428,
+        "common_test_correct_count": 4457,
+        "common_test_accuracy": 0.4457,
+        "common_test_loss": 1.5438838005065918
+      },
+      "timing": {
+        "model_load_ms": 1.3918000000003872,
+        "local_training_ms": 122.28900000000031,
+        "evaluation_ms": 12.562399999999307,
+        "duration_ms": 136.29840000000027
+      }
+    },
+    {
+      "round": 7,
+      "status": "completed",
+      "input_model_version": 6,
+      "target_global_model_version": 7,
+      "started_at_utc": "2026-12-02T07:33:11.126Z",
+      "finished_at_utc": "2026-12-02T07:33:11.257Z",
+      "metrics": {
+        "train_correct_count": 1103,
+        "train_accuracy": 0.9191666666666667,
+        "train_loss": 0.5423765778541565,
+        "common_test_correct_count": 4718,
+        "common_test_accuracy": 0.4718,
+        "common_test_loss": 1.4419572353363037
+      },
+      "timing": {
+        "model_load_ms": 0.7353999999999417,
+        "local_training_ms": 118.2868000000008,
+        "evaluation_ms": 11.497699999999611,
+        "duration_ms": 130.56979999999996
+      }
+    },
+    {
+      "round": 8,
+      "status": "completed",
+      "input_model_version": 7,
+      "target_global_model_version": 8,
+      "started_at_utc": "2026-12-02T07:33:11.942Z",
+      "finished_at_utc": "2026-12-02T07:33:12.073Z",
+      "metrics": {
+        "train_correct_count": 1102,
+        "train_accuracy": 0.9183333333333333,
+        "train_loss": 0.5190216898918152,
+        "common_test_correct_count": 4960,
+        "common_test_accuracy": 0.496,
+        "common_test_loss": 1.3546398878097534
+      },
+      "timing": {
+        "model_load_ms": 0.6219999999999004,
+        "local_training_ms": 115.25160000000056,
+        "evaluation_ms": 15.001800000000287,
+        "duration_ms": 130.92020000000025
+      }
+    },
+    {
+      "round": 9,
+      "status": "completed",
+      "input_model_version": 8,
+      "target_global_model_version": 9,
+      "started_at_utc": "2026-12-02T07:33:13.364Z",
+      "finished_at_utc": "2026-12-02T07:33:13.499Z",
+      "metrics": {
+        "train_correct_count": 1105,
+        "train_accuracy": 0.9208333333333333,
+        "train_loss": 0.49927011132240295,
+        "common_test_correct_count": 5219,
+        "common_test_accuracy": 0.5219,
+        "common_test_loss": 1.2802985906600952
+      },
+      "timing": {
+        "model_load_ms": 2.339499999999717,
+        "local_training_ms": 118.88539999999992,
+        "evaluation_ms": 13.729800000000125,
+        "duration_ms": 135.01420000000053
+      }
+    },
+    {
+      "round": 10,
+      "status": "completed",
+      "input_model_version": 9,
+      "target_global_model_version": 10,
+      "started_at_utc": "2026-12-02T07:33:14.183Z",
+      "finished_at_utc": "2026-12-02T07:33:14.344Z",
+      "metrics": {
+        "train_correct_count": 1101,
+        "train_accuracy": 0.9175,
+        "train_loss": 0.4822823107242584,
+        "common_test_correct_count": 5430,
+        "common_test_accuracy": 0.543,
+        "common_test_loss": 1.2164806127548218
+      },
+      "timing": {
+        "model_load_ms": 1.3607000000011027,
+        "local_training_ms": 136.2950000000005,
+        "evaluation_ms": 23.448599999998265,
+        "duration_ms": 161.18690000000058
+      }
+    },
+    {
+      "round": 11,
+      "status": "completed",
+      "input_model_version": 10,
+      "target_global_model_version": 11,
+      "started_at_utc": "2026-12-02T07:33:15.290Z",
+      "finished_at_utc": "2026-12-02T07:33:15.426Z",
+      "metrics": {
+        "train_correct_count": 1103,
+        "train_accuracy": 0.9191666666666667,
+        "train_loss": 0.4675757884979248,
+        "common_test_correct_count": 5635,
+        "common_test_accuracy": 0.5635,
+        "common_test_loss": 1.160295009613037
+      },
+      "timing": {
+        "model_load_ms": 2.132299999999532,
+        "local_training_ms": 118.07139999999983,
+        "evaluation_ms": 15.920999999998742,
+        "duration_ms": 136.17359999999934
+      }
+    },
+    {
+      "round": 12,
+      "status": "completed",
+      "input_model_version": 11,
+      "target_global_model_version": 12,
+      "started_at_utc": "2026-12-02T07:33:16.741Z",
+      "finished_at_utc": "2026-12-02T07:33:16.936Z",
+      "metrics": {
+        "train_correct_count": 1106,
+        "train_accuracy": 0.9216666666666666,
+        "train_loss": 0.4542790353298187,
+        "common_test_correct_count": 5843,
+        "common_test_accuracy": 0.5843,
+        "common_test_loss": 1.1133830547332764
+      },
+      "timing": {
+        "model_load_ms": 2.7246999999999133,
+        "local_training_ms": 177.06079999999957,
+        "evaluation_ms": 14.2199999999999,
+        "duration_ms": 195.79009999999997
+      }
+    },
+    {
+      "round": 13,
+      "status": "completed",
+      "input_model_version": 12,
+      "target_global_model_version": 13,
+      "started_at_utc": "2026-12-02T07:33:17.821Z",
+      "finished_at_utc": "2026-12-02T07:33:17.952Z",
+      "metrics": {
+        "train_correct_count": 1104,
+        "train_accuracy": 0.92,
+        "train_loss": 0.4425184726715088,
+        "common_test_correct_count": 6003,
+        "common_test_accuracy": 0.6003,
+        "common_test_loss": 1.0730253458023071
+      },
+      "timing": {
+        "model_load_ms": 0.8806000000003422,
+        "local_training_ms": 116.0817999999999,
+        "evaluation_ms": 14.692300000000103,
+        "duration_ms": 131.70899999999898
+      }
+    },
+    {
+      "round": 14,
+      "status": "completed",
+      "input_model_version": 13,
+      "target_global_model_version": 14,
+      "started_at_utc": "2026-12-02T07:33:18.479Z",
+      "finished_at_utc": "2026-12-02T07:33:18.613Z",
+      "metrics": {
+        "train_correct_count": 1106,
+        "train_accuracy": 0.9216666666666666,
+        "train_loss": 0.4327715039253235,
+        "common_test_correct_count": 6195,
+        "common_test_accuracy": 0.6195,
+        "common_test_loss": 1.0307931900024414
+      },
+      "timing": {
+        "model_load_ms": 1.2751000000008617,
+        "local_training_ms": 117.86729999999856,
+        "evaluation_ms": 15.638499999999667,
+        "duration_ms": 134.8307000000002
+      }
+    },
+    {
+      "round": 15,
+      "status": "completed",
+      "input_model_version": 14,
+      "target_global_model_version": 15,
+      "started_at_utc": "2026-12-02T07:33:19.266Z",
+      "finished_at_utc": "2026-12-02T07:33:19.405Z",
+      "metrics": {
+        "train_correct_count": 1103,
+        "train_accuracy": 0.9191666666666667,
+        "train_loss": 0.42304596304893494,
+        "common_test_correct_count": 6314,
+        "common_test_accuracy": 0.6314,
+        "common_test_loss": 0.9995819330215454
+      },
+      "timing": {
+        "model_load_ms": 1.31149999999991,
+        "local_training_ms": 119.55700000000036,
+        "evaluation_ms": 16.760899999999523,
+        "duration_ms": 137.6767000000001
+      }
+    },
+    {
+      "round": 16,
+      "status": "completed",
+      "input_model_version": 15,
+      "target_global_model_version": 16,
+      "started_at_utc": "2026-12-02T07:33:20.410Z",
+      "finished_at_utc": "2026-12-02T07:33:20.544Z",
+      "metrics": {
+        "train_correct_count": 1105,
+        "train_accuracy": 0.9208333333333333,
+        "train_loss": 0.41506820917129517,
+        "common_test_correct_count": 6446,
+        "common_test_accuracy": 0.6446,
+        "common_test_loss": 0.967278242111206
+      },
+      "timing": {
+        "model_load_ms": 0.8385999999998006,
+        "local_training_ms": 119.35270000000031,
+        "evaluation_ms": 12.952600000000203,
+        "duration_ms": 133.1989
+      }
+    },
+    {
+      "round": 17,
+      "status": "completed",
+      "input_model_version": 16,
+      "target_global_model_version": 17,
+      "started_at_utc": "2026-12-02T07:33:21.861Z",
+      "finished_at_utc": "2026-12-02T07:33:21.999Z",
+      "metrics": {
+        "train_correct_count": 1108,
+        "train_accuracy": 0.9233333333333333,
+        "train_loss": 0.4078565537929535,
+        "common_test_correct_count": 6567,
+        "common_test_accuracy": 0.6567,
+        "common_test_loss": 0.9381995797157288
+      },
+      "timing": {
+        "model_load_ms": 1.100700000002064,
+        "local_training_ms": 119.36070000000143,
+        "evaluation_ms": 17.398899999999884,
+        "duration_ms": 137.9279000000011
+      }
+    },
+    {
+      "round": 18,
+      "status": "completed",
+      "input_model_version": 17,
+      "target_global_model_version": 18,
+      "started_at_utc": "2026-12-02T07:33:22.529Z",
+      "finished_at_utc": "2026-12-02T07:33:22.661Z",
+      "metrics": {
+        "train_correct_count": 1108,
+        "train_accuracy": 0.9233333333333333,
+        "train_loss": 0.4005356431007385,
+        "common_test_correct_count": 6670,
+        "common_test_accuracy": 0.667,
+        "common_test_loss": 0.9141210913658142
+      },
+      "timing": {
+        "model_load_ms": 0.8558000000000732,
+        "local_training_ms": 115.80509999999933,
+        "evaluation_ms": 16.007599999998234,
+        "duration_ms": 132.72130000000004
+      }
+    },
+    {
+      "round": 19,
+      "status": "completed",
+      "input_model_version": 18,
+      "target_global_model_version": 19,
+      "started_at_utc": "2026-12-02T07:33:23.023Z",
+      "finished_at_utc": "2026-12-02T07:33:23.154Z",
+      "metrics": {
+        "train_correct_count": 1109,
+        "train_accuracy": 0.9241666666666667,
+        "train_loss": 0.3941010534763336,
+        "common_test_correct_count": 6778,
+        "common_test_accuracy": 0.6778,
+        "common_test_loss": 0.8910076022148132
+      },
+      "timing": {
+        "model_load_ms": 0.6802999999990789,
+        "local_training_ms": 115.99830000000111,
+        "evaluation_ms": 14.563299999998947,
+        "duration_ms": 131.30229999999798
+      }
+    },
+    {
+      "round": 20,
+      "status": "completed",
+      "input_model_version": 19,
+      "target_global_model_version": 20,
+      "started_at_utc": "2026-12-02T07:33:24.195Z",
+      "finished_at_utc": "2026-12-02T07:33:24.339Z",
+      "metrics": {
+        "train_correct_count": 1111,
+        "train_accuracy": 0.9258333333333333,
+        "train_loss": 0.3881951868534088,
+        "common_test_correct_count": 6876,
+        "common_test_accuracy": 0.6876,
+        "common_test_loss": 0.87039715051651
+      },
+      "timing": {
+        "model_load_ms": 0.858299999997314,
+        "local_training_ms": 117.55959999999988,
+        "evaluation_ms": 26.018200000002878,
+        "duration_ms": 144.4989999999997
+      }
+    },
+    {
+      "round": 21,
+      "status": "completed",
+      "input_model_version": 20,
+      "target_global_model_version": 21,
+      "started_at_utc": "2026-12-02T07:33:25.203Z",
+      "finished_at_utc": "2026-12-02T07:33:25.338Z",
+      "metrics": {
+        "train_correct_count": 1109,
+        "train_accuracy": 0.9241666666666667,
+        "train_loss": 0.38298526406288147,
+        "common_test_correct_count": 6968,
+        "common_test_accuracy": 0.6968,
+        "common_test_loss": 0.8498721718788147
+      },
+      "timing": {
+        "model_load_ms": 0.7182000000014455,
+        "local_training_ms": 118.30129999999883,
+        "evaluation_ms": 15.651399999999427,
+        "duration_ms": 134.72549999999828
+      }
+    },
+    {
+      "round": 22,
+      "status": "completed",
+      "input_model_version": 21,
+      "target_global_model_version": 22,
+      "started_at_utc": "2026-12-02T07:33:26.836Z",
+      "finished_at_utc": "2026-12-02T07:33:26.976Z",
+      "metrics": {
+        "train_correct_count": 1112,
+        "train_accuracy": 0.9266666666666666,
+        "train_loss": 0.3782539367675781,
+        "common_test_correct_count": 7048,
+        "common_test_accuracy": 0.7048,
+        "common_test_loss": 0.82956862449646
+      },
+      "timing": {
+        "model_load_ms": 0.8860000000012747,
+        "local_training_ms": 126.72159999999977,
+        "evaluation_ms": 12.853599999999687,
+        "duration_ms": 140.51169999999757
+      }
+    },
+    {
+      "round": 23,
+      "status": "completed",
+      "input_model_version": 22,
+      "target_global_model_version": 23,
+      "started_at_utc": "2026-12-02T07:33:27.034Z",
+      "finished_at_utc": "2026-12-02T07:33:27.169Z",
+      "metrics": {
+        "train_correct_count": 1110,
+        "train_accuracy": 0.925,
+        "train_loss": 0.37323054671287537,
+        "common_test_correct_count": 7119,
+        "common_test_accuracy": 0.7119,
+        "common_test_loss": 0.81415194272995
+      },
+      "timing": {
+        "model_load_ms": 0.5951999999993518,
+        "local_training_ms": 122.30510000000194,
+        "evaluation_ms": 12.745400000000018,
+        "duration_ms": 135.69350000000213
+      }
+    },
+    {
+      "round": 24,
+      "status": "completed",
+      "input_model_version": 23,
+      "target_global_model_version": 24,
+      "started_at_utc": "2026-12-02T07:33:28.379Z",
+      "finished_at_utc": "2026-12-02T07:33:28.513Z",
+      "metrics": {
+        "train_correct_count": 1114,
+        "train_accuracy": 0.9283333333333333,
+        "train_loss": 0.36916467547416687,
+        "common_test_correct_count": 7200,
+        "common_test_accuracy": 0.72,
+        "common_test_loss": 0.7971053123474121
+      },
+      "timing": {
+        "model_load_ms": 1.055499999999654,
+        "local_training_ms": 116.08550000000051,
+        "evaluation_ms": 16.205700000000434,
+        "duration_ms": 133.4003999999993
+      }
+    },
+    {
+      "round": 25,
+      "status": "completed",
+      "input_model_version": 24,
+      "target_global_model_version": 25,
+      "started_at_utc": "2026-12-02T07:33:29.196Z",
+      "finished_at_utc": "2026-12-02T07:33:29.338Z",
+      "metrics": {
+        "train_correct_count": 1116,
+        "train_accuracy": 0.93,
+        "train_loss": 0.365176796913147,
+        "common_test_correct_count": 7264,
+        "common_test_accuracy": 0.7264,
+        "common_test_loss": 0.7824095487594604
+      },
+      "timing": {
+        "model_load_ms": 0.9340000000008786,
+        "local_training_ms": 117.53649999999993,
+        "evaluation_ms": 23.98290000000003,
+        "duration_ms": 142.5167000000016
+      }
+    },
+    {
+      "round": 26,
+      "status": "completed",
+      "input_model_version": 25,
+      "target_global_model_version": 26,
+      "started_at_utc": "2026-12-02T07:33:30.836Z",
+      "finished_at_utc": "2026-12-02T07:33:31.010Z",
+      "metrics": {
+        "train_correct_count": 1116,
+        "train_accuracy": 0.93,
+        "train_loss": 0.36141541600227356,
+        "common_test_correct_count": 7324,
+        "common_test_accuracy": 0.7324,
+        "common_test_loss": 0.7686026692390442
+      },
+      "timing": {
+        "model_load_ms": 0.7233999999982643,
+        "local_training_ms": 149.31860000000086,
+        "evaluation_ms": 23.264700000002136,
+        "duration_ms": 173.35939999999894
+      }
+    },
+    {
+      "round": 27,
+      "status": "completed",
+      "input_model_version": 26,
+      "target_global_model_version": 27,
+      "started_at_utc": "2026-12-02T07:33:31.396Z",
+      "finished_at_utc": "2026-12-02T07:33:31.537Z",
+      "metrics": {
+        "train_correct_count": 1117,
+        "train_accuracy": 0.9308333333333333,
+        "train_loss": 0.3579304814338684,
+        "common_test_correct_count": 7379,
+        "common_test_accuracy": 0.7379,
+        "common_test_loss": 0.7557240724563599
+      },
+      "timing": {
+        "model_load_ms": 1.0647000000005846,
+        "local_training_ms": 121.3797999999997,
+        "evaluation_ms": 18.906099999998816,
+        "duration_ms": 141.41559999999842
+      }
+    },
+    {
+      "round": 28,
+      "status": "completed",
+      "input_model_version": 27,
+      "target_global_model_version": 28,
+      "started_at_utc": "2026-12-02T07:33:32.099Z",
+      "finished_at_utc": "2026-12-02T07:33:32.234Z",
+      "metrics": {
+        "train_correct_count": 1117,
+        "train_accuracy": 0.9308333333333333,
+        "train_loss": 0.354287713766098,
+        "common_test_correct_count": 7425,
+        "common_test_accuracy": 0.7425,
+        "common_test_loss": 0.7439197301864624
+      },
+      "timing": {
+        "model_load_ms": 0.5729999999992685,
+        "local_training_ms": 119.8422999999984,
+        "evaluation_ms": 15.49010000000095,
+        "duration_ms": 135.96210000000042
+      }
+    },
+    {
+      "round": 29,
+      "status": "completed",
+      "input_model_version": 28,
+      "target_global_model_version": 29,
+      "started_at_utc": "2026-12-02T07:33:33.460Z",
+      "finished_at_utc": "2026-12-02T07:33:33.595Z",
+      "metrics": {
+        "train_correct_count": 1116,
+        "train_accuracy": 0.93,
+        "train_loss": 0.35102301836013794,
+        "common_test_correct_count": 7472,
+        "common_test_accuracy": 0.7472,
+        "common_test_loss": 0.733243465423584
+      },
+      "timing": {
+        "model_load_ms": 0.7647999999988997,
+        "local_training_ms": 119.86470000000082,
+        "evaluation_ms": 14.897599999997624,
+        "duration_ms": 135.58649999999872
+      }
+    },
+    {
+      "round": 30,
+      "status": "completed",
+      "input_model_version": 29,
+      "target_global_model_version": 30,
+      "started_at_utc": "2026-12-02T07:33:34.656Z",
+      "finished_at_utc": "2026-12-02T07:33:34.800Z",
+      "metrics": {
+        "train_correct_count": 1118,
+        "train_accuracy": 0.9316666666666666,
+        "train_loss": 0.3479313254356384,
+        "common_test_correct_count": 7522,
+        "common_test_accuracy": 0.7522,
+        "common_test_loss": 0.7219419479370117
+      },
+      "timing": {
+        "model_load_ms": 1.438199999999057,
+        "local_training_ms": 120.91570000000118,
+        "evaluation_ms": 22.272499999999695,
+        "duration_ms": 144.7162000000013
+      }
+    },
+    {
+      "round": 31,
+      "status": "completed",
+      "input_model_version": 30,
+      "target_global_model_version": 31,
+      "started_at_utc": "2026-12-02T07:33:35.481Z",
+      "finished_at_utc": "2026-12-02T07:33:35.618Z",
+      "metrics": {
+        "train_correct_count": 1118,
+        "train_accuracy": 0.9316666666666666,
+        "train_loss": 0.345151424407959,
+        "common_test_correct_count": 7559,
+        "common_test_accuracy": 0.7559,
+        "common_test_loss": 0.7114866971969604
+      },
+      "timing": {
+        "model_load_ms": 0.7422000000012474,
+        "local_training_ms": 120.17400000000222,
+        "evaluation_ms": 15.7582000000005,
+        "duration_ms": 136.7340999999982
+      }
+    },
+    {
+      "round": 32,
+      "status": "completed",
+      "input_model_version": 31,
+      "target_global_model_version": 32,
+      "started_at_utc": "2026-12-02T07:33:36.583Z",
+      "finished_at_utc": "2026-12-02T07:33:36.717Z",
+      "metrics": {
+        "train_correct_count": 1118,
+        "train_accuracy": 0.9316666666666666,
+        "train_loss": 0.3419916033744812,
+        "common_test_correct_count": 7598,
+        "common_test_accuracy": 0.7598,
+        "common_test_loss": 0.7024774551391602
+      },
+      "timing": {
+        "model_load_ms": 1.210199999999162,
+        "local_training_ms": 116.20789999999914,
+        "evaluation_ms": 15.900399999999593,
+        "duration_ms": 133.37230000000133
+      }
+    },
+    {
+      "round": 33,
+      "status": "completed",
+      "input_model_version": 32,
+      "target_global_model_version": 33,
+      "started_at_utc": "2026-12-02T07:33:37.843Z",
+      "finished_at_utc": "2026-12-02T07:33:37.979Z",
+      "metrics": {
+        "train_correct_count": 1118,
+        "train_accuracy": 0.9316666666666666,
+        "train_loss": 0.3395872116088867,
+        "common_test_correct_count": 7637,
+        "common_test_accuracy": 0.7637,
+        "common_test_loss": 0.6931791305541992
+      },
+      "timing": {
+        "model_load_ms": 0.7003000000054271,
+        "local_training_ms": 119.56070000000096,
+        "evaluation_ms": 15.331199999998546,
+        "duration_ms": 135.65679999999958
+      }
+    },
+    {
+      "round": 34,
+      "status": "completed",
+      "input_model_version": 33,
+      "target_global_model_version": 34,
+      "started_at_utc": "2026-12-02T07:33:38.513Z",
+      "finished_at_utc": "2026-12-02T07:33:38.689Z",
+      "metrics": {
+        "train_correct_count": 1121,
+        "train_accuracy": 0.9341666666666667,
+        "train_loss": 0.33702266216278076,
+        "common_test_correct_count": 7685,
+        "common_test_accuracy": 0.7685,
+        "common_test_loss": 0.6846869587898254
+      },
+      "timing": {
+        "model_load_ms": 1.0049999999992565,
+        "local_training_ms": 156.3292999999959,
+        "evaluation_ms": 17.937099999997486,
+        "duration_ms": 175.33980000000327
+      }
+    },
+    {
+      "round": 35,
+      "status": "completed",
+      "input_model_version": 34,
+      "target_global_model_version": 35,
+      "started_at_utc": "2026-12-02T07:33:39.716Z",
+      "finished_at_utc": "2026-12-02T07:33:39.859Z",
+      "metrics": {
+        "train_correct_count": 1119,
+        "train_accuracy": 0.9325,
+        "train_loss": 0.3346758484840393,
+        "common_test_correct_count": 7713,
+        "common_test_accuracy": 0.7713,
+        "common_test_loss": 0.6759798526763916
+      },
+      "timing": {
+        "model_load_ms": 1.0776000000021213,
+        "local_training_ms": 120.41140000000183,
+        "evaluation_ms": 20.72390000000013,
+        "duration_ms": 142.26719999999915
+      }
+    },
+    {
+      "round": 36,
+      "status": "completed",
+      "input_model_version": 35,
+      "target_global_model_version": 36,
+      "started_at_utc": "2026-12-02T07:33:40.439Z",
+      "finished_at_utc": "2026-12-02T07:33:40.579Z",
+      "metrics": {
+        "train_correct_count": 1117,
+        "train_accuracy": 0.9308333333333333,
+        "train_loss": 0.33252596855163574,
+        "common_test_correct_count": 7755,
+        "common_test_accuracy": 0.7755,
+        "common_test_loss": 0.6676226258277893
+      },
+      "timing": {
+        "model_load_ms": 0.8766999999991754,
+        "local_training_ms": 121.91690000000222,
+        "evaluation_ms": 18.080400000002328,
+        "duration_ms": 140.94259999999537
+      }
+    },
+    {
+      "round": 37,
+      "status": "completed",
+      "input_model_version": 36,
+      "target_global_model_version": 37,
+      "started_at_utc": "2026-12-02T07:33:41.731Z",
+      "finished_at_utc": "2026-12-02T07:33:41.893Z",
+      "metrics": {
+        "train_correct_count": 1119,
+        "train_accuracy": 0.9325,
+        "train_loss": 0.33033961057662964,
+        "common_test_correct_count": 7780,
+        "common_test_accuracy": 0.778,
+        "common_test_loss": 0.6604520082473755
+      },
+      "timing": {
+        "model_load_ms": 1.0710000000031528,
+        "local_training_ms": 148.5645000000062,
+        "evaluation_ms": 12.625900000003298,
+        "duration_ms": 162.31309999999866
+      }
+    },
+    {
+      "round": 38,
+      "status": "completed",
+      "input_model_version": 37,
+      "target_global_model_version": 38,
+      "started_at_utc": "2026-12-02T07:33:42.578Z",
+      "finished_at_utc": "2026-12-02T07:33:42.717Z",
+      "metrics": {
+        "train_correct_count": 1119,
+        "train_accuracy": 0.9325,
+        "train_loss": 0.3279171884059906,
+        "common_test_correct_count": 7804,
+        "common_test_accuracy": 0.7804,
+        "common_test_loss": 0.6540616154670715
+      },
+      "timing": {
+        "model_load_ms": 1.0940000000019268,
+        "local_training_ms": 121.52220000000113,
+        "evaluation_ms": 16.6372999999993,
+        "duration_ms": 139.32550000000532
+      }
+    },
+    {
+      "round": 39,
+      "status": "completed",
+      "input_model_version": 38,
+      "target_global_model_version": 39,
+      "started_at_utc": "2026-12-02T07:33:43.964Z",
+      "finished_at_utc": "2026-12-02T07:33:44.100Z",
+      "metrics": {
+        "train_correct_count": 1119,
+        "train_accuracy": 0.9325,
+        "train_loss": 0.32591548562049866,
+        "common_test_correct_count": 7825,
+        "common_test_accuracy": 0.7825,
+        "common_test_loss": 0.6469037532806396
+      },
+      "timing": {
+        "model_load_ms": 1.0276000000004615,
+        "local_training_ms": 117.49600000000271,
+        "evaluation_ms": 17.956399999995654,
+        "duration_ms": 136.5292999999994
+      }
+    },
+    {
+      "round": 40,
+      "status": "completed",
+      "input_model_version": 39,
+      "target_global_model_version": 40,
+      "started_at_utc": "2026-12-02T07:33:45.009Z",
+      "finished_at_utc": "2026-12-02T07:33:45.149Z",
+      "metrics": {
+        "train_correct_count": 1120,
+        "train_accuracy": 0.9333333333333333,
+        "train_loss": 0.32429835200309753,
+        "common_test_correct_count": 7877,
+        "common_test_accuracy": 0.7877,
+        "common_test_loss": 0.6390115022659302
+      },
+      "timing": {
+        "model_load_ms": 3.153199999999856,
+        "local_training_ms": 120.31170000000202,
+        "evaluation_ms": 16.597599999997215,
+        "duration_ms": 140.1256999999987
+      }
+    },
+    {
+      "round": 41,
+      "status": "completed",
+      "input_model_version": 40,
+      "target_global_model_version": 41,
+      "started_at_utc": "2026-12-02T07:33:45.563Z",
+      "finished_at_utc": "2026-12-02T07:33:45.701Z",
+      "metrics": {
+        "train_correct_count": 1120,
+        "train_accuracy": 0.9333333333333333,
+        "train_loss": 0.32189568877220154,
+        "common_test_correct_count": 7895,
+        "common_test_accuracy": 0.7895,
+        "common_test_loss": 0.6339176893234253
+      },
+      "timing": {
+        "model_load_ms": 0.7910999999936053,
+        "local_training_ms": 118.73229999999779,
+        "evaluation_ms": 18.577400000005184,
+        "duration_ms": 138.15499999999759
+      }
+    },
+    {
+      "round": 42,
+      "status": "completed",
+      "input_model_version": 41,
+      "target_global_model_version": 42,
+      "started_at_utc": "2026-12-02T07:33:46.564Z",
+      "finished_at_utc": "2026-12-02T07:33:46.697Z",
+      "metrics": {
+        "train_correct_count": 1120,
+        "train_accuracy": 0.9333333333333333,
+        "train_loss": 0.3200474679470062,
+        "common_test_correct_count": 7925,
+        "common_test_accuracy": 0.7925,
+        "common_test_loss": 0.6284098625183105
+      },
+      "timing": {
+        "model_load_ms": 1.0322999999985427,
+        "local_training_ms": 117.83909999999764,
+        "evaluation_ms": 14.854400000004375,
+        "duration_ms": 133.7799000000004
+      }
+    },
+    {
+      "round": 43,
+      "status": "completed",
+      "input_model_version": 42,
+      "target_global_model_version": 43,
+      "started_at_utc": "2026-12-02T07:33:47.953Z",
+      "finished_at_utc": "2026-12-02T07:33:48.091Z",
+      "metrics": {
+        "train_correct_count": 1121,
+        "train_accuracy": 0.9341666666666667,
+        "train_loss": 0.31847015023231506,
+        "common_test_correct_count": 7959,
+        "common_test_accuracy": 0.7959,
+        "common_test_loss": 0.6219193339347839
+      },
+      "timing": {
+        "model_load_ms": 0.9117999999972426,
+        "local_training_ms": 120.01619999999491,
+        "evaluation_ms": 15.926000000000329,
+        "duration_ms": 136.92939999999965
+      }
+    },
+    {
+      "round": 44,
+      "status": "completed",
+      "input_model_version": 43,
+      "target_global_model_version": 44,
+      "started_at_utc": "2026-12-02T07:33:48.432Z",
+      "finished_at_utc": "2026-12-02T07:33:48.567Z",
+      "metrics": {
+        "train_correct_count": 1121,
+        "train_accuracy": 0.9341666666666667,
+        "train_loss": 0.3165450990200043,
+        "common_test_correct_count": 7973,
+        "common_test_accuracy": 0.7973,
+        "common_test_loss": 0.6170696020126343
+      },
+      "timing": {
+        "model_load_ms": 0.8079999999992538,
+        "local_training_ms": 118.7176999999977,
+        "evaluation_ms": 15.402099999995755,
+        "duration_ms": 134.97879999999896
+      }
+    },
+    {
+      "round": 45,
+      "status": "completed",
+      "input_model_version": 44,
+      "target_global_model_version": 45,
+      "started_at_utc": "2026-12-02T07:33:49.637Z",
+      "finished_at_utc": "2026-12-02T07:33:49.785Z",
+      "metrics": {
+        "train_correct_count": 1122,
+        "train_accuracy": 0.935,
+        "train_loss": 0.31492558121681213,
+        "common_test_correct_count": 7993,
+        "common_test_accuracy": 0.7993,
+        "common_test_loss": 0.6119182705879211
+      },
+      "timing": {
+        "model_load_ms": 1.642599999996719,
+        "local_training_ms": 134.25199999999649,
+        "evaluation_ms": 12.792699999998547,
+        "duration_ms": 148.75059999999962
+      }
+    },
+    {
+      "round": 46,
+      "status": "completed",
+      "input_model_version": 45,
+      "target_global_model_version": 46,
+      "started_at_utc": "2026-12-02T07:33:50.724Z",
+      "finished_at_utc": "2026-12-02T07:33:50.856Z",
+      "metrics": {
+        "train_correct_count": 1122,
+        "train_accuracy": 0.935,
+        "train_loss": 0.31365129351615906,
+        "common_test_correct_count": 8019,
+        "common_test_accuracy": 0.8019,
+        "common_test_loss": 0.6053220629692078
+      },
+      "timing": {
+        "model_load_ms": 0.7885999999999171,
+        "local_training_ms": 118.80740000000145,
+        "evaluation_ms": 12.68699999999967,
+        "duration_ms": 132.33290000000153
+      }
+    },
+    {
+      "round": 47,
+      "status": "completed",
+      "input_model_version": 46,
+      "target_global_model_version": 47,
+      "started_at_utc": "2026-12-02T07:33:51.509Z",
+      "finished_at_utc": "2026-12-02T07:33:51.639Z",
+      "metrics": {
+        "train_correct_count": 1122,
+        "train_accuracy": 0.935,
+        "train_loss": 0.31179535388946533,
+        "common_test_correct_count": 8028,
+        "common_test_accuracy": 0.8028,
+        "common_test_loss": 0.6018068194389343
+      },
+      "timing": {
+        "model_load_ms": 0.7225000000019577,
+        "local_training_ms": 115.82130000000035,
+        "evaluation_ms": 14.405699999997523,
+        "duration_ms": 130.99890000000158
+      }
+    },
+    {
+      "round": 48,
+      "status": "completed",
+      "input_model_version": 47,
+      "target_global_model_version": 48,
+      "started_at_utc": "2026-12-02T07:33:53.114Z",
+      "finished_at_utc": "2026-12-02T07:33:53.247Z",
+      "metrics": {
+        "train_correct_count": 1121,
+        "train_accuracy": 0.9341666666666667,
+        "train_loss": 0.31069305539131165,
+        "common_test_correct_count": 8061,
+        "common_test_accuracy": 0.8061,
+        "common_test_loss": 0.5957780480384827
+      },
+      "timing": {
+        "model_load_ms": 1.0238999999998555,
+        "local_training_ms": 119.57890000000049,
+        "evaluation_ms": 12.79869999999761,
+        "duration_ms": 133.45779999999507
+      }
+    },
+    {
+      "round": 49,
+      "status": "completed",
+      "input_model_version": 48,
+      "target_global_model_version": 49,
+      "started_at_utc": "2026-12-02T07:33:54.046Z",
+      "finished_at_utc": "2026-12-02T07:33:54.176Z",
+      "metrics": {
+        "train_correct_count": 1122,
+        "train_accuracy": 0.935,
+        "train_loss": 0.30870747566223145,
+        "common_test_correct_count": 8072,
+        "common_test_accuracy": 0.8072,
+        "common_test_loss": 0.5927472710609436
+      },
+      "timing": {
+        "model_load_ms": 0.8788000000023999,
+        "local_training_ms": 117.133299999999,
+        "evaluation_ms": 12.350399999995432,
+        "duration_ms": 130.4124999999985
+      }
+    },
+    {
+      "round": 50,
+      "status": "completed",
+      "input_model_version": 49,
+      "target_global_model_version": 50,
+      "started_at_utc": "2026-12-02T07:33:54.601Z",
+      "finished_at_utc": "2026-12-02T07:33:54.754Z",
+      "metrics": {
+        "train_correct_count": 1122,
+        "train_accuracy": 0.935,
+        "train_loss": 0.30796387791633606,
+        "common_test_correct_count": 8104,
+        "common_test_accuracy": 0.8104,
+        "common_test_loss": 0.5868490934371948
+      },
+      "timing": {
+        "model_load_ms": 1.0471000000009667,
+        "local_training_ms": 134.7132000000002,
+        "evaluation_ms": 17.224399999996365,
+        "duration_ms": 153.06139999999857
+      }
+    },
+    {
+      "round": 51,
+      "status": "completed",
+      "input_model_version": 50,
+      "target_global_model_version": 51,
+      "started_at_utc": "2026-12-02T07:33:55.703Z",
+      "finished_at_utc": "2026-12-02T07:33:55.868Z",
+      "metrics": {
+        "train_correct_count": 1122,
+        "train_accuracy": 0.935,
+        "train_loss": 0.3065265417098999,
+        "common_test_correct_count": 8120,
+        "common_test_accuracy": 0.812,
+        "common_test_loss": 0.5821251273155212
+      },
+      "timing": {
+        "model_load_ms": 1.0446000000001732,
+        "local_training_ms": 151.0530999999986,
+        "evaluation_ms": 12.388699999995367,
+        "duration_ms": 164.55020000000076
+      }
+    },
+    {
+      "round": 52,
+      "status": "completed",
+      "input_model_version": 51,
+      "target_global_model_version": 52,
+      "started_at_utc": "2026-12-02T07:33:57.144Z",
+      "finished_at_utc": "2026-12-02T07:33:57.306Z",
+      "metrics": {
+        "train_correct_count": 1122,
+        "train_accuracy": 0.935,
+        "train_loss": 0.3051210641860962,
+        "common_test_correct_count": 8143,
+        "common_test_accuracy": 0.8143,
+        "common_test_loss": 0.5782727599143982
+      },
+      "timing": {
+        "model_load_ms": 2.194099999996979,
+        "local_training_ms": 145.25079999999946,
+        "evaluation_ms": 15.299999999996317,
+        "duration_ms": 162.80540000000343
+      }
+    },
+    {
+      "round": 53,
+      "status": "completed",
+      "input_model_version": 52,
+      "target_global_model_version": 53,
+      "started_at_utc": "2026-12-02T07:33:57.872Z",
+      "finished_at_utc": "2026-12-02T07:33:58.008Z",
+      "metrics": {
+        "train_correct_count": 1122,
+        "train_accuracy": 0.935,
+        "train_loss": 0.303419291973114,
+        "common_test_correct_count": 8151,
+        "common_test_accuracy": 0.8151,
+        "common_test_loss": 0.5755273103713989
+      },
+      "timing": {
+        "model_load_ms": 1.004199999997013,
+        "local_training_ms": 118.50929999999948,
+        "evaluation_ms": 16.399400000004505,
+        "duration_ms": 135.96839999999588
+      }
+    },
+    {
+      "round": 54,
+      "status": "completed",
+      "input_model_version": 53,
+      "target_global_model_version": 54,
+      "started_at_utc": "2026-12-02T07:33:58.803Z",
+      "finished_at_utc": "2026-12-02T07:33:58.938Z",
+      "metrics": {
+        "train_correct_count": 1122,
+        "train_accuracy": 0.935,
+        "train_loss": 0.3023154139518738,
+        "common_test_correct_count": 8170,
+        "common_test_accuracy": 0.817,
+        "common_test_loss": 0.5718309283256531
+      },
+      "timing": {
+        "model_load_ms": 0.796700000002204,
+        "local_training_ms": 118.76780000000053,
+        "evaluation_ms": 14.831199999996159,
+        "duration_ms": 134.4465000000028
+      }
+    },
+    {
+      "round": 55,
+      "status": "completed",
+      "input_model_version": 54,
+      "target_global_model_version": 55,
+      "started_at_utc": "2026-12-02T07:33:59.440Z",
+      "finished_at_utc": "2026-12-02T07:33:59.617Z",
+      "metrics": {
+        "train_correct_count": 1122,
+        "train_accuracy": 0.935,
+        "train_loss": 0.3009815514087677,
+        "common_test_correct_count": 8184,
+        "common_test_accuracy": 0.8184,
+        "common_test_loss": 0.5678660869598389
+      },
+      "timing": {
+        "model_load_ms": 0.9852000000023509,
+        "local_training_ms": 157.12159999999642,
+        "evaluation_ms": 18.603900000002227,
+        "duration_ms": 176.77469999999573
+      }
+    },
+    {
+      "round": 56,
+      "status": "completed",
+      "input_model_version": 55,
+      "target_global_model_version": 56,
+      "started_at_utc": "2026-12-02T07:34:00.446Z",
+      "finished_at_utc": "2026-12-02T07:34:00.576Z",
+      "metrics": {
+        "train_correct_count": 1121,
+        "train_accuracy": 0.9341666666666667,
+        "train_loss": 0.29975831508636475,
+        "common_test_correct_count": 8201,
+        "common_test_accuracy": 0.8201,
+        "common_test_loss": 0.5646706819534302
+      },
+      "timing": {
+        "model_load_ms": 0.6459000000020865,
+        "local_training_ms": 115.49829999999872,
+        "evaluation_ms": 14.217000000002145,
+        "duration_ms": 130.40879999999788
+      }
+    },
+    {
+      "round": 57,
+      "status": "completed",
+      "input_model_version": 56,
+      "target_global_model_version": 57,
+      "started_at_utc": "2026-12-02T07:34:01.405Z",
+      "finished_at_utc": "2026-12-02T07:34:01.550Z",
+      "metrics": {
+        "train_correct_count": 1121,
+        "train_accuracy": 0.9341666666666667,
+        "train_loss": 0.2988611161708832,
+        "common_test_correct_count": 8214,
+        "common_test_accuracy": 0.8214,
+        "common_test_loss": 0.5601215958595276
+      },
+      "timing": {
+        "model_load_ms": 0.6516000000047484,
+        "local_training_ms": 121.08410000000447,
+        "evaluation_ms": 22.58130000000591,
+        "duration_ms": 144.36979999999977
+      }
+    },
+    {
+      "round": 58,
+      "status": "completed",
+      "input_model_version": 57,
+      "target_global_model_version": 58,
+      "started_at_utc": "2026-12-02T07:34:02.643Z",
+      "finished_at_utc": "2026-12-02T07:34:02.778Z",
+      "metrics": {
+        "train_correct_count": 1121,
+        "train_accuracy": 0.9341666666666667,
+        "train_loss": 0.2980268597602844,
+        "common_test_correct_count": 8229,
+        "common_test_accuracy": 0.8229,
+        "common_test_loss": 0.556267261505127
+      },
+      "timing": {
+        "model_load_ms": 0.8370999999982587,
+        "local_training_ms": 119.15210000000087,
+        "evaluation_ms": 15.390500000002305,
+        "duration_ms": 135.43140000000164
+      }
+    },
+    {
+      "round": 59,
+      "status": "completed",
+      "input_model_version": 58,
+      "target_global_model_version": 59,
+      "started_at_utc": "2026-12-02T07:34:04.212Z",
+      "finished_at_utc": "2026-12-02T07:34:04.354Z",
+      "metrics": {
+        "train_correct_count": 1122,
+        "train_accuracy": 0.935,
+        "train_loss": 0.29696711897850037,
+        "common_test_correct_count": 8246,
+        "common_test_accuracy": 0.8246,
+        "common_test_loss": 0.552584171295166
+      },
+      "timing": {
+        "model_load_ms": 1.7508999999975572,
+        "local_training_ms": 117.8187999999949,
+        "evaluation_ms": 22.549900000001344,
+        "duration_ms": 142.19070000000045
+      }
+    },
+    {
+      "round": 60,
+      "status": "completed",
+      "input_model_version": 59,
+      "target_global_model_version": 60,
+      "started_at_utc": "2026-12-02T07:34:05.323Z",
+      "finished_at_utc": "2026-12-02T07:34:05.458Z",
+      "metrics": {
+        "train_correct_count": 1122,
+        "train_accuracy": 0.935,
+        "train_loss": 0.29576757550239563,
+        "common_test_correct_count": 8255,
+        "common_test_accuracy": 0.8255,
+        "common_test_loss": 0.5499518513679504
+      },
+      "timing": {
+        "model_load_ms": 0.7576000000000249,
+        "local_training_ms": 117.73679999999587,
+        "evaluation_ms": 16.13449999999972,
+        "duration_ms": 134.69140000000124
+      }
+    },
+    {
+      "round": 61,
+      "status": "completed",
+      "input_model_version": 60,
+      "target_global_model_version": 61,
+      "started_at_utc": "2026-12-02T07:34:05.804Z",
+      "finished_at_utc": "2026-12-02T07:34:05.946Z",
+      "metrics": {
+        "train_correct_count": 1122,
+        "train_accuracy": 0.935,
+        "train_loss": 0.2946698069572449,
+        "common_test_correct_count": 8267,
+        "common_test_accuracy": 0.8267,
+        "common_test_loss": 0.546613872051239
+      },
+      "timing": {
+        "model_load_ms": 3.483800000005033,
+        "local_training_ms": 116.86739999999674,
+        "evaluation_ms": 21.184900000001505,
+        "duration_ms": 141.6202999999996
+      }
+    },
+    {
+      "round": 62,
+      "status": "completed",
+      "input_model_version": 61,
+      "target_global_model_version": 62,
+      "started_at_utc": "2026-12-02T07:34:07.076Z",
+      "finished_at_utc": "2026-12-02T07:34:07.233Z",
+      "metrics": {
+        "train_correct_count": 1121,
+        "train_accuracy": 0.9341666666666667,
+        "train_loss": 0.2935616672039032,
+        "common_test_correct_count": 8281,
+        "common_test_accuracy": 0.8281,
+        "common_test_loss": 0.5435218811035156
+      },
+      "timing": {
+        "model_load_ms": 1.1506999999966183,
+        "local_training_ms": 142.26750000000266,
+        "evaluation_ms": 13.511499999999899,
+        "duration_ms": 156.98580000000106
+      }
+    },
+    {
+      "round": 63,
+      "status": "completed",
+      "input_model_version": 62,
+      "target_global_model_version": 63,
+      "started_at_utc": "2026-12-02T07:34:07.806Z",
+      "finished_at_utc": "2026-12-02T07:34:07.955Z",
+      "metrics": {
+        "train_correct_count": 1122,
+        "train_accuracy": 0.935,
+        "train_loss": 0.2922718822956085,
+        "common_test_correct_count": 8289,
+        "common_test_accuracy": 0.8289,
+        "common_test_loss": 0.5418114066123962
+      },
+      "timing": {
+        "model_load_ms": 1.281099999999924,
+        "local_training_ms": 132.833600000005,
+        "evaluation_ms": 14.556199999994135,
+        "duration_ms": 148.72150000000062
+      }
+    },
+    {
+      "round": 64,
+      "status": "completed",
+      "input_model_version": 63,
+      "target_global_model_version": 64,
+      "started_at_utc": "2026-12-02T07:34:08.907Z",
+      "finished_at_utc": "2026-12-02T07:34:09.047Z",
+      "metrics": {
+        "train_correct_count": 1122,
+        "train_accuracy": 0.935,
+        "train_loss": 0.29130294919013977,
+        "common_test_correct_count": 8296,
+        "common_test_accuracy": 0.8296,
+        "common_test_loss": 0.5384075045585632
+      },
+      "timing": {
+        "model_load_ms": 1.2600000000020373,
+        "local_training_ms": 124.19609999999182,
+        "evaluation_ms": 15.28679999999838,
+        "duration_ms": 140.79770000000025
+      }
+    },
+    {
+      "round": 65,
+      "status": "completed",
+      "input_model_version": 64,
+      "target_global_model_version": 65,
+      "started_at_utc": "2026-12-02T07:34:10.002Z",
+      "finished_at_utc": "2026-12-02T07:34:10.139Z",
+      "metrics": {
+        "train_correct_count": 1122,
+        "train_accuracy": 0.935,
+        "train_loss": 0.2903459370136261,
+        "common_test_correct_count": 8309,
+        "common_test_accuracy": 0.8309,
+        "common_test_loss": 0.5354371666908264
+      },
+      "timing": {
+        "model_load_ms": 0.7918999999958487,
+        "local_training_ms": 117.25450000000137,
+        "evaluation_ms": 18.61250000000325,
+        "duration_ms": 136.71700000000442
+      }
+    },
+    {
+      "round": 66,
+      "status": "completed",
+      "input_model_version": 65,
+      "target_global_model_version": 66,
+      "started_at_utc": "2026-12-02T07:34:11.250Z",
+      "finished_at_utc": "2026-12-02T07:34:11.387Z",
+      "metrics": {
+        "train_correct_count": 1123,
+        "train_accuracy": 0.9358333333333333,
+        "train_loss": 0.28939223289489746,
+        "common_test_correct_count": 8325,
+        "common_test_accuracy": 0.8325,
+        "common_test_loss": 0.5327343940734863
+      },
+      "timing": {
+        "model_load_ms": 1.0531000000071344,
+        "local_training_ms": 120.0028999999887,
+        "evaluation_ms": 15.8885999999967,
+        "duration_ms": 136.99980000001233
+      }
+    },
+    {
+      "round": 67,
+      "status": "completed",
+      "input_model_version": 66,
+      "target_global_model_version": 67,
+      "started_at_utc": "2026-12-02T07:34:11.904Z",
+      "finished_at_utc": "2026-12-02T07:34:12.053Z",
+      "metrics": {
+        "train_correct_count": 1123,
+        "train_accuracy": 0.9358333333333333,
+        "train_loss": 0.28862085938453674,
+        "common_test_correct_count": 8332,
+        "common_test_accuracy": 0.8332,
+        "common_test_loss": 0.5298762917518616
+      },
+      "timing": {
+        "model_load_ms": 1.0168000000021493,
+        "local_training_ms": 118.63530000000821,
+        "evaluation_ms": 30.0031999999959,
+        "duration_ms": 149.73980000000608
+      }
+    },
+    {
+      "round": 68,
+      "status": "completed",
+      "input_model_version": 67,
+      "target_global_model_version": 68,
+      "started_at_utc": "2026-12-02T07:34:12.775Z",
+      "finished_at_utc": "2026-12-02T07:34:12.924Z",
+      "metrics": {
+        "train_correct_count": 1123,
+        "train_accuracy": 0.9358333333333333,
+        "train_loss": 0.28761011362075806,
+        "common_test_correct_count": 8346,
+        "common_test_accuracy": 0.8346,
+        "common_test_loss": 0.5272696018218994
+      },
+      "timing": {
+        "model_load_ms": 2.5495000000006485,
+        "local_training_ms": 125.05720000000053,
+        "evaluation_ms": 21.346100000002366,
+        "duration_ms": 149.01369999999758
+      }
+    },
+    {
+      "round": 69,
+      "status": "completed",
+      "input_model_version": 68,
+      "target_global_model_version": 69,
+      "started_at_utc": "2026-12-02T07:34:14.286Z",
+      "finished_at_utc": "2026-12-02T07:34:14.437Z",
+      "metrics": {
+        "train_correct_count": 1123,
+        "train_accuracy": 0.9358333333333333,
+        "train_loss": 0.28688544034957886,
+        "common_test_correct_count": 8353,
+        "common_test_accuracy": 0.8353,
+        "common_test_loss": 0.5248585343360901
+      },
+      "timing": {
+        "model_load_ms": 1.023900000006961,
+        "local_training_ms": 136.33620000000235,
+        "evaluation_ms": 13.945599999999558,
+        "duration_ms": 151.37319999999477
+      }
+    },
+    {
+      "round": 70,
+      "status": "completed",
+      "input_model_version": 69,
+      "target_global_model_version": 70,
+      "started_at_utc": "2026-12-02T07:34:15.108Z",
+      "finished_at_utc": "2026-12-02T07:34:15.242Z",
+      "metrics": {
+        "train_correct_count": 1122,
+        "train_accuracy": 0.935,
+        "train_loss": 0.28577762842178345,
+        "common_test_correct_count": 8357,
+        "common_test_accuracy": 0.8357,
+        "common_test_loss": 0.5229617357254028
+      },
+      "timing": {
+        "model_load_ms": 0.8288000000078455,
+        "local_training_ms": 116.48100000000738,
+        "evaluation_ms": 16.753500000007193,
+        "duration_ms": 134.11329999999566
+      }
+    },
+    {
+      "round": 71,
+      "status": "completed",
+      "input_model_version": 70,
+      "target_global_model_version": 71,
+      "started_at_utc": "2026-12-02T07:34:15.904Z",
+      "finished_at_utc": "2026-12-02T07:34:16.045Z",
+      "metrics": {
+        "train_correct_count": 1123,
+        "train_accuracy": 0.9358333333333333,
+        "train_loss": 0.28472819924354553,
+        "common_test_correct_count": 8362,
+        "common_test_accuracy": 0.8362,
+        "common_test_loss": 0.5215052962303162
+      },
+      "timing": {
+        "model_load_ms": 1.7429000000106498,
+        "local_training_ms": 124.12620000000629,
+        "evaluation_ms": 15.13990000000831,
+        "duration_ms": 141.07579999999587
+      }
+    },
+    {
+      "round": 72,
+      "status": "completed",
+      "input_model_version": 71,
+      "target_global_model_version": 72,
+      "started_at_utc": "2026-12-02T07:34:16.717Z",
+      "finished_at_utc": "2026-12-02T07:34:16.871Z",
+      "metrics": {
+        "train_correct_count": 1123,
+        "train_accuracy": 0.9358333333333333,
+        "train_loss": 0.2839304506778717,
+        "common_test_correct_count": 8373,
+        "common_test_accuracy": 0.8373,
+        "common_test_loss": 0.51877361536026
+      },
+      "timing": {
+        "model_load_ms": 2.392699999987258,
+        "local_training_ms": 135.5846000000014,
+        "evaluation_ms": 14.712799999998083,
+        "duration_ms": 152.78539999999907
+      }
+    },
+    {
+      "round": 73,
+      "status": "completed",
+      "input_model_version": 72,
+      "target_global_model_version": 73,
+      "started_at_utc": "2026-12-02T07:34:18.467Z",
+      "finished_at_utc": "2026-12-02T07:34:18.601Z",
+      "metrics": {
+        "train_correct_count": 1123,
+        "train_accuracy": 0.9358333333333333,
+        "train_loss": 0.2832709550857544,
+        "common_test_correct_count": 8377,
+        "common_test_accuracy": 0.8377,
+        "common_test_loss": 0.5160328149795532
+      },
+      "timing": {
+        "model_load_ms": 1.0001000000130489,
+        "local_training_ms": 116.21549999999559,
+        "evaluation_ms": 17.100200000001564,
+        "duration_ms": 134.37820000000045
+      }
+    },
+    {
+      "round": 74,
+      "status": "completed",
+      "input_model_version": 73,
+      "target_global_model_version": 74,
+      "started_at_utc": "2026-12-02T07:34:19.629Z",
+      "finished_at_utc": "2026-12-02T07:34:19.764Z",
+      "metrics": {
+        "train_correct_count": 1123,
+        "train_accuracy": 0.9358333333333333,
+        "train_loss": 0.28246748447418213,
+        "common_test_correct_count": 8384,
+        "common_test_accuracy": 0.8384,
+        "common_test_loss": 0.514004111289978
+      },
+      "timing": {
+        "model_load_ms": 0.8894000000054803,
+        "local_training_ms": 119.21739999999659,
+        "evaluation_ms": 14.580800000004501,
+        "duration_ms": 134.73390000000052
+      }
+    },
+    {
+      "round": 75,
+      "status": "completed",
+      "input_model_version": 74,
+      "target_global_model_version": 75,
+      "started_at_utc": "2026-12-02T07:34:20.267Z",
+      "finished_at_utc": "2026-12-02T07:34:20.398Z",
+      "metrics": {
+        "train_correct_count": 1123,
+        "train_accuracy": 0.9358333333333333,
+        "train_loss": 0.2818089425563812,
+        "common_test_correct_count": 8392,
+        "common_test_accuracy": 0.8392,
+        "common_test_loss": 0.5111110210418701
+      },
+      "timing": {
+        "model_load_ms": 1.258899999996288,
+        "local_training_ms": 114.45439999999962,
+        "evaluation_ms": 16.150999999993587,
+        "duration_ms": 131.9373999999982
+      }
+    },
+    {
+      "round": 76,
+      "status": "completed",
+      "input_model_version": 75,
+      "target_global_model_version": 76,
+      "started_at_utc": "2026-12-02T07:34:21.812Z",
+      "finished_at_utc": "2026-12-02T07:34:21.948Z",
+      "metrics": {
+        "train_correct_count": 1123,
+        "train_accuracy": 0.9358333333333333,
+        "train_loss": 0.28077220916748047,
+        "common_test_correct_count": 8396,
+        "common_test_accuracy": 0.8396,
+        "common_test_loss": 0.5095924735069275
+      },
+      "timing": {
+        "model_load_ms": 1.2078000000030897,
+        "local_training_ms": 117.48780000000636,
+        "evaluation_ms": 17.07549999999003,
+        "duration_ms": 135.83970000000534
+      }
+    },
+    {
+      "round": 77,
+      "status": "completed",
+      "input_model_version": 76,
+      "target_global_model_version": 77,
+      "started_at_utc": "2026-12-02T07:34:22.345Z",
+      "finished_at_utc": "2026-12-02T07:34:22.480Z",
+      "metrics": {
+        "train_correct_count": 1122,
+        "train_accuracy": 0.935,
+        "train_loss": 0.2798800766468048,
+        "common_test_correct_count": 8402,
+        "common_test_accuracy": 0.8402,
+        "common_test_loss": 0.508071780204773
+      },
+      "timing": {
+        "model_load_ms": 0.992699999997626,
+        "local_training_ms": 118.90329999999949,
+        "evaluation_ms": 14.625900000012848,
+        "duration_ms": 134.61760000001277
+      }
+    },
+    {
+      "round": 78,
+      "status": "completed",
+      "input_model_version": 77,
+      "target_global_model_version": 78,
+      "started_at_utc": "2026-12-02T07:34:23.163Z",
+      "finished_at_utc": "2026-12-02T07:34:23.307Z",
+      "metrics": {
+        "train_correct_count": 1123,
+        "train_accuracy": 0.9358333333333333,
+        "train_loss": 0.2793606221675873,
+        "common_test_correct_count": 8408,
+        "common_test_accuracy": 0.8408,
+        "common_test_loss": 0.5049523711204529
+      },
+      "timing": {
+        "model_load_ms": 1.1409000000099923,
+        "local_training_ms": 130.06219999999757,
+        "evaluation_ms": 13.292300000003365,
+        "duration_ms": 144.56129999999234
+      }
+    },
+    {
+      "round": 79,
+      "status": "completed",
+      "input_model_version": 78,
+      "target_global_model_version": 79,
+      "started_at_utc": "2026-12-02T07:34:24.283Z",
+      "finished_at_utc": "2026-12-02T07:34:24.415Z",
+      "metrics": {
+        "train_correct_count": 1123,
+        "train_accuracy": 0.9358333333333333,
+        "train_loss": 0.27862539887428284,
+        "common_test_correct_count": 8413,
+        "common_test_accuracy": 0.8413,
+        "common_test_loss": 0.5035721659660339
+      },
+      "timing": {
+        "model_load_ms": 0.7466999999934387,
+        "local_training_ms": 114.58960000000218,
+        "evaluation_ms": 16.643000000001962,
+        "duration_ms": 132.030400000005
+      }
+    },
+    {
+      "round": 80,
+      "status": "completed",
+      "input_model_version": 79,
+      "target_global_model_version": 80,
+      "started_at_utc": "2026-12-02T07:34:25.118Z",
+      "finished_at_utc": "2026-12-02T07:34:25.255Z",
+      "metrics": {
+        "train_correct_count": 1122,
+        "train_accuracy": 0.935,
+        "train_loss": 0.27782899141311646,
+        "common_test_correct_count": 8419,
+        "common_test_accuracy": 0.8419,
+        "common_test_loss": 0.5020138621330261
+      },
+      "timing": {
+        "model_load_ms": 1.5211999999991122,
+        "local_training_ms": 120.26950000000625,
+        "evaluation_ms": 14.660299999988524,
+        "duration_ms": 136.52430000000493
+      }
+    },
+    {
+      "round": 81,
+      "status": "completed",
+      "input_model_version": 80,
+      "target_global_model_version": 81,
+      "started_at_utc": "2026-12-02T07:34:26.682Z",
+      "finished_at_utc": "2026-12-02T07:34:26.825Z",
+      "metrics": {
+        "train_correct_count": 1122,
+        "train_accuracy": 0.935,
+        "train_loss": 0.2773887515068054,
+        "common_test_correct_count": 8428,
+        "common_test_accuracy": 0.8428,
+        "common_test_loss": 0.4995386600494385
+      },
+      "timing": {
+        "model_load_ms": 4.516899999998714,
+        "local_training_ms": 122.1313000000066,
+        "evaluation_ms": 16.3353000000086,
+        "duration_ms": 143.04870000000847
+      }
+    },
+    {
+      "round": 82,
+      "status": "completed",
+      "input_model_version": 81,
+      "target_global_model_version": 82,
+      "started_at_utc": "2026-12-02T07:34:27.340Z",
+      "finished_at_utc": "2026-12-02T07:34:27.467Z",
+      "metrics": {
+        "train_correct_count": 1122,
+        "train_accuracy": 0.935,
+        "train_loss": 0.27702078223228455,
+        "common_test_correct_count": 8445,
+        "common_test_accuracy": 0.8445,
+        "common_test_loss": 0.49672725796699524
+      },
+      "timing": {
+        "model_load_ms": 0.9571000000079266,
+        "local_training_ms": 112.2368999999992,
+        "evaluation_ms": 14.145999999996661,
+        "duration_ms": 127.3898000000031
+      }
+    },
+    {
+      "round": 83,
+      "status": "completed",
+      "input_model_version": 82,
+      "target_global_model_version": 83,
+      "started_at_utc": "2026-12-02T07:34:28.119Z",
+      "finished_at_utc": "2026-12-02T07:34:28.253Z",
+      "metrics": {
+        "train_correct_count": 1122,
+        "train_accuracy": 0.935,
+        "train_loss": 0.2756701409816742,
+        "common_test_correct_count": 8442,
+        "common_test_accuracy": 0.8442,
+        "common_test_loss": 0.49630096554756165
+      },
+      "timing": {
+        "model_load_ms": 0.8090000000038344,
+        "local_training_ms": 117.45929999999305,
+        "evaluation_ms": 16.231500000003507,
+        "duration_ms": 134.55199999999934
+      }
+    },
+    {
+      "round": 84,
+      "status": "completed",
+      "input_model_version": 83,
+      "target_global_model_version": 84,
+      "started_at_utc": "2026-12-02T07:34:29.152Z",
+      "finished_at_utc": "2026-12-02T07:34:29.304Z",
+      "metrics": {
+        "train_correct_count": 1122,
+        "train_accuracy": 0.935,
+        "train_loss": 0.2753376066684723,
+        "common_test_correct_count": 8462,
+        "common_test_accuracy": 0.8462,
+        "common_test_loss": 0.49381229281425476
+      },
+      "timing": {
+        "model_load_ms": 1.3521999999994705,
+        "local_training_ms": 137.44789999999796,
+        "evaluation_ms": 13.690999999994347,
+        "duration_ms": 152.54899999999338
+      }
+    },
+    {
+      "round": 85,
+      "status": "completed",
+      "input_model_version": 84,
+      "target_global_model_version": 85,
+      "started_at_utc": "2026-12-02T07:34:30.036Z",
+      "finished_at_utc": "2026-12-02T07:34:30.170Z",
+      "metrics": {
+        "train_correct_count": 1123,
+        "train_accuracy": 0.9358333333333333,
+        "train_loss": 0.2744215428829193,
+        "common_test_correct_count": 8462,
+        "common_test_accuracy": 0.8462,
+        "common_test_loss": 0.49239471554756165
+      },
+      "timing": {
+        "model_load_ms": 0.854700000004982,
+        "local_training_ms": 118.76159999999913,
+        "evaluation_ms": 13.512099999999805,
+        "duration_ms": 133.17539999999894
+      }
+    },
+    {
+      "round": 86,
+      "status": "completed",
+      "input_model_version": 85,
+      "target_global_model_version": 86,
+      "started_at_utc": "2026-12-02T07:34:30.974Z",
+      "finished_at_utc": "2026-12-02T07:34:31.105Z",
+      "metrics": {
+        "train_correct_count": 1122,
+        "train_accuracy": 0.935,
+        "train_loss": 0.27387577295303345,
+        "common_test_correct_count": 8468,
+        "common_test_accuracy": 0.8468,
+        "common_test_loss": 0.49101313948631287
+      },
+      "timing": {
+        "model_load_ms": 0.6312000000008311,
+        "local_training_ms": 117.71219999999971,
+        "evaluation_ms": 12.575200000000564,
+        "duration_ms": 130.96500000000333
+      }
+    },
+    {
+      "round": 87,
+      "status": "completed",
+      "input_model_version": 86,
+      "target_global_model_version": 87,
+      "started_at_utc": "2026-12-02T07:34:32.742Z",
+      "finished_at_utc": "2026-12-02T07:34:32.894Z",
+      "metrics": {
+        "train_correct_count": 1122,
+        "train_accuracy": 0.935,
+        "train_loss": 0.2733413577079773,
+        "common_test_correct_count": 8473,
+        "common_test_accuracy": 0.8473,
+        "common_test_loss": 0.4886941909790039
+      },
+      "timing": {
+        "model_load_ms": 1.1004999999926213,
+        "local_training_ms": 138.35219999999993,
+        "evaluation_ms": 12.879200000000424,
+        "duration_ms": 152.39120000001094
+      }
+    },
+    {
+      "round": 88,
+      "status": "completed",
+      "input_model_version": 87,
+      "target_global_model_version": 88,
+      "started_at_utc": "2026-12-02T07:34:33.409Z",
+      "finished_at_utc": "2026-12-02T07:34:33.567Z",
+      "metrics": {
+        "train_correct_count": 1122,
+        "train_accuracy": 0.935,
+        "train_loss": 0.2724939286708832,
+        "common_test_correct_count": 8473,
+        "common_test_accuracy": 0.8473,
+        "common_test_loss": 0.4877856373786926
+      },
+      "timing": {
+        "model_load_ms": 1.000899999993976,
+        "local_training_ms": 142.75359999999182,
+        "evaluation_ms": 14.511999999996306,
+        "duration_ms": 158.3200999999974
+      }
+    },
+    {
+      "round": 89,
+      "status": "completed",
+      "input_model_version": 88,
+      "target_global_model_version": 89,
+      "started_at_utc": "2026-12-02T07:34:34.858Z",
+      "finished_at_utc": "2026-12-02T07:34:35.001Z",
+      "metrics": {
+        "train_correct_count": 1122,
+        "train_accuracy": 0.935,
+        "train_loss": 0.27183786034584045,
+        "common_test_correct_count": 8481,
+        "common_test_accuracy": 0.8481,
+        "common_test_loss": 0.48611801862716675
+      },
+      "timing": {
+        "model_load_ms": 0.7292000000092003,
+        "local_training_ms": 123.89140000000509,
+        "evaluation_ms": 17.803999999998155,
+        "duration_ms": 142.48750000000143
+      }
+    },
+    {
+      "round": 90,
+      "status": "completed",
+      "input_model_version": 89,
+      "target_global_model_version": 90,
+      "started_at_utc": "2026-12-02T07:34:35.396Z",
+      "finished_at_utc": "2026-12-02T07:34:35.547Z",
+      "metrics": {
+        "train_correct_count": 1122,
+        "train_accuracy": 0.935,
+        "train_loss": 0.27141714096069336,
+        "common_test_correct_count": 8486,
+        "common_test_accuracy": 0.8486,
+        "common_test_loss": 0.48411718010902405
+      },
+      "timing": {
+        "model_load_ms": 1.1469000000090546,
+        "local_training_ms": 135.2451000000059,
+        "evaluation_ms": 13.900800000001823,
+        "duration_ms": 150.35190000000398
+      }
+    },
+    {
+      "round": 91,
+      "status": "completed",
+      "input_model_version": 90,
+      "target_global_model_version": 91,
+      "started_at_utc": "2026-12-02T07:34:36.369Z",
+      "finished_at_utc": "2026-12-02T07:34:36.531Z",
+      "metrics": {
+        "train_correct_count": 1121,
+        "train_accuracy": 0.9341666666666667,
+        "train_loss": 0.2708953320980072,
+        "common_test_correct_count": 8489,
+        "common_test_accuracy": 0.8489,
+        "common_test_loss": 0.48291143774986267
+      },
+      "timing": {
+        "model_load_ms": 1.0835000000071204,
+        "local_training_ms": 149.35280000000262,
+        "evaluation_ms": 12.223599999998669,
+        "duration_ms": 162.7191000000039
+      }
+    },
+    {
+      "round": 92,
+      "status": "completed",
+      "input_model_version": 91,
+      "target_global_model_version": 92,
+      "started_at_utc": "2026-12-02T07:34:37.919Z",
+      "finished_at_utc": "2026-12-02T07:34:38.060Z",
+      "metrics": {
+        "train_correct_count": 1121,
+        "train_accuracy": 0.9341666666666667,
+        "train_loss": 0.2701515853404999,
+        "common_test_correct_count": 8497,
+        "common_test_accuracy": 0.8497,
+        "common_test_loss": 0.4814735949039459
+      },
+      "timing": {
+        "model_load_ms": 0.754400000005262,
+        "local_training_ms": 122.69849999999849,
+        "evaluation_ms": 17.702900000003297,
+        "duration_ms": 141.22139999999206
+      }
+    },
+    {
+      "round": 93,
+      "status": "completed",
+      "input_model_version": 92,
+      "target_global_model_version": 93,
+      "started_at_utc": "2026-12-02T07:34:38.928Z",
+      "finished_at_utc": "2026-12-02T07:34:39.069Z",
+      "metrics": {
+        "train_correct_count": 1121,
+        "train_accuracy": 0.9341666666666667,
+        "train_loss": 0.26980075240135193,
+        "common_test_correct_count": 8505,
+        "common_test_accuracy": 0.8505,
+        "common_test_loss": 0.47956693172454834
+      },
+      "timing": {
+        "model_load_ms": 0.988599999999451,
+        "local_training_ms": 118.6253999999991,
+        "evaluation_ms": 20.995999999996684,
+        "duration_ms": 140.68519999999296
+      }
+    },
+    {
+      "round": 94,
+      "status": "completed",
+      "input_model_version": 93,
+      "target_global_model_version": 94,
+      "started_at_utc": "2026-12-02T07:34:39.886Z",
+      "finished_at_utc": "2026-12-02T07:34:40.035Z",
+      "metrics": {
+        "train_correct_count": 1121,
+        "train_accuracy": 0.9341666666666667,
+        "train_loss": 0.26909199357032776,
+        "common_test_correct_count": 8508,
+        "common_test_accuracy": 0.8508,
+        "common_test_loss": 0.47833123803138733
+      },
+      "timing": {
+        "model_load_ms": 1.4507000000065773,
+        "local_training_ms": 135.3995999999995,
+        "evaluation_ms": 12.180900000004158,
+        "duration_ms": 149.11290000000577
+      }
+    },
+    {
+      "round": 95,
+      "status": "completed",
+      "input_model_version": 94,
+      "target_global_model_version": 95,
+      "started_at_utc": "2026-12-02T07:34:40.594Z",
+      "finished_at_utc": "2026-12-02T07:34:40.736Z",
+      "metrics": {
+        "train_correct_count": 1121,
+        "train_accuracy": 0.9341666666666667,
+        "train_loss": 0.2681773006916046,
+        "common_test_correct_count": 8513,
+        "common_test_accuracy": 0.8513,
+        "common_test_loss": 0.4775182604789734
+      },
+      "timing": {
+        "model_load_ms": 0.770799999997962,
+        "local_training_ms": 127.7733000000012,
+        "evaluation_ms": 13.797400000001403,
+        "duration_ms": 142.39300000001265
+      }
+    },
+    {
+      "round": 96,
+      "status": "completed",
+      "input_model_version": 95,
+      "target_global_model_version": 96,
+      "started_at_utc": "2026-12-02T07:34:42.013Z",
+      "finished_at_utc": "2026-12-02T07:34:42.168Z",
+      "metrics": {
+        "train_correct_count": 1121,
+        "train_accuracy": 0.9341666666666667,
+        "train_loss": 0.26755228638648987,
+        "common_test_correct_count": 8520,
+        "common_test_accuracy": 0.852,
+        "common_test_loss": 0.4763391613960266
+      },
+      "timing": {
+        "model_load_ms": 0.7952999999929489,
+        "local_training_ms": 137.74840000000665,
+        "evaluation_ms": 15.8888999999931,
+        "duration_ms": 154.49780000000146
+      }
+    },
+    {
+      "round": 97,
+      "status": "completed",
+      "input_model_version": 96,
+      "target_global_model_version": 97,
+      "started_at_utc": "2026-12-02T07:34:43.279Z",
+      "finished_at_utc": "2026-12-02T07:34:43.529Z",
+      "metrics": {
+        "train_correct_count": 1121,
+        "train_accuracy": 0.9341666666666667,
+        "train_loss": 0.2668062746524811,
+        "common_test_correct_count": 8523,
+        "common_test_accuracy": 0.8523,
+        "common_test_loss": 0.4752681255340576
+      },
+      "timing": {
+        "model_load_ms": 1.0048999999980879,
+        "local_training_ms": 205.10819999999796,
+        "evaluation_ms": 43.58949999999595,
+        "duration_ms": 249.77119999999786
+      }
+    },
+    {
+      "round": 98,
+      "status": "completed",
+      "input_model_version": 97,
+      "target_global_model_version": 98,
+      "started_at_utc": "2026-12-02T07:34:43.767Z",
+      "finished_at_utc": "2026-12-02T07:34:43.908Z",
+      "metrics": {
+        "train_correct_count": 1121,
+        "train_accuracy": 0.9341666666666667,
+        "train_loss": 0.2667233347892761,
+        "common_test_correct_count": 8527,
+        "common_test_accuracy": 0.8527,
+        "common_test_loss": 0.47339630126953125
+      },
+      "timing": {
+        "model_load_ms": 0.8601999999910959,
+        "local_training_ms": 121.39009999999928,
+        "evaluation_ms": 19.379599999993502,
+        "duration_ms": 141.69950000000142
+      }
+    },
+    {
+      "round": 99,
+      "status": "completed",
+      "input_model_version": 98,
+      "target_global_model_version": 99,
+      "started_at_utc": "2026-12-02T07:34:45.231Z",
+      "finished_at_utc": "2026-12-02T07:34:45.378Z",
+      "metrics": {
+        "train_correct_count": 1121,
+        "train_accuracy": 0.9341666666666667,
+        "train_loss": 0.2659458518028259,
+        "common_test_correct_count": 8532,
+        "common_test_accuracy": 0.8532,
+        "common_test_loss": 0.4721360206604004
+      },
+      "timing": {
+        "model_load_ms": 1.0072000000036496,
+        "local_training_ms": 133.16580000000044,
+        "evaluation_ms": 13.18590000001052,
+        "duration_ms": 147.41630000000328
+      }
+    },
+    {
+      "round": 100,
+      "status": "completed",
+      "input_model_version": 99,
+      "target_global_model_version": 100,
+      "started_at_utc": "2026-12-02T07:34:45.915Z",
+      "finished_at_utc": "2026-12-02T07:34:46.051Z",
+      "metrics": {
+        "train_correct_count": 1120,
+        "train_accuracy": 0.9333333333333333,
+        "train_loss": 0.2660902142524719,
+        "common_test_correct_count": 8544,
+        "common_test_accuracy": 0.8544,
+        "common_test_loss": 0.4695000946521759
+      },
+      "timing": {
+        "model_load_ms": 0.7568000000048869,
+        "local_training_ms": 118.80769999999075,
+        "evaluation_ms": 16.1231000000015,
+        "duration_ms": 135.74640000000215
+      }
+    },
+    {
+      "round": 101,
+      "status": "completed",
+      "input_model_version": 100,
+      "target_global_model_version": 101,
+      "started_at_utc": "2026-12-02T07:34:46.577Z",
+      "finished_at_utc": "2026-12-02T07:34:46.774Z",
+      "metrics": {
+        "train_correct_count": 1121,
+        "train_accuracy": 0.9341666666666667,
+        "train_loss": 0.2653615474700928,
+        "common_test_correct_count": 8547,
+        "common_test_accuracy": 0.8547,
+        "common_test_loss": 0.46848925948143005
+      },
+      "timing": {
+        "model_load_ms": 9.092300000006048,
+        "local_training_ms": 176.62260000000174,
+        "evaluation_ms": 10.87200000000621,
+        "duration_ms": 196.64439999999672
+      }
+    },
+    {
+      "round": 102,
+      "status": "completed",
+      "input_model_version": 101,
+      "target_global_model_version": 102,
+      "started_at_utc": "2026-12-02T07:34:48.401Z",
+      "finished_at_utc": "2026-12-02T07:34:48.548Z",
+      "metrics": {
+        "train_correct_count": 1122,
+        "train_accuracy": 0.935,
+        "train_loss": 0.2644291818141937,
+        "common_test_correct_count": 8548,
+        "common_test_accuracy": 0.8548,
+        "common_test_loss": 0.4682841897010803
+      },
+      "timing": {
+        "model_load_ms": 1.0194000000041115,
+        "local_training_ms": 133.95069999999976,
+        "evaluation_ms": 11.99450000000013,
+        "duration_ms": 147.01769999999215
+      }
+    },
+    {
+      "round": 103,
+      "status": "completed",
+      "input_model_version": 102,
+      "target_global_model_version": 103,
+      "started_at_utc": "2026-12-02T07:34:49.278Z",
+      "finished_at_utc": "2026-12-02T07:34:49.413Z",
+      "metrics": {
+        "train_correct_count": 1123,
+        "train_accuracy": 0.9358333333333333,
+        "train_loss": 0.26382049918174744,
+        "common_test_correct_count": 8549,
+        "common_test_accuracy": 0.8549,
+        "common_test_loss": 0.46733152866363525
+      },
+      "timing": {
+        "model_load_ms": 2.048700000003123,
+        "local_training_ms": 116.68740000000355,
+        "evaluation_ms": 17.230499999996596,
+        "duration_ms": 136.04279999999846
+      }
+    },
+    {
+      "round": 104,
+      "status": "completed",
+      "input_model_version": 103,
+      "target_global_model_version": 104,
+      "started_at_utc": "2026-12-02T07:34:49.885Z",
+      "finished_at_utc": "2026-12-02T07:34:50.025Z",
+      "metrics": {
+        "train_correct_count": 1122,
+        "train_accuracy": 0.935,
+        "train_loss": 0.2640834152698517,
+        "common_test_correct_count": 8557,
+        "common_test_accuracy": 0.8557,
+        "common_test_loss": 0.46440717577934265
+      },
+      "timing": {
+        "model_load_ms": 0.8542000000062444,
+        "local_training_ms": 123.43989999999394,
+        "evaluation_ms": 16.59380000000965,
+        "duration_ms": 140.95100000000116
+      }
+    },
+    {
+      "round": 105,
+      "status": "completed",
+      "input_model_version": 104,
+      "target_global_model_version": 105,
+      "started_at_utc": "2026-12-02T07:34:51.072Z",
+      "finished_at_utc": "2026-12-02T07:34:51.212Z",
+      "metrics": {
+        "train_correct_count": 1123,
+        "train_accuracy": 0.9358333333333333,
+        "train_loss": 0.2629276514053345,
+        "common_test_correct_count": 8559,
+        "common_test_accuracy": 0.8559,
+        "common_test_loss": 0.46433866024017334
+      },
+      "timing": {
+        "model_load_ms": 0.9648999999996022,
+        "local_training_ms": 120.41750000000206,
+        "evaluation_ms": 17.54730000000393,
+        "duration_ms": 139.01769999999658
+      }
+    },
+    {
+      "round": 106,
+      "status": "completed",
+      "input_model_version": 105,
+      "target_global_model_version": 106,
+      "started_at_utc": "2026-12-02T07:34:52.405Z",
+      "finished_at_utc": "2026-12-02T07:34:52.556Z",
+      "metrics": {
+        "train_correct_count": 1123,
+        "train_accuracy": 0.9358333333333333,
+        "train_loss": 0.26254281401634216,
+        "common_test_correct_count": 8560,
+        "common_test_accuracy": 0.856,
+        "common_test_loss": 0.46286454796791077
+      },
+      "timing": {
+        "model_load_ms": 1.367400000006569,
+        "local_training_ms": 135.3024000000005,
+        "evaluation_ms": 14.33409999999924,
+        "duration_ms": 151.07290000000262
+      }
+    },
+    {
+      "round": 107,
+      "status": "completed",
+      "input_model_version": 106,
+      "target_global_model_version": 107,
+      "started_at_utc": "2026-12-02T07:34:52.958Z",
+      "finished_at_utc": "2026-12-02T07:34:53.105Z",
+      "metrics": {
+        "train_correct_count": 1123,
+        "train_accuracy": 0.9358333333333333,
+        "train_loss": 0.26211386919021606,
+        "common_test_correct_count": 8564,
+        "common_test_accuracy": 0.8564,
+        "common_test_loss": 0.46164530515670776
+      },
+      "timing": {
+        "model_load_ms": 0.7690000000053487,
+        "local_training_ms": 127.03179999999747,
+        "evaluation_ms": 18.951899999990474,
+        "duration_ms": 146.80609999999206
+      }
+    },
+    {
+      "round": 108,
+      "status": "completed",
+      "input_model_version": 107,
+      "target_global_model_version": 108,
+      "started_at_utc": "2026-12-02T07:34:54.216Z",
+      "finished_at_utc": "2026-12-02T07:34:54.363Z",
+      "metrics": {
+        "train_correct_count": 1123,
+        "train_accuracy": 0.9358333333333333,
+        "train_loss": 0.2613234519958496,
+        "common_test_correct_count": 8561,
+        "common_test_accuracy": 0.8561,
+        "common_test_loss": 0.4612193703651428
+      },
+      "timing": {
+        "model_load_ms": 0.9738000000112379,
+        "local_training_ms": 132.68870000000277,
+        "evaluation_ms": 14.498400000007905,
+        "duration_ms": 148.22080000000426
+      }
+    },
+    {
+      "round": 109,
+      "status": "completed",
+      "input_model_version": 108,
+      "target_global_model_version": 109,
+      "started_at_utc": "2026-12-02T07:34:55.227Z",
+      "finished_at_utc": "2026-12-02T07:34:55.378Z",
+      "metrics": {
+        "train_correct_count": 1122,
+        "train_accuracy": 0.935,
+        "train_loss": 0.261050820350647,
+        "common_test_correct_count": 8567,
+        "common_test_accuracy": 0.8567,
+        "common_test_loss": 0.4596039950847626
+      },
+      "timing": {
+        "model_load_ms": 1.0708999999877733,
+        "local_training_ms": 134.89880000000198,
+        "evaluation_ms": 14.455400000002783,
+        "duration_ms": 150.49760000000845
+      }
+    },
+    {
+      "round": 110,
+      "status": "completed",
+      "input_model_version": 109,
+      "target_global_model_version": 110,
+      "started_at_utc": "2026-12-02T07:34:56.635Z",
+      "finished_at_utc": "2026-12-02T07:34:56.794Z",
+      "metrics": {
+        "train_correct_count": 1122,
+        "train_accuracy": 0.935,
+        "train_loss": 0.2610434591770172,
+        "common_test_correct_count": 8577,
+        "common_test_accuracy": 0.8577,
+        "common_test_loss": 0.45782843232154846
+      },
+      "timing": {
+        "model_load_ms": 1.3996999999932314,
+        "local_training_ms": 143.89869999999405,
+        "evaluation_ms": 13.238799999996331,
+        "duration_ms": 158.59970000001056
+      }
+    },
+    {
+      "round": 111,
+      "status": "completed",
+      "input_model_version": 110,
+      "target_global_model_version": 111,
+      "started_at_utc": "2026-12-02T07:34:57.547Z",
+      "finished_at_utc": "2026-12-02T07:34:57.678Z",
+      "metrics": {
+        "train_correct_count": 1122,
+        "train_accuracy": 0.935,
+        "train_loss": 0.26031190156936646,
+        "common_test_correct_count": 8580,
+        "common_test_accuracy": 0.858,
+        "common_test_loss": 0.4572232961654663
+      },
+      "timing": {
+        "model_load_ms": 1.4321000000023787,
+        "local_training_ms": 117.31639999999288,
+        "evaluation_ms": 12.086999999993964,
+        "duration_ms": 130.89449999999658
+      }
+    },
+    {
+      "round": 112,
+      "status": "completed",
+      "input_model_version": 111,
+      "target_global_model_version": 112,
+      "started_at_utc": "2026-12-02T07:34:58.059Z",
+      "finished_at_utc": "2026-12-02T07:34:58.194Z",
+      "metrics": {
+        "train_correct_count": 1123,
+        "train_accuracy": 0.9358333333333333,
+        "train_loss": 0.25952979922294617,
+        "common_test_correct_count": 8574,
+        "common_test_accuracy": 0.8574,
+        "common_test_loss": 0.4574117660522461
+      },
+      "timing": {
+        "model_load_ms": 0.6697999999971671,
+        "local_training_ms": 117.75029999999731,
+        "evaluation_ms": 16.01999999999748,
+        "duration_ms": 134.4873999999976
+      }
+    },
+    {
+      "round": 113,
+      "status": "completed",
+      "input_model_version": 112,
+      "target_global_model_version": 113,
+      "started_at_utc": "2026-12-02T07:34:59.338Z",
+      "finished_at_utc": "2026-12-02T07:34:59.475Z",
+      "metrics": {
+        "train_correct_count": 1122,
+        "train_accuracy": 0.935,
+        "train_loss": 0.2591369152069092,
+        "common_test_correct_count": 8583,
+        "common_test_accuracy": 0.8583,
+        "common_test_loss": 0.4555673897266388
+      },
+      "timing": {
+        "model_load_ms": 0.9696000000047889,
+        "local_training_ms": 119.92719999999224,
+        "evaluation_ms": 15.023400000004017,
+        "duration_ms": 135.97690000000284
+      }
+    },
+    {
+      "round": 114,
+      "status": "completed",
+      "input_model_version": 113,
+      "target_global_model_version": 114,
+      "started_at_utc": "2026-12-02T07:35:00.321Z",
+      "finished_at_utc": "2026-12-02T07:35:00.473Z",
+      "metrics": {
+        "train_correct_count": 1122,
+        "train_accuracy": 0.935,
+        "train_loss": 0.2590100169181824,
+        "common_test_correct_count": 8587,
+        "common_test_accuracy": 0.8587,
+        "common_test_loss": 0.45420506596565247
+      },
+      "timing": {
+        "model_load_ms": 0.9487999999890917,
+        "local_training_ms": 129.76929999999243,
+        "evaluation_ms": 20.598300000003178,
+        "duration_ms": 151.39609999999948
+      }
+    },
+    {
+      "round": 115,
+      "status": "completed",
+      "input_model_version": 114,
+      "target_global_model_version": 115,
+      "started_at_utc": "2026-12-02T07:35:01.685Z",
+      "finished_at_utc": "2026-12-02T07:35:01.828Z",
+      "metrics": {
+        "train_correct_count": 1122,
+        "train_accuracy": 0.935,
+        "train_loss": 0.25856655836105347,
+        "common_test_correct_count": 8588,
+        "common_test_accuracy": 0.8588,
+        "common_test_loss": 0.45316874980926514
+      },
+      "timing": {
+        "model_load_ms": 1.0374000000012984,
+        "local_training_ms": 127.60860000000207,
+        "evaluation_ms": 15.174700000002872,
+        "duration_ms": 143.87480000000608
+      }
+    },
+    {
+      "round": 116,
+      "status": "completed",
+      "input_model_version": 115,
+      "target_global_model_version": 116,
+      "started_at_utc": "2026-12-02T07:35:02.573Z",
+      "finished_at_utc": "2026-12-02T07:35:02.723Z",
+      "metrics": {
+        "train_correct_count": 1123,
+        "train_accuracy": 0.9358333333333333,
+        "train_loss": 0.25798556208610535,
+        "common_test_correct_count": 8594,
+        "common_test_accuracy": 0.8594,
+        "common_test_loss": 0.4521312415599823
+      },
+      "timing": {
+        "model_load_ms": 1.1023999999935086,
+        "local_training_ms": 129.80539999999507,
+        "evaluation_ms": 18.000599999993483,
+        "duration_ms": 148.96550000000275
+      }
+    },
+    {
+      "round": 117,
+      "status": "completed",
+      "input_model_version": 116,
+      "target_global_model_version": 117,
+      "started_at_utc": "2026-12-02T07:35:03.547Z",
+      "finished_at_utc": "2026-12-02T07:35:03.684Z",
+      "metrics": {
+        "train_correct_count": 1123,
+        "train_accuracy": 0.9358333333333333,
+        "train_loss": 0.25736531615257263,
+        "common_test_correct_count": 8595,
+        "common_test_accuracy": 0.8595,
+        "common_test_loss": 0.4517073631286621
+      },
+      "timing": {
+        "model_load_ms": 0.8677000000005819,
+        "local_training_ms": 120.8464000000049,
+        "evaluation_ms": 14.693600000001084,
+        "duration_ms": 136.4583999999951
+      }
+    },
+    {
+      "round": 118,
+      "status": "completed",
+      "input_model_version": 117,
+      "target_global_model_version": 118,
+      "started_at_utc": "2026-12-02T07:35:04.723Z",
+      "finished_at_utc": "2026-12-02T07:35:04.856Z",
+      "metrics": {
+        "train_correct_count": 1123,
+        "train_accuracy": 0.9358333333333333,
+        "train_loss": 0.2566215991973877,
+        "common_test_correct_count": 8598,
+        "common_test_accuracy": 0.8598,
+        "common_test_loss": 0.45111972093582153
+      },
+      "timing": {
+        "model_load_ms": 0.9366000000028407,
+        "local_training_ms": 115.76589999999953,
+        "evaluation_ms": 16.02309999999818,
+        "duration_ms": 132.78909999999655
+      }
+    },
+    {
+      "round": 119,
+      "status": "completed",
+      "input_model_version": 118,
+      "target_global_model_version": 119,
+      "started_at_utc": "2026-12-02T07:35:05.941Z",
+      "finished_at_utc": "2026-12-02T07:35:06.064Z",
+      "metrics": {
+        "train_correct_count": 1123,
+        "train_accuracy": 0.9358333333333333,
+        "train_loss": 0.2556327283382416,
+        "common_test_correct_count": 8591,
+        "common_test_accuracy": 0.8591,
+        "common_test_loss": 0.45171883702278137
+      },
+      "timing": {
+        "model_load_ms": 0.8610000000004447,
+        "local_training_ms": 111.36240000000441,
+        "evaluation_ms": 10.553799999996727,
+        "duration_ms": 122.82500000000596
+      }
+    },
+    {
+      "round": 120,
+      "status": "completed",
+      "input_model_version": 119,
+      "target_global_model_version": 120,
+      "started_at_utc": "2026-12-02T07:35:06.729Z",
+      "finished_at_utc": "2026-12-02T07:35:06.861Z",
+      "metrics": {
+        "train_correct_count": 1123,
+        "train_accuracy": 0.9358333333333333,
+        "train_loss": 0.2559628188610077,
+        "common_test_correct_count": 8603,
+        "common_test_accuracy": 0.8603,
+        "common_test_loss": 0.44883379340171814
+      },
+      "timing": {
+        "model_load_ms": 0.8478999999965708,
+        "local_training_ms": 116.30040000000008,
+        "evaluation_ms": 15.811100000007627,
+        "duration_ms": 133.01149999999495
+      }
+    },
+    {
+      "round": 121,
+      "status": "completed",
+      "input_model_version": 120,
+      "target_global_model_version": 121,
+      "started_at_utc": "2026-12-02T07:35:07.226Z",
+      "finished_at_utc": "2026-12-02T07:35:07.357Z",
+      "metrics": {
+        "train_correct_count": 1123,
+        "train_accuracy": 0.9358333333333333,
+        "train_loss": 0.255593866109848,
+        "common_test_correct_count": 8605,
+        "common_test_accuracy": 0.8605,
+        "common_test_loss": 0.4479998052120209
+      },
+      "timing": {
+        "model_load_ms": 0.7486000000085369,
+        "local_training_ms": 119.2394000000121,
+        "evaluation_ms": 10.644800000008559,
+        "duration_ms": 130.6927999999914
+      }
+    },
+    {
+      "round": 122,
+      "status": "completed",
+      "input_model_version": 121,
+      "target_global_model_version": 122,
+      "started_at_utc": "2026-12-02T07:35:08.068Z",
+      "finished_at_utc": "2026-12-02T07:35:08.223Z",
+      "metrics": {
+        "train_correct_count": 1123,
+        "train_accuracy": 0.9358333333333333,
+        "train_loss": 0.25524693727493286,
+        "common_test_correct_count": 8611,
+        "common_test_accuracy": 0.8611,
+        "common_test_loss": 0.44714462757110596
+      },
+      "timing": {
+        "model_load_ms": 1.0103000000043494,
+        "local_training_ms": 145.36909999999637,
+        "evaluation_ms": 10.11880000000076,
+        "duration_ms": 156.5439999999967
+      }
+    },
+    {
+      "round": 123,
+      "status": "completed",
+      "input_model_version": 122,
+      "target_global_model_version": 123,
+      "started_at_utc": "2026-12-02T07:35:09.712Z",
+      "finished_at_utc": "2026-12-02T07:35:09.840Z",
+      "metrics": {
+        "train_correct_count": 1123,
+        "train_accuracy": 0.9358333333333333,
+        "train_loss": 0.2547408938407898,
+        "common_test_correct_count": 8607,
+        "common_test_accuracy": 0.8607,
+        "common_test_loss": 0.44623416662216187
+      },
+      "timing": {
+        "model_load_ms": 0.9238999999894304,
+        "local_training_ms": 113.4518000000071,
+        "evaluation_ms": 13.889100000000099,
+        "duration_ms": 128.31830000000366
+      }
+    },
+    {
+      "round": 124,
+      "status": "completed",
+      "input_model_version": 123,
+      "target_global_model_version": 124,
+      "started_at_utc": "2026-12-02T07:35:10.368Z",
+      "finished_at_utc": "2026-12-02T07:35:10.500Z",
+      "metrics": {
+        "train_correct_count": 1123,
+        "train_accuracy": 0.9358333333333333,
+        "train_loss": 0.2544494569301605,
+        "common_test_correct_count": 8609,
+        "common_test_accuracy": 0.8609,
+        "common_test_loss": 0.44526416063308716
+      },
+      "timing": {
+        "model_load_ms": 0.721499999997377,
+        "local_training_ms": 114.37589999999886,
+        "evaluation_ms": 15.645200000008685,
+        "duration_ms": 130.79259999999238
+      }
+    },
+    {
+      "round": 125,
+      "status": "completed",
+      "input_model_version": 124,
+      "target_global_model_version": 125,
+      "started_at_utc": "2026-12-02T07:35:11.325Z",
+      "finished_at_utc": "2026-12-02T07:35:11.472Z",
+      "metrics": {
+        "train_correct_count": 1123,
+        "train_accuracy": 0.9358333333333333,
+        "train_loss": 0.25393468141555786,
+        "common_test_correct_count": 8611,
+        "common_test_accuracy": 0.8611,
+        "common_test_loss": 0.4445129334926605
+      },
+      "timing": {
+        "model_load_ms": 0.9844000000072128,
+        "local_training_ms": 121.789299999989,
+        "evaluation_ms": 24.005000000002497,
+        "duration_ms": 146.8308000000036
+      }
+    },
+    {
+      "round": 126,
+      "status": "completed",
+      "input_model_version": 125,
+      "target_global_model_version": 126,
+      "started_at_utc": "2026-12-02T07:35:12.412Z",
+      "finished_at_utc": "2026-12-02T07:35:12.576Z",
+      "metrics": {
+        "train_correct_count": 1123,
+        "train_accuracy": 0.9358333333333333,
+        "train_loss": 0.2534320056438446,
+        "common_test_correct_count": 8618,
+        "common_test_accuracy": 0.8618,
+        "common_test_loss": 0.44413623213768005
+      },
+      "timing": {
+        "model_load_ms": 3.7246000000124013,
+        "local_training_ms": 150.99480000000653,
+        "evaluation_ms": 9.277900000000727,
+        "duration_ms": 164.06800000000032
+      }
+    },
+    {
+      "round": 127,
+      "status": "completed",
+      "input_model_version": 126,
+      "target_global_model_version": 127,
+      "started_at_utc": "2026-12-02T07:35:13.221Z",
+      "finished_at_utc": "2026-12-02T07:35:13.350Z",
+      "metrics": {
+        "train_correct_count": 1123,
+        "train_accuracy": 0.9358333333333333,
+        "train_loss": 0.25321102142333984,
+        "common_test_correct_count": 8617,
+        "common_test_accuracy": 0.8617,
+        "common_test_loss": 0.44281578063964844
+      },
+      "timing": {
+        "model_load_ms": 1.329700000013645,
+        "local_training_ms": 114.92129999999179,
+        "evaluation_ms": 12.807899999984329,
+        "duration_ms": 129.11719999999605
+      }
+    },
+    {
+      "round": 128,
+      "status": "completed",
+      "input_model_version": 127,
+      "target_global_model_version": 128,
+      "started_at_utc": "2026-12-02T07:35:14.253Z",
+      "finished_at_utc": "2026-12-02T07:35:14.387Z",
+      "metrics": {
+        "train_correct_count": 1123,
+        "train_accuracy": 0.9358333333333333,
+        "train_loss": 0.25304457545280457,
+        "common_test_correct_count": 8628,
+        "common_test_accuracy": 0.8628,
+        "common_test_loss": 0.4414905905723572
+      },
+      "timing": {
+        "model_load_ms": 0.8527999999898839,
+        "local_training_ms": 119.94640000000345,
+        "evaluation_ms": 12.839299999996001,
+        "duration_ms": 133.70749999998566
+      }
+    },
+    {
+      "round": 129,
+      "status": "completed",
+      "input_model_version": 128,
+      "target_global_model_version": 129,
+      "started_at_utc": "2026-12-02T07:35:15.445Z",
+      "finished_at_utc": "2026-12-02T07:35:15.582Z",
+      "metrics": {
+        "train_correct_count": 1122,
+        "train_accuracy": 0.935,
+        "train_loss": 0.2521771490573883,
+        "common_test_correct_count": 8624,
+        "common_test_accuracy": 0.8624,
+        "common_test_loss": 0.4414512813091278
+      },
+      "timing": {
+        "model_load_ms": 1.4721000000008644,
+        "local_training_ms": 116.1252999999931,
+        "evaluation_ms": 19.649299999997538,
+        "duration_ms": 137.32120000000236
+      }
+    },
+    {
+      "round": 130,
+      "status": "completed",
+      "input_model_version": 129,
+      "target_global_model_version": 130,
+      "started_at_utc": "2026-12-02T07:35:16.409Z",
+      "finished_at_utc": "2026-12-02T07:35:16.566Z",
+      "metrics": {
+        "train_correct_count": 1122,
+        "train_accuracy": 0.935,
+        "train_loss": 0.25218796730041504,
+        "common_test_correct_count": 8631,
+        "common_test_accuracy": 0.8631,
+        "common_test_loss": 0.43992337584495544
+      },
+      "timing": {
+        "model_load_ms": 0.8779000000060933,
+        "local_training_ms": 125.97990000000436,
+        "evaluation_ms": 30.34729999998831,
+        "duration_ms": 157.26270000001819
+      }
+    },
+    {
+      "round": 131,
+      "status": "completed",
+      "input_model_version": 130,
+      "target_global_model_version": 131,
+      "started_at_utc": "2026-12-02T07:35:17.695Z",
+      "finished_at_utc": "2026-12-02T07:35:17.826Z",
+      "metrics": {
+        "train_correct_count": 1122,
+        "train_accuracy": 0.935,
+        "train_loss": 0.25149786472320557,
+        "common_test_correct_count": 8632,
+        "common_test_accuracy": 0.8632,
+        "common_test_loss": 0.43954238295555115
+      },
+      "timing": {
+        "model_load_ms": 1.459399999987454,
+        "local_training_ms": 115.14130000000478,
+        "evaluation_ms": 14.790799999985893,
+        "duration_ms": 131.4487000000213
+      }
+    },
+    {
+      "round": 132,
+      "status": "completed",
+      "input_model_version": 131,
+      "target_global_model_version": 132,
+      "started_at_utc": "2026-12-02T07:35:18.344Z",
+      "finished_at_utc": "2026-12-02T07:35:18.476Z",
+      "metrics": {
+        "train_correct_count": 1122,
+        "train_accuracy": 0.935,
+        "train_loss": 0.2510284185409546,
+        "common_test_correct_count": 8635,
+        "common_test_accuracy": 0.8635,
+        "common_test_loss": 0.4392608404159546
+      },
+      "timing": {
+        "model_load_ms": 0.9568000000115262,
+        "local_training_ms": 118.53259999998045,
+        "evaluation_ms": 12.433799999996609,
+        "duration_ms": 131.97909999999524
+      }
+    },
+    {
+      "round": 133,
+      "status": "completed",
+      "input_model_version": 132,
+      "target_global_model_version": 133,
+      "started_at_utc": "2026-12-02T07:35:19.433Z",
+      "finished_at_utc": "2026-12-02T07:35:19.670Z",
+      "metrics": {
+        "train_correct_count": 1121,
+        "train_accuracy": 0.9341666666666667,
+        "train_loss": 0.25147515535354614,
+        "common_test_correct_count": 8639,
+        "common_test_accuracy": 0.8639,
+        "common_test_loss": 0.4371832609176636
+      },
+      "timing": {
+        "model_load_ms": 0.7780999999909,
+        "local_training_ms": 225.27570000002584,
+        "evaluation_ms": 11.696899999975585,
+        "duration_ms": 237.80450000000997
+      }
+    },
+    {
+      "round": 134,
+      "status": "completed",
+      "input_model_version": 133,
+      "target_global_model_version": 134,
+      "started_at_utc": "2026-12-02T07:35:20.864Z",
+      "finished_at_utc": "2026-12-02T07:35:20.997Z",
+      "metrics": {
+        "train_correct_count": 1122,
+        "train_accuracy": 0.935,
+        "train_loss": 0.25100579857826233,
+        "common_test_correct_count": 8639,
+        "common_test_accuracy": 0.8639,
+        "common_test_loss": 0.4365323781967163
+      },
+      "timing": {
+        "model_load_ms": 0.7804999999905249,
+        "local_training_ms": 116.77249999999617,
+        "evaluation_ms": 15.44050000001107,
+        "duration_ms": 133.0524999999909
+      }
+    },
+    {
+      "round": 135,
+      "status": "completed",
+      "input_model_version": 134,
+      "target_global_model_version": 135,
+      "started_at_utc": "2026-12-02T07:35:21.522Z",
+      "finished_at_utc": "2026-12-02T07:35:21.661Z",
+      "metrics": {
+        "train_correct_count": 1122,
+        "train_accuracy": 0.935,
+        "train_loss": 0.2502409815788269,
+        "common_test_correct_count": 8640,
+        "common_test_accuracy": 0.864,
+        "common_test_loss": 0.43637070059776306
+      },
+      "timing": {
+        "model_load_ms": 0.8743000000208667,
+        "local_training_ms": 120.66390000001093,
+        "evaluation_ms": 16.64689999998359,
+        "duration_ms": 138.23790000000713
+      }
+    },
+    {
+      "round": 136,
+      "status": "completed",
+      "input_model_version": 135,
+      "target_global_model_version": 136,
+      "started_at_utc": "2026-12-02T07:35:22.594Z",
+      "finished_at_utc": "2026-12-02T07:35:22.723Z",
+      "metrics": {
+        "train_correct_count": 1121,
+        "train_accuracy": 0.9341666666666667,
+        "train_loss": 0.2501828372478485,
+        "common_test_correct_count": 8644,
+        "common_test_accuracy": 0.8644,
+        "common_test_loss": 0.4352571666240692
+      },
+      "timing": {
+        "model_load_ms": 1.0249999999984993,
+        "local_training_ms": 116.01019999997675,
+        "evaluation_ms": 13.057799999984354,
+        "duration_ms": 130.14989999999216
+      }
+    },
+    {
+      "round": 137,
+      "status": "completed",
+      "input_model_version": 136,
+      "target_global_model_version": 137,
+      "started_at_utc": "2026-12-02T07:35:23.574Z",
+      "finished_at_utc": "2026-12-02T07:35:23.730Z",
+      "metrics": {
+        "train_correct_count": 1123,
+        "train_accuracy": 0.9358333333333333,
+        "train_loss": 0.24936385452747345,
+        "common_test_correct_count": 8644,
+        "common_test_accuracy": 0.8644,
+        "common_test_loss": 0.4352341890335083
+      },
+      "timing": {
+        "model_load_ms": 1.036099999993212,
+        "local_training_ms": 143.56019999999603,
+        "evaluation_ms": 10.773000000000366,
+        "duration_ms": 155.41899999999487
+      }
+    },
+    {
+      "round": 138,
+      "status": "completed",
+      "input_model_version": 137,
+      "target_global_model_version": 138,
+      "started_at_utc": "2026-12-02T07:35:24.597Z",
+      "finished_at_utc": "2026-12-02T07:35:24.746Z",
+      "metrics": {
+        "train_correct_count": 1123,
+        "train_accuracy": 0.9358333333333333,
+        "train_loss": 0.24920547008514404,
+        "common_test_correct_count": 8648,
+        "common_test_accuracy": 0.8648,
+        "common_test_loss": 0.4340006709098816
+      },
+      "timing": {
+        "model_load_ms": 1.017999999987751,
+        "local_training_ms": 132.6494999999852,
+        "evaluation_ms": 14.430200000020932,
+        "duration_ms": 148.17800000000148
+      }
+    },
+    {
+      "round": 139,
+      "status": "completed",
+      "input_model_version": 138,
+      "target_global_model_version": 139,
+      "started_at_utc": "2026-12-02T07:35:25.473Z",
+      "finished_at_utc": "2026-12-02T07:35:25.627Z",
+      "metrics": {
+        "train_correct_count": 1124,
+        "train_accuracy": 0.9366666666666666,
+        "train_loss": 0.24877619743347168,
+        "common_test_correct_count": 8647,
+        "common_test_accuracy": 0.8647,
+        "common_test_loss": 0.4333784282207489
+      },
+      "timing": {
+        "model_load_ms": 1.1384999999961565,
+        "local_training_ms": 131.08460000000832,
+        "evaluation_ms": 20.95040000000381,
+        "duration_ms": 153.2329000000061
+      }
+    },
+    {
+      "round": 140,
+      "status": "completed",
+      "input_model_version": 139,
+      "target_global_model_version": 140,
+      "started_at_utc": "2026-12-02T07:35:27.039Z",
+      "finished_at_utc": "2026-12-02T07:35:27.171Z",
+      "metrics": {
+        "train_correct_count": 1122,
+        "train_accuracy": 0.935,
+        "train_loss": 0.2486240416765213,
+        "common_test_correct_count": 8648,
+        "common_test_accuracy": 0.8648,
+        "common_test_loss": 0.43280601501464844
+      },
+      "timing": {
+        "model_load_ms": 0.8559999999988577,
+        "local_training_ms": 118.9171999999985,
+        "evaluation_ms": 12.46209999999337,
+        "duration_ms": 132.28730000000155
+      }
+    },
+    {
+      "round": 141,
+      "status": "completed",
+      "input_model_version": 140,
+      "target_global_model_version": 141,
+      "started_at_utc": "2026-12-02T07:35:27.796Z",
+      "finished_at_utc": "2026-12-02T07:35:27.928Z",
+      "metrics": {
+        "train_correct_count": 1123,
+        "train_accuracy": 0.9358333333333333,
+        "train_loss": 0.24837404489517212,
+        "common_test_correct_count": 8655,
+        "common_test_accuracy": 0.8655,
+        "common_test_loss": 0.4316059648990631
+      },
+      "timing": {
+        "model_load_ms": 1.1293999999963944,
+        "local_training_ms": 116.85639999998898,
+        "evaluation_ms": 13.89340000000061,
+        "duration_ms": 131.93569999998545
+      }
+    },
+    {
+      "round": 142,
+      "status": "completed",
+      "input_model_version": 141,
+      "target_global_model_version": 142,
+      "started_at_utc": "2026-12-02T07:35:28.745Z",
+      "finished_at_utc": "2026-12-02T07:35:28.875Z",
+      "metrics": {
+        "train_correct_count": 1123,
+        "train_accuracy": 0.9358333333333333,
+        "train_loss": 0.24735669791698456,
+        "common_test_correct_count": 8653,
+        "common_test_accuracy": 0.8653,
+        "common_test_loss": 0.4322567284107208
+      },
+      "timing": {
+        "model_load_ms": 0.863499999979922,
+        "local_training_ms": 115.09480000000849,
+        "evaluation_ms": 15.072199999991653,
+        "duration_ms": 131.078500000001
+      }
+    },
+    {
+      "round": 143,
+      "status": "completed",
+      "input_model_version": 142,
+      "target_global_model_version": 143,
+      "started_at_utc": "2026-12-02T07:35:29.420Z",
+      "finished_at_utc": "2026-12-02T07:35:29.634Z",
+      "metrics": {
+        "train_correct_count": 1123,
+        "train_accuracy": 0.9358333333333333,
+        "train_loss": 0.24731847643852234,
+        "common_test_correct_count": 8656,
+        "common_test_accuracy": 0.8656,
+        "common_test_loss": 0.43102627992630005
+      },
+      "timing": {
+        "model_load_ms": 0.6855000000030032,
+        "local_training_ms": 201.71890000000303,
+        "evaluation_ms": 11.224999999996044,
+        "duration_ms": 213.67510000001744
+      }
+    },
+    {
+      "round": 144,
+      "status": "completed",
+      "input_model_version": 143,
+      "target_global_model_version": 144,
+      "started_at_utc": "2026-12-02T07:35:30.929Z",
+      "finished_at_utc": "2026-12-02T07:35:31.063Z",
+      "metrics": {
+        "train_correct_count": 1124,
+        "train_accuracy": 0.9366666666666666,
+        "train_loss": 0.2467559278011322,
+        "common_test_correct_count": 8658,
+        "common_test_accuracy": 0.8658,
+        "common_test_loss": 0.4306131899356842
+      },
+      "timing": {
+        "model_load_ms": 1.0844999999903848,
+        "local_training_ms": 118.55719999999792,
+        "evaluation_ms": 14.985700000011093,
+        "duration_ms": 134.68330000000606
+      }
+    },
+    {
+      "round": 145,
+      "status": "completed",
+      "input_model_version": 144,
+      "target_global_model_version": 145,
+      "started_at_utc": "2026-12-02T07:35:32.462Z",
+      "finished_at_utc": "2026-12-02T07:35:32.592Z",
+      "metrics": {
+        "train_correct_count": 1122,
+        "train_accuracy": 0.935,
+        "train_loss": 0.24723845720291138,
+        "common_test_correct_count": 8662,
+        "common_test_accuracy": 0.8662,
+        "common_test_loss": 0.42829591035842896
+      },
+      "timing": {
+        "model_load_ms": 1.0072000000036496,
+        "local_training_ms": 113.83949999998322,
+        "evaluation_ms": 15.067700000003015,
+        "duration_ms": 129.9709999999834
+      }
+    },
+    {
+      "round": 146,
+      "status": "completed",
+      "input_model_version": 145,
+      "target_global_model_version": 146,
+      "started_at_utc": "2026-12-02T07:35:32.972Z",
+      "finished_at_utc": "2026-12-02T07:35:33.184Z",
+      "metrics": {
+        "train_correct_count": 1122,
+        "train_accuracy": 0.935,
+        "train_loss": 0.2466857135295868,
+        "common_test_correct_count": 8663,
+        "common_test_accuracy": 0.8663,
+        "common_test_loss": 0.42817988991737366
+      },
+      "timing": {
+        "model_load_ms": 2.163700000011204,
+        "local_training_ms": 193.93919999998843,
+        "evaluation_ms": 16.179100000016433,
+        "duration_ms": 212.34830000000215
+      }
+    },
+    {
+      "round": 147,
+      "status": "completed",
+      "input_model_version": 146,
+      "target_global_model_version": 147,
+      "started_at_utc": "2026-12-02T07:35:34.299Z",
+      "finished_at_utc": "2026-12-02T07:35:34.441Z",
+      "metrics": {
+        "train_correct_count": 1122,
+        "train_accuracy": 0.935,
+        "train_loss": 0.2460235059261322,
+        "common_test_correct_count": 8663,
+        "common_test_accuracy": 0.8663,
+        "common_test_loss": 0.42803066968917847
+      },
+      "timing": {
+        "model_load_ms": 0.9666999999922155,
+        "local_training_ms": 126.57790000000091,
+        "evaluation_ms": 13.742699999994556,
+        "duration_ms": 141.34849999999233
+      }
+    },
+    {
+      "round": 148,
+      "status": "completed",
+      "input_model_version": 147,
+      "target_global_model_version": 148,
+      "started_at_utc": "2026-12-02T07:35:35.164Z",
+      "finished_at_utc": "2026-12-02T07:35:35.442Z",
+      "metrics": {
+        "train_correct_count": 1122,
+        "train_accuracy": 0.935,
+        "train_loss": 0.24604931473731995,
+        "common_test_correct_count": 8664,
+        "common_test_accuracy": 0.8664,
+        "common_test_loss": 0.426728218793869
+      },
+      "timing": {
+        "model_load_ms": 1.3074999999957981,
+        "local_training_ms": 263.1001999999967,
+        "evaluation_ms": 12.668100000013283,
+        "duration_ms": 277.1257999999932
+      }
+    },
+    {
+      "round": 149,
+      "status": "completed",
+      "input_model_version": 148,
+      "target_global_model_version": 149,
+      "started_at_utc": "2026-12-02T07:35:36.439Z",
+      "finished_at_utc": "2026-12-02T07:35:36.568Z",
+      "metrics": {
+        "train_correct_count": 1123,
+        "train_accuracy": 0.9358333333333333,
+        "train_loss": 0.24539180099964142,
+        "common_test_correct_count": 8663,
+        "common_test_accuracy": 0.8663,
+        "common_test_loss": 0.42689502239227295
+      },
+      "timing": {
+        "model_load_ms": 0.7354000000248107,
+        "local_training_ms": 115.0235000000066,
+        "evaluation_ms": 13.48400000000538,
+        "duration_ms": 129.3211999999926
+      }
+    },
+    {
+      "round": 150,
+      "status": "completed",
+      "input_model_version": 149,
+      "target_global_model_version": 150,
+      "started_at_utc": "2026-12-02T07:35:38.074Z",
+      "finished_at_utc": "2026-12-02T07:35:38.220Z",
+      "metrics": {
+        "train_correct_count": 1123,
+        "train_accuracy": 0.9358333333333333,
+        "train_loss": 0.2454535961151123,
+        "common_test_correct_count": 8663,
+        "common_test_accuracy": 0.8663,
+        "common_test_loss": 0.4257506728172302
+      },
+      "timing": {
+        "model_load_ms": 0.9685999999931028,
+        "local_training_ms": 132.881900000001,
+        "evaluation_ms": 12.970499999994445,
+        "duration_ms": 146.8765999999846
+      }
+    }
+  ]
+}
